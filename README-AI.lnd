@@ -1,0 +1,69 @@
+# Paquidermus: guide for AI agents
+Local Go index of .lnd files. Read this before touching the code.
+
+// perfil: lnd-1.1 · id: readme-ai-paquidermus · ámbito: repo/paquidermus
+
+---
+
+@features f-mapa
+titulo: Code map
+item: cmd/paquidermus/main.go: CLI in English; flags work in any position; -C DIR; Spanish aliases (aliasCmd, aliasFlag, aliasSub) warn and live one release
+item: cmd/paquidermus/delegar.go: single entry point; the static build execs paquidermus-vec (own dir, then PATH) for embed and for query/context/scan/mcp when embeddings are on or --hybrid; env PAQUIDERMUS_DELEGATED=1 and the vec build never re-exec; version/commit via -ldflags -X main.version/main.commit
+item: internal/lnd: generic parser; mirrors tools/lnd_check_v12.py (TestParidad)
+item: esquema/: embedded lnd-esquema.lnd and esquema.go (layers, hash, canon)
+item: internal/indice: SQLite (DDL in esquema_sql.go), scan, derive, query, verify
+item: internal/indice/admin.go: Search (auto hybrid with keyword fallback), MCP auth (mcp_auth_read none|token, mcp_auth_write none|token; AuthorizeRead, AuthorizeWrite, NewToken, NewReadToken, BearerToken), SchemaUpdate
+item: internal/indice/avisos.go: Refresh, Inconsistencies, .paquidermus/log.lnd (dedupe, cap LogMax); warn, never block or auto-fix
+item: internal/indice/db_novec.go and db_vec.go: the two engines, by build tag; embed and knn only in vec
+item: internal/indice/embed.go: Ollama/OpenAI client, ConsultaHibrida (RRF k = 60); tests use an httptest server, no real Ollama
+item: internal/generar: INDEX.lnd, AGENTS.md, llms.txt, SKILL.md
+item: internal/mcp: stdio MCP server; read-only tools open, admin tools behind the token
+item: tools/: build.sh, gen_esquema.py, paridad.py
+@@
+
+@features f-reglas
+titulo: Rules that do not break
+item: An unknown type or field never fails: it is indexed with tipo = raw type
+item: Type knowledge goes in the .lnd schema, not in Go code
+item: Props are stored raw; canonical type, facets, relations and FTS are derived
+item: Deterministic output: always sort and never use clock dates in generated files
+item: Never write user .lnd files; only generated files, and only if they changed
+item: verify must give the same hash incremental and from scratch; the hash excludes mtime, events and rowids
+item: Secrets only as secret://; no paid services
+item: Never mix vectors from different models; a model change needs embed --regenerate
+item: Embedding task prefixes come per model from esquema/embedding-modelos.lnd (go:embed; workspace layer .paquidermus/embedding-modelos.lnd first); overrides embeddings_prefix_document / embeddings_prefix_query («none» = empty); a prefix change also needs embed --regenerate
+item: Remote profile (placeholder host): embeddings_url https://YOUR-SIE-HOST/v1, embeddings_api_key secret://env/SIE_API_KEY; behind a Basic-auth proxy add embeddings_basic_auth secret://env/SIE_BASIC (env value user:password) and embeddings_api_key_header x-api-key
+item: Slow remotes: embeddings_timeout (default 120s), embeddings_batch (default 32 Ollama, 8 for /v1), embeddings_max_chars (default 2000); progress on stderr; 503 retried up to ~3 min; config keys outside @config or unknown keys are warned
+item: Key and basic together need embeddings_api_key_header x-api-key (both would use Authorization); credentials inside embeddings_url are refused; plain secret values are refused and never echoed
+item: Anchors PATH#ID@HASH (12 hex of block sha256, %XX escaping for % # @ whitespace); get verifies them, resolve batch-checks ok|stale|missing (internal/indice/anchors.go)
+item: Agents start with context (search + 1-hop rel, packed into a token budget), then changes --since CURSOR (tombstones for deletions)
+item: Defaults: mcp_auth_read none, mcp_auth_write token; a token level without a token is disabled, never open
+item: Config stores only the sha256 of the MCP tokens (mcp_token, mcp_token_read) (or a secret://env/VAR reference); compare in constant time
+item: English is the standard for commands, flags, MCP names, config keys and messages; SPEC block types and keys stay as the SPEC defines them
+@@
+
+@runbook rb-cambio-spec
+titulo: When the .lnd SPEC changes
+@@
+
+@accion a-1
+titulo: New type or field
+comando: edit the tables in tools/gen_esquema.py and regenerate esquema/lnd-esquema.lnd
+verificar: python3 lnd_check_v12.py --estricto esquema/lnd-esquema.lnd
+@@
+
+@accion a-2
+titulo: Bump the schema version
+comando: change version in the @esquema block; the hash changes and indexes re-derive by themselves
+@@
+
+@accion a-3
+titulo: Syntax change
+comando: edit internal/lnd/parser.go and run go test ./internal/lnd (parity with the validator)
+@@
+
+@nota n-pruebas
+tipo: info
+
+`go test ./...` runs everything; the vec build needs `-tags "vec sqlite_fts5"` and the CGO flags from tools/build.sh. TestParidad needs a local lnd-format checkout; without it, it is skipped. Bench: `go test -run x -bench . ./internal/indice`. Status and decisions in @(bitacora-paquidermus#h-avance).
+@@
