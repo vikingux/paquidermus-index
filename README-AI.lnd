@@ -1,5 +1,5 @@
 # Paquidermus: guide for AI agents
-Local Go index of .lnd files. Read this before touching the code.
+Local Go index of .lnd files. Covers Paquidermus v0.3.0. Read this before touching the code.
 
 // perfil: lnd-1.1 · id: readme-ai-paquidermus · ámbito: repo/paquidermus
 
@@ -9,6 +9,7 @@ Local Go index of .lnd files. Read this before touching the code.
 titulo: Code map
 item: cmd/paquidermus/main.go: CLI in English; flags work in any position; -C DIR; Spanish aliases (aliasCmd, aliasFlag, aliasSub) warn and live one release
 item: cmd/paquidermus/delegar.go: single entry point; the static build execs paquidermus-vec (own dir, then PATH) for embed and for query/context/scan/mcp when embeddings are on or --hybrid; env PAQUIDERMUS_DELEGATED=1 and the vec build never re-exec; version/commit via -ldflags -X main.version/main.commit
+item: cmd/paquidermus/serve.go: serve, serve token new, serve ns new, healthcheck
 item: internal/lnd: generic parser; mirrors tools/lnd_check_v12.py (TestParidad)
 item: esquema/: embedded lnd-esquema.lnd and esquema.go (layers, hash, canon)
 item: internal/indice: SQLite (DDL in esquema_sql.go), scan, derive, query, verify
@@ -16,8 +17,13 @@ item: internal/indice/admin.go: Search (auto hybrid with keyword fallback), MCP 
 item: internal/indice/avisos.go: Refresh, Inconsistencies, .paquidermus/log.lnd (dedupe, cap LogMax); warn, never block or auto-fix
 item: internal/indice/db_novec.go and db_vec.go: the two engines, by build tag; embed and knn only in vec
 item: internal/indice/embed.go: Ollama/OpenAI client, ConsultaHibrida (RRF k = 60); tests use an httptest server, no real Ollama
+item: internal/indice/embed_cola.go: endpoint defaults table, per-endpoint Limiter (concurrency + rate, process-wide), transient errors, EmbedPlan/EmbedJob, fallback Router (off|auto|always, circuit breaker, compatibility probe)
+item: internal/indice/usage.go: per-namespace metering, .paquidermus/usage/YYYY-MM.jsonl append-only; ReadUsage aggregates (CLI usage, GET /usage/NS)
+item: internal/server/queue.go: shared EmbedQueue (workers from embed_workers; priority new/changed > backfill; round-robin per namespace; backoff; derived from the index, so it resumes after restart)
 item: internal/generar: INDEX.lnd, AGENTS.md, llms.txt, SKILL.md
-item: internal/mcp: stdio MCP server; read-only tools open, admin tools behind the token
+item: internal/mcp: MCP core (Session.Handle + Authz); stdio and the HTTP server share it; over HTTP the token param is dropped and schema_update is hidden
+item: internal/server: paquidermus serve; ROOT/server.lnd (@token name/hash/namespaces/access read|write|admin), namespaces, Process = digest + scan, watcher, background embed; HTTP /mcp/NS, /ingest, /files, /healthz, Origin check
+item: internal/digest: non-.lnd originals in NS/inbox → NS/digest/PATH.lnd (@fuente + @nota chunks); rules in esquema/digest-tipos.lnd; PDF via pdftotext; idempotent by sha256
 item: tools/: build.sh, gen_esquema.py, paridad.py
 @@
 
@@ -39,7 +45,14 @@ item: Anchors PATH#ID@HASH (12 hex of block sha256, %XX escaping for % # @ white
 item: Agents start with context (search + 1-hop rel, packed into a token budget), then changes --since CURSOR (tombstones for deletions)
 item: Defaults: mcp_auth_read none, mcp_auth_write token; a token level without a token is disabled, never open
 item: Config stores only the sha256 of the MCP tokens (mcp_token, mcp_token_read) (or a secret://env/VAR reference); compare in constant time
+item: Server: a token only sees its namespaces (403 otherwise); read ⊂ write (ingest) ⊂ admin (scan, embed, index, verify); namespace names ^[a-z0-9][a-z0-9_-]{0,62}$; paths with .., dot parts or backslashes refused
+item: Digest never modifies originals and never writes outside NS/digest; the digest of a deleted original is removed; digest type knowledge goes in esquema/digest-tipos.lnd, not Go
+item: Embedding never runs inside a request on the server: plan and store under the namespace lock, the HTTP call outside it; queries never wait for embeddings
+item: The queue is never persisted on its own: it is derived from the index (missing vectors + emb_backfill), so replays are idempotent
+item: A fallback endpoint must serve the same model; it is used only after the probe (same dimension, cosine >= embeddings_fallback_min_similarity); only transient errors (network, timeout, 5xx) open the breaker
+item: Usage metering never breaks embedding and never stores credentials (endpoint host only)
 item: English is the standard for commands, flags, MCP names, config keys and messages; SPEC block types and keys stay as the SPEC defines them
+item: The Docker image is delivered privately to licensed customers; do not document or assume in-repo Docker or compile paths
 @@
 
 @runbook rb-cambio-spec
