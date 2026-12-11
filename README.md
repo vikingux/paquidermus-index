@@ -2,14 +2,14 @@
 
 Portable index and memory for AI projects written in LANDDY `.lnd` files. One binary, one derived SQLite file (`.paquidermus/index.db`), no services. Agents (and people) search and cite blocks instead of reading whole files, follow what changed since their last visit, and talk to it over MCP.
 
-Version **v0.3.0**. Linux amd64 binaries only; the source code is private. See `LICENSE`.
+Version **v0.4.0**. Linux amd64 binaries only; the source code is private. See `LICENSE`.
 
 ## Installation
 
-1. Download `paquidermus-v0.3.0-linux-amd64.zip` from [Releases](https://github.com/vikingux/paquidermus-index/releases) and unzip it:
+1. Download `paquidermus-v0.4.0-linux-amd64.zip` from [Releases](https://github.com/vikingux/paquidermus-index/releases) and unzip it:
 
    ```sh
-   python3 -m zipfile -e paquidermus-v0.3.0-linux-amd64.zip .   # or: unzip paquidermus-v0.3.0-linux-amd64.zip
+   python3 -m zipfile -e paquidermus-v0.4.0-linux-amd64.zip .   # or: unzip paquidermus-v0.4.0-linux-amd64.zip
    ```
 
 2. Put **both** binaries in the same directory on your `PATH`:
