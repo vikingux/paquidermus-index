@@ -1,0 +1,1325 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Paquidermus v0.5.1: memoria e índice local en archivos .lnd para personas y agentes de IA. Qué es, todas las funciones, guías de uso por nivel y prompts listos para copiar.">
+<title>Paquidermus v0.5.1 · memoria e índice local en .lnd</title>
+<style>
+:root{
+  --paper:#F3EFE5; --paper-2:#EBE6D9; --surface:#FAF8F2;
+  --ink:#1B211D; --ink-2:#3E4641; --muted:#5C635E;
+  --line:#D9D3C4; --line-2:#C7C0AE;
+  --accent:#0B6E4F; --accent-ink:#08573E; --accent-soft:#DCE9E1;
+  --copper:#B4551F; --copper-soft:#F3E2D6;
+  --code-bg:#1E2420; --code-ink:#E6E2D6; --code-line:#333B35;
+  --shadow:0 1px 2px rgba(27,33,29,.05), 0 6px 20px -12px rgba(27,33,29,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --r:6px;
+}
+html[data-theme="dark"]{
+  --paper:#151815; --paper-2:#1C201C; --surface:#1A1E1A;
+  --ink:#E8E4D8; --ink-2:#CFCBBF; --muted:#A3A89E;
+  --line:#2E342E; --line-2:#3C443C;
+  --accent:#5FBE97; --accent-ink:#7FD0AC; --accent-soft:#1E332A;
+  --copper:#E08A55; --copper-soft:#3A2A20;
+  --code-bg:#0F120F; --code-ink:#E2DED2; --code-line:#2A302A;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,5vw,3.7rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3vw,2.35rem)}
+h3{font-size:1.3rem}
+h4{font-size:1.1rem}
+p{margin:.6em 0}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);padding:.08em .35em;border-radius:4px;border:1px solid var(--line)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;z-index:50}
+.skip:focus{left:8px}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:1.2rem}
+.brand svg{display:block}
+.brand .ver{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;margin-left:2px}
+.top nav{margin-left:auto;display:flex;gap:18px;font-size:.92rem}
+.top nav a{color:var(--ink-2);text-decoration:none}
+.top nav a:hover{color:var(--accent-ink)}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:var(--r);cursor:pointer}
+.iconbtn:hover{border-color:var(--accent)}
+html[data-theme="light"] .i-moon{display:none}
+html[data-theme="dark"] .i-sun{display:none}
+
+/* estructura */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+.toc{position:sticky;top:84px;align-self:start;padding:48px 0;font-size:.9rem}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.toc a.cur{color:var(--accent-ink);border-left-color:var(--accent)}
+.toc .sub a{padding-left:28px;font-size:.84rem}
+main{min-width:0;padding-bottom:80px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section.hero{border-top:0;padding:64px 0 56px}
+
+/* etiquetas de bloque tipo .lnd */
+.tag{display:inline-block;font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.01em;margin-bottom:14px}
+.tag b{color:var(--accent-ink);font-weight:500}
+.lead{font-size:1.2rem;line-height:1.55;color:var(--ink-2);max-width:62ch}
+.muted{color:var(--muted)}
+
+/* héroe */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:start}
+.hero h1{margin-bottom:20px}
+.hero h1 em{font-style:italic;color:var(--accent-ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .btn.primary{color:#0E1A14}
+.btn.primary:hover{background:var(--accent-ink)}
+.lndcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);font-family:var(--mono);font-size:.82rem;line-height:1.7;overflow:hidden}
+.lndcard .hd{padding:8px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.74rem;display:flex;justify-content:space-between}
+.lndcard pre{margin:0;padding:14px 16px;white-space:pre;overflow:auto;color:var(--ink-2)}
+.lndcard .k{color:var(--accent-ink)}
+.lndcard .c{color:var(--muted)}
+
+/* cifras */
+.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig{padding:18px 18px 18px 0}
+.fig+.fig{padding-left:18px;border-left:1px solid var(--line)}
+.fig b{display:block;font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.1;letter-spacing:-.02em}
+.fig span{display:block;font-size:.86rem;color:var(--muted);margin-top:6px;line-height:1.4}
+.fig-note{font-size:.8rem;color:var(--muted);margin-top:8px}
+
+/* diagrama */
+.diagram{margin:36px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram .lbl{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.diagram .sm{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.diagram .box{fill:var(--paper);stroke:var(--line-2)}
+.diagram .boxA{fill:var(--accent-soft);stroke:var(--accent)}
+.diagram .ln{stroke:var(--muted);stroke-width:1.2;fill:none}
+.diagram .acc{fill:var(--accent)}
+
+/* dos columnas de texto */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}
+.cols h3{margin-bottom:6px}
+
+/* funciones */
+.feat{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat .side .n{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.feat h3{margin-top:4px}
+.feat ul{padding-left:1.1em;margin:.4em 0}
+.feat li{margin:.25em 0}
+.feat .body>*:first-child{margin-top:0}
+
+/* bloques de código */
+.code{position:relative;margin:14px 0;background:var(--code-bg);border:1px solid var(--code-line);border-radius:var(--r);box-shadow:var(--shadow)}
+.code .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--code-line);color:#9DA59B;font-family:var(--mono);font-size:.72rem}
+.code pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.code pre{margin:0;padding:14px 16px;overflow:auto;color:var(--code-ink);font-family:var(--mono);font-size:.84rem;line-height:1.6;tab-size:2}
+.code.prompt pre{white-space:pre-wrap;word-break:break-word}
+.copy{display:inline-flex;align-items:center;gap:6px;font:500 .75rem var(--sans);padding:4px 10px;border-radius:4px;border:1px solid #4A544C;background:#2A312C;color:#E6E2D6;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.copy:hover{border-color:#7FD0AC}
+.copy.ok{background:#0B6E4F;border-color:#0B6E4F;color:#fff}
+.copy.err{background:#B4551F;border-color:#B4551F;color:#fff}
+.copy svg{flex:none}
+
+/* tablas */
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+td code{white-space:nowrap}
+.tbl{overflow-x:auto}
+
+/* avisos */
+.note{border-left:3px solid var(--copper);background:var(--copper-soft);padding:10px 14px;border-radius:0 var(--r) var(--r) 0;font-size:.93rem;margin:14px 0}
+.note b{color:var(--copper)}
+.tip{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 var(--r) var(--r) 0;font-size:.93rem;margin:14px 0}
+
+/* pestañas */
+.tabs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0 8px;position:sticky;top:61px;background:var(--paper);padding:10px 0;z-index:10}
+.tabs{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:3px;gap:2px}
+.tabs button{font:500 .92rem var(--sans);padding:7px 16px;border:0;background:transparent;color:var(--ink-2);border-radius:6px;cursor:pointer;transition:background .18s,color .18s}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--accent-ink);box-shadow:var(--shadow)}
+.tabs-bar .spacer{flex:1}
+.ghost{font:500 .86rem var(--sans);padding:7px 12px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+.ghost[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.panel{padding-top:12px}
+.panel[hidden]{display:none}
+.panel.anim{animation:swap .18s ease-out}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-h{display:none;margin:28px 0 4px;padding-top:18px;border-top:1px dashed var(--line-2)}
+.all .panel-h{display:block}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps>li{counter-increment:s;position:relative;padding:6px 0 14px 48px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.95rem;color:var(--accent-ink)}
+.steps h4{margin:4px 0 4px}
+
+/* guía IA */
+.rules{counter-reset:r;list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:.8rem;color:var(--accent-ink);padding-top:3px}
+.prompt-block{margin:28px 0}
+.prompt-block h3{margin-bottom:4px}
+.prompt-block .meta{font-size:.86rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:32px 24px 48px;color:var(--muted);font-size:.88rem}
+footer .in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.ver-inline{font-family:var(--mono);font-size:.5em;vertical-align:.35em;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:2px 10px;margin-left:6px;letter-spacing:0}
+.dh{margin:36px 0 8px;padding-top:18px;border-top:1px dashed var(--line-2)}
+table.cmp td:first-child{color:var(--muted);white-space:nowrap}
+.fin{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+
+/* entrada */
+.hero-grid>*{animation:rise .42s ease-out both}
+.hero-grid>*:nth-child(2){animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media (max-width:960px){
+  .wrap{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .figures{grid-template-columns:repeat(2,1fr)}
+  .fig:nth-child(3){border-left:0;padding-left:0}
+  .fig:nth-child(n+3){border-top:1px solid var(--line)}
+  .feat{grid-template-columns:1fr;gap:8px}
+  .cols{grid-template-columns:1fr}
+  .top nav{display:none}
+}
+@media (max-width:700px){
+  table.cmp, table.cmp tbody, table.cmp tr, table.cmp td{display:block;width:100%}
+  table.cmp thead{display:none}
+  table.cmp tr{border-bottom:1px solid var(--line);padding:8px 0}
+  table.cmp td{border:0;padding:3px 0}
+  table.cmp td:first-child{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+  table.cmp td:nth-child(2)::before{content:"memoria-server:v0.5.1 · ";font-family:var(--mono);font-size:.78rem;color:var(--accent-ink)}
+  table.cmp td:nth-child(3)::before{content:"paquidermus:v0.5.1 · ";font-family:var(--mono);font-size:.78rem;color:var(--accent-ink)}
+  table.cmp td[colspan]::before{content:none!important}
+}
+@media (max-width:520px){
+  body{font-size:1rem}
+  .top-in{padding:10px 16px}
+  .wrap{padding:0 16px}
+  section{padding:44px 0}
+  .figures{grid-template-columns:1fr 1fr}
+  .tabs button{padding:7px 11px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  .top,.toc,.tabs-bar,.copy,.skip,.actions{display:none!important}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .wrap{display:block;max-width:none;padding:0}
+  section{padding:20px 0;break-inside:auto}
+  .panel[hidden]{display:block!important}
+  .panel-h{display:block}
+  .code{background:#F4F2EC;border-color:#CCC;box-shadow:none;break-inside:avoid}
+  .code pre,.code pre code{color:#111}.code pre{white-space:pre-wrap}
+  .code .bar{color:#444;border-color:#CCC}
+  a{color:#000}
+  .diagram,.lndcard{box-shadow:none}
+}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('pq-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#inicio" aria-label="Paquidermus, inicio">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 8h5M7 12h12M7 16h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 7v3M20 7v3" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Paquidermus <span class="ver">v0.5.1</span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#que-es">Qué es</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#uso">Modo de uso</a>
+      <a href="#docker">Docker</a>
+      <a href="#caso-de-uso">Caso real</a>
+      <a href="#ias">Guía para IAs</a>
+    </nav>
+    <button class="iconbtn" id="theme" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+      <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="toc" aria-label="Índice de la página">
+    <ol>
+      <li><a href="#que-es">Qué es</a></li>
+      <li><a href="#funciones">Todas las funciones</a></li>
+      <li><a href="#docker">Docker v0.5.1</a></li>
+      <li><a href="#uso">Modo de uso</a>
+        <ol class="sub" style="list-style:none;padding:0">
+          <li><a href="#novato">Novato</a></li>
+          <li><a href="#medio">Medio</a></li>
+          <li><a href="#avanzado">Avanzado</a></li>
+        </ol>
+      </li>
+      <li><a href="#caso-de-uso">Caso real: Montecristi</a></li>
+      <li><a href="#ias">Guía para IAs</a></li>
+      <li><a href="#prompts">Prompts listos</a></li>
+    </ol>
+  </aside>
+
+  <main id="contenido">
+
+    <!-- HÉROE -->
+    <section class="hero" id="inicio">
+      <div class="hero-grid">
+        <div>
+          <span class="tag"><b>@producto</b> paquidermus · v0.5.1</span>
+          <h1>Tu memoria de trabajo, en archivos <em>.lnd</em> que puedes leer.</h1>
+          <p class="lead">Paquidermus indexa notas y documentos escritos en LANDDY <code>.lnd</code>, texto plano con bloques, y deja que personas y agentes de IA encuentren y citen un bloque concreto en vez de releer carpetas enteras. El índice es un archivo SQLite local que se puede borrar y reconstruir. No hace falta nube.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1" rel="noopener">Descargar v0.5.1 para Linux</a>
+            <a class="btn" href="#novato">Empezar desde cero</a>
+            <a class="btn" href="#docker">Docker v0.5.1</a>
+            <a class="btn" href="#prompts">Prompts para agentes</a>
+          </div>
+        </div>
+        <figure class="lndcard" style="margin:0" aria-label="Ejemplo de bloque .lnd y su cita">
+          <div class="hd"><span>notas/proyecto.lnd</span><span>lnd-1.1</span></div>
+<pre><span class="c">// perfil: lnd-1.1</span>
+
+<span class="k">@tarea</span> t-1
+titulo: Revisar el contrato del proveedor
+estado: pendiente
+<span class="k">@@</span>
+
+<span class="k">@decision</span> d-1
+pregunta: ¿Qué base de datos usar?
+opcion: SQLite
+estado: aceptada
+<span class="k">@@</span>
+
+<span class="c">// cita con hash, devuelta por la búsqueda:</span>
+<span class="c">// notas/proyecto.lnd#d-1@a88bd8c26a4c</span></pre>
+        </figure>
+      </div>
+
+      <div class="figures" aria-label="Cifras de la v0.5.1">
+        <div class="fig"><b>37 ms</b><span>búsqueda MCP, p95, con 20.027 archivos (antes 100 ms)</span></div>
+        <div class="fig"><b>124 ms</b><span>consulta CLI <code>query</code>, p95, mismo corpus (antes 444 ms)</span></div>
+        <div class="fig"><b>92.048</b><span>bloques indexados en esa prueba de 20.027 archivos</span></div>
+        <div class="fig"><b>1</b><span>binario estático, sin CGO ni servicios externos</span></div>
+      </div>
+      <p class="fig-note">Medición de la v0.5.1 sobre un corpus sintético. El objetivo del roadmap era 50 ms en MCP y 150 ms en CLI.</p>
+    </section>
+
+    <!-- QUÉ ES -->
+    <section id="que-es">
+      <span class="tag"><b>@seccion</b> que-es</span>
+      <h2>Qué es Paquidermus</h2>
+      <p class="lead">Es un índice y una memoria portátil para proyectos que trabajan con IA. Lee tus archivos <code>.lnd</code>, los parte en bloques y guarda en <code>.paquidermus/index.db</code> el texto, los tipos, los estados y las relaciones de cada bloque.</p>
+
+      <div class="diagram" role="img" aria-label="Flujo: archivos .lnd y documentos entran por la bandeja, se indexan en SQLite FTS5 y se consultan desde la terminal o desde agentes por MCP">
+        <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="acc"/></marker></defs>
+          <rect class="box" x="10" y="30" width="200" height="70" rx="6"/>
+          <text class="lbl" x="26" y="58">Archivos .lnd</text>
+          <text class="sm" x="26" y="80">notas, planes, bitácoras</text>
+          <rect class="box" x="10" y="120" width="200" height="70" rx="6"/>
+          <text class="lbl" x="26" y="148">Bandeja inbox/</text>
+          <text class="sm" x="26" y="170">PDF, Office, correo, .zip</text>
+          <rect class="box" x="10" y="210" width="200" height="60" rx="6"/>
+          <text class="lbl" x="26" y="236">Memory Defense</text>
+          <text class="sm" x="26" y="256">redacta antes de indexar</text>
+
+          <path class="ln" d="M210 65 C250 65 250 140 290 140" marker-end="url(#ar)"/>
+          <path class="ln" d="M210 155 L290 155" marker-end="url(#ar)"/>
+          <path class="ln" d="M210 240 C250 240 250 172 290 172" marker-end="url(#ar)"/>
+
+          <rect class="boxA" x="295" y="95" width="250" height="120" rx="6"/>
+          <text class="lbl" x="312" y="124">Índice local</text>
+          <text class="sm" x="312" y="146">.paquidermus/index.db</text>
+          <text class="sm" x="312" y="166">SQLite FTS5 · vectores opcionales</text>
+          <text class="sm" x="312" y="186">derivado: se borra y se rehace</text>
+
+          <path class="ln" d="M545 130 C590 130 590 70 640 70" marker-end="url(#ar)"/>
+          <path class="ln" d="M545 180 C590 180 590 230 640 230" marker-end="url(#ar)"/>
+
+          <rect class="box" x="645" y="30" width="245" height="80" rx="6"/>
+          <text class="lbl" x="662" y="58">Personas, en la terminal</text>
+          <text class="sm" x="662" y="80">query · recall · context</text>
+          <text class="sm" x="662" y="98">summary · meta · resolve</text>
+          <rect class="box" x="645" y="190" width="245" height="80" rx="6"/>
+          <text class="lbl" x="662" y="218">Agentes de IA, por MCP</text>
+          <text class="sm" x="662" y="240">stdio o HTTP · search · recall</text>
+          <text class="sm" x="662" y="258">get · resolve · meta · inbox</text>
+        </svg>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h3>Texto plano como fuente</h3>
+          <p>Tus <code>.lnd</code> son la verdad. Paquidermus nunca los reescribe: solo genera <code>INDEX.lnd</code>, <code>AGENTS.md</code>, <code>llms.txt</code>, <code>SKILL.md</code> y lo que va dentro de <code>.paquidermus/</code>. Puedes abrir cualquier nota con un editor de texto y leerla sin el programa.</p>
+        </div>
+        <div>
+          <h3>Bloques en vez de archivos</h3>
+          <p>Un <code>.lnd</code> se divide en bloques <code>@tipo id … @@</code>: una tarea, una decisión, una nota. Cada resultado trae una cita <code>ruta#id@hash</code>, donde el hash son 12 caracteres del sha256 del bloque. Si el bloque cambia, <code>resolve</code> lo marca como desactualizado.</p>
+        </div>
+        <div>
+          <h3>Búsqueda local y rápida</h3>
+          <p>La búsqueda por palabras usa SQLite FTS5. Con <code>paquidermus-vec</code> y un modelo de embeddings se suma la búsqueda por significado, y ambas se combinan con RRF. Si el modelo no responde, vuelve a palabras clave sin fallar.</p>
+        </div>
+        <div>
+          <h3>Hecho para agentes</h3>
+          <p>Un agente habla con Paquidermus por MCP, en local por stdio o por HTTP con el servidor. Pide solo los bloques que necesita, con un presupuesto de tokens, y sigue los cambios desde su última visita con <code>changes</code>.</p>
+        </div>
+      </div>
+      <p class="fin" style="margin-top:28px">@@</p>
+    </section>
+
+    <!-- FUNCIONES -->
+    <section id="funciones">
+      <span class="tag"><b>@seccion</b> funciones · v0.5.1</span>
+      <h2>Todas las funciones</h2>
+      <p class="lead">Nueve piezas, en el orden en que suelen hacer falta.</p>
+
+      <article class="feat">
+        <div class="side"><span class="n">f-01</span><h3>Índice local y escrituras atómicas</h3></div>
+        <div class="body">
+          <p><code>paquidermus init</code> crea <code>.paquidermus/</code> con <code>config.lnd</code> e <code>index.db</code>, e indexa cada <code>.lnd</code>. Después, <code>scan</code> actualiza solo lo que cambió, y <code>query</code>, <code>get</code> y <code>stats</code> lo hacen solos antes de responder. <code>watch</code> reindexa al guardar.</p>
+          <p>Los archivos persistentes se escriben con <code>atomicfs</code>: archivo temporal en la misma carpeta, fsync, rename y fsync de la carpeta. Si se corta la luz, queda el archivo anterior o el nuevo, nunca uno a medias.</p>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="side"><span class="n">f-02</span><h3>Búsqueda, recall en 4 vías y contexto</h3></div>
+        <div class="body">
+          <p><code>query</code> busca con filtros por tipo, estado, archivo, familia o faceta. <code>context</code> arma los bloques que responden una pregunta, más sus vecinos a una relación, dentro de un presupuesto de tokens.</p>
+          <p><code>recall</code> combina cuatro listas ordenadas con Reciprocal Rank Fusion (k = 60), sin LLM:</p>
+          <ul>
+            <li><code>bm25</code>: palabras clave con FTS5.</li>
+            <li><code>vector</code>: vecinos por significado con sqlite-vec (solo con <code>paquidermus-vec</code> y vectores del modelo configurado).</li>
+            <li><code>graph</code>: bloques a una relación de los mejores resultados.</li>
+            <li><code>temporal</code>: bloques con fecha dentro de una ventana, o los más recientes.</li>
+          </ul>
+          <p>El resultado se recorta a <code>--max-tokens</code> (2.000 por defecto). No lee el reloj, así que la misma pregunta sobre el mismo índice da la misma respuesta.</p>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="side"><span class="n">f-03</span><h3>Resúmenes y metadatos</h3></div>
+        <div class="body">
+          <p><code>summary</code> hace resúmenes extractivos: el título del bloque y su primera frase, o hasta tres datos <code>clave: valor</code>. <code>context --summaries</code> devuelve una o dos líneas por bloque más un resumen por archivo, y con <code>--format lnd</code> lo entrega como documento lnd-1.1 válido.</p>
+          <p><code>meta</code> describe los archivos sin mostrar contenido: tamaño, fecha, MIME, sha256, número de bloques y tipos, bloques ocultos (solo la cuenta) y hallazgos de Memory Defense. Sirve para ver qué hay antes de leer.</p>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="side"><span class="n">f-04</span><h3>Bandeja de entrada</h3></div>
+        <div class="body">
+          <p><code>paquidermus inbox</code> convierte lo que dejas en <code>inbox/</code> en archivos <code>.lnd</code> dentro de <code>digest/</code>, sin tocar los originales. Funciona en cualquier workspace, sin servidor.</p>
+          <div class="tbl"><table>
+            <thead><tr><th>Formato</th><th>Cómo se lee</th></tr></thead>
+            <tbody>
+              <tr><td><code>.docx</code> <code>.xlsx</code> <code>.pptx</code> <code>.odt</code> <code>.ods</code> <code>.odp</code></td><td>Texto extraído en Go, sin herramientas externas.</td></tr>
+              <tr><td>PDF</td><td>Con <code>pdftotext</code> (poppler-utils).</td></tr>
+              <tr><td><code>.eml</code> <code>.mbox</code></td><td>Asunto, remitente, destinatarios, fecha, cuerpo y adjuntos; un bloque de fuente por mensaje.</td></tr>
+              <tr><td><code>.html</code> <code>.htm</code></td><td>Se reduce a texto. No ejecuta ni descarga nada.</td></tr>
+              <tr><td><code>.zip</code></td><td>Modo <code>archive</code>: un solo <code>.lnd</code> con cada archivo de dentro.</td></tr>
+              <tr><td>Otros binarios</td><td>Solo metadatos: nombre, MIME, tamaño y sha256.</td></tr>
+            </tbody>
+          </table></div>
+          <p><code>--watch</code> vigila la carpeta, <code>--agent NOMBRE</code> limita el trabajo a <code>inbox/NOMBRE</code> y <code>inbox status</code> muestra cada original como procesado o fallido. Los fallos quedan además en <code>.paquidermus/log.lnd</code> con <code>codigo: inbox-failed</code>.</p>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="side"><span class="n">f-05</span><h3>Lector de .zip en memoria</h3></div>
+        <div class="body">
+          <p>Con <code>zip: yes</code>, los <code>.lnd</code> que hay dentro de un <code>.zip</code> del workspace se indexan sin extraer nada, en solo lectura, con rutas como <code>dir/a.zip!/inner/x.lnd</code>. Viene <strong>desactivado</strong>: un zip de respaldo duplicaría los ids.</p>
+          <p>Los límites cuentan los bytes que de verdad se descomprimen: 256 MiB el archivo, 256 MiB en total, 32 MiB por entrada, 10.000 entradas y ratio de compresión 100. Rechaza rutas con <code>..</code>, rutas absolutas, barras invertidas, enlaces simbólicos y zips dentro de zips.</p>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="side"><span class="n">f-06</span><h3>Memory Defense</h3></div>
+        <div class="body">
+          <p>Detecta secretos y datos personales <em>antes</em> de indexar. Tiene tres modos: <code>off</code> (por defecto), <code>redact</code>, que cambia cada hallazgo por <code>[REDACTED:tipo]</code>, y <code>block</code>, que deja fuera del índice el bloque entero.</p>
+          <ul>
+            <li>Secretos: claves privadas, claves AWS, tokens de GitHub y Slack, claves de API, JWT, tokens Bearer, cadenas de conexión y contraseñas.</li>
+            <li>Datos personales: correo, teléfono, tarjeta (Luhn), SSN, IPv4, IPv6, IBAN, y cédula y RUC de Ecuador con sus dígitos verificadores.</li>
+          </ul>
+          <p><code>paquidermus defense</code> muestra el modo y el registro: archivo, línea, bloque y tipo, nunca el valor. La detección es por patrones: reduce fugas accidentales, pero no demuestra que un texto esté limpio.</p>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="side"><span class="n">f-07</span><h3>Integridad firmada con Ed25519</h3></div>
+        <div class="body">
+          <p><code>integrity build</code> calcula el sha256 de cada <code>.lnd</code> y de cada bloque, y firma el manifiesto <code>.paquidermus/integrity.json</code>. <code>integrity verify</code> revisa la firma y lista archivos y bloques añadidos, quitados o modificados: sale con 3 si la firma es mala o no es de confianza, y con 4 si cambió el contenido.</p>
+          <p>La clave de firma nunca se guarda en el workspace. Para que solo pase tu clave, fíjala con <code>integrity_public_key</code>. Con <code>zip: yes</code>, el manifiesto incluye también lo que hay dentro de los zips.</p>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="side"><span class="n">f-08</span><h3>Esquemas, packs, citas y bloques ocultos</h3></div>
+        <div class="body">
+          <ul>
+            <li><strong>Esquema actualizable.</strong> Un tipo desconocido se indexa igual, nunca es un error. <code>schema update</code> instala una capa propia del workspace.</li>
+            <li><strong>Packs.</strong> <code>schema install logistics</code> o <code>schema install kit</code> añaden tipos de un dominio; <code>kit</code> trae 18 tipos como <code>recipe</code> (<code>@receta</code>) o <code>trip</code> (<code>@viaje</code>). <code>schema lock</code> fija versión y hash de cada pack.</li>
+            <li><strong>Alias con alcance.</strong> Un alias de pack no puede reasignar un nombre del registro ni de otro pack; la colisión se informa como <code>LND-ESQ-010</code> en <code>schema check</code>.</li>
+            <li><strong>Citas.</strong> <code>resolve</code> verifica <code>ruta#id@hash</code> y también la forma 1.4 <code>doc · @type id · h:12hex</code>, comprobando el tipo. <code>export citations</code> escribe un <code>.citations.json</code> por archivo para visores sin conexión.</li>
+            <li><strong>Bloques ocultos.</strong> <code>oculto: si</code> o <code>hidden: yes</code> los saca de todas las búsquedas salvo con <code>--include-hidden</code>.</li>
+            <li><strong>Mejora continua.</strong> <code>@schema-change</code> admite <code>problem</code>, <code>rationale</code>, <code>predicted_impact</code> y <code>observed_impact</code>, agrupados en <code>schema check --impact</code>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="side"><span class="n">f-09</span><h3>MCP y servidor memoria-server</h3></div>
+        <div class="body">
+          <p><code>paquidermus mcp</code> sirve MCP por stdio para un cliente local. <code>paquidermus serve</code> levanta un servidor HTTP con varios espacios de nombres, cada uno en su carpeta con su propio índice. Los tokens tienen alcance por espacio y tres niveles: <code>read</code>, <code>write</code> y <code>admin</code>.</p>
+          <p>La imagen <code>memoria-server</code> es distroless, de unos 19 MB, sin shell y como usuario sin privilegios. Las compilaciones con licencia exigen una licencia Ed25519 que se comprueba sin red. Incluye búsqueda por palabras y un reordenamiento opcional (<code>rerank: yes</code>) con un modelo local.</p>
+          <p><a href="#docker">Ver la sección Docker v0.5.1</a>: las dos imágenes, <code>docker run</code>, Compose y la licencia.</p>
+        </div>
+      </article>
+      <p class="fin">@@</p>
+    </section>
+
+    <!-- DOCKER -->
+    <section id="docker">
+      <span class="tag"><b>@seccion</b> docker · v0.5.1</span>
+      <h2>Docker <span class="ver-inline">v0.5.1</span></h2>
+      <p class="lead">El servidor de Paquidermus corre en un contenedor con el volumen <code>/data</code> y el puerto <code>8080</code>. Hay dos imágenes, ambas etiquetadas <code>v0.5.1</code>. Los ejemplos de abajo usan esa etiqueta.</p>
+
+      <div class="tbl"><table class="cmp">
+        <thead><tr><th></th><th><code>memoria-server:v0.5.1</code></th><th><code>paquidermus:v0.5.1</code></th></tr></thead>
+        <tbody>
+          <tr><td>Para qué</td><td>Imagen de servidor para clientes con licencia</td><td>Imagen completa del servidor</td></tr>
+          <tr><td>Base</td><td>Distroless <code>static-debian13:nonroot</code>, sin shell</td><td><code>debian:trixie-slim</code> con <code>pdftotext</code></td></tr>
+          <tr><td>Usuario</td><td><code>65532</code>, sin privilegios</td><td><code>10001</code>, sin privilegios</td></tr>
+          <tr><td>Tamaño</td><td>Unos 19 MB</td><td>Mayor: lleva dos binarios y poppler-utils</td></tr>
+          <tr><td>Binarios</td><td>Solo <code>paquidermus</code> estático</td><td><code>paquidermus</code> y <code>paquidermus-vec</code></td></tr>
+          <tr><td>Búsqueda</td><td>Palabras clave (FTS5) y rerank opcional</td><td>Palabras clave, vectores (sqlite-vec) y búsqueda híbrida</td></tr>
+          <tr><td>PDF en la bandeja</td><td>No trae <code>pdftotext</code></td><td>Sí</td></tr>
+          <tr><td>Licencia</td><td>Las compilaciones con licencia exigen una licencia Ed25519, comprobada sin red</td><td>Sin comprobación de licencia</td></tr>
+          <tr><td>Común</td><td colspan="2">Volumen <code>/data</code>, puerto <code>8080</code>, <code>HEALTHCHECK</code> con <code>paquidermus healthcheck</code> contra <code>/healthz</code>, entrada <code>paquidermus serve</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="dh">memoria-server v0.5.1</h3>
+      <p>Servidor MCP por HTTP con varios espacios de nombres, cada uno en su carpeta de <code>/data</code> y con su propio índice. La licencia se busca, en este orden, en <code>--license ARCHIVO</code>, en la variable <code>PAQUIDERMUS_LICENSE</code> (el JSON), en <code>PAQUIDERMUS_LICENSE_FILE</code> y en <code>/data/license.json</code>. Si falta, está alterada, caducó o no incluye la función <code>server</code>, una compilación con licencia no arranca.</p>
+      <div class="code"><div class="bar"><span>docker run · memoria-server:v0.5.1</span><button class="copy" type="button"></button></div><pre><code>docker run -d --name memoria \
+  -p 127.0.0.1:8080:8080 \
+  -v memoria-data:/data \
+  -v "$PWD/license.json:/run/license.json:ro" \
+  -e PAQUIDERMUS_LICENSE_FILE=/run/license.json \
+  --read-only --security-opt no-new-privileges:true --cap-drop ALL \
+  --restart unless-stopped \
+  memoria-server:v0.5.1
+
+# espacios y tokens (el token se muestra una sola vez)
+docker exec memoria /usr/local/bin/paquidermus serve ns new alpha
+docker exec memoria /usr/local/bin/paquidermus serve token new agent-a --ns alpha --access write
+
+# salud
+curl -s http://127.0.0.1:8080/healthz
+docker inspect --format '{{.State.Health.Status}}' memoria</code></pre></div>
+
+      <p>Con Compose, guarda la licencia en <code>./license/license.json</code>, junto al archivo <code>docker-compose.yml</code>. Esa carpeta nunca va a git.</p>
+      <div class="code"><div class="bar"><span>docker-compose.yml · memoria-server:v0.5.1</span><button class="copy" type="button"></button></div><pre><code>services:
+  memoria-server:
+    image: memoria-server:v0.5.1
+    restart: unless-stopped
+    environment:
+      PAQUIDERMUS_ROOT: /data
+      PAQUIDERMUS_LICENSE_FILE: /run/paquidermus/license.json
+      # o el JSON completo: PAQUIDERMUS_LICENSE: ${PAQUIDERMUS_LICENSE}
+    volumes:
+      - pq-data:/data
+      - ./license:/run/paquidermus:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  # Rerank local opcional (pesos abiertos MIT, en CPU):
+  # rerank:
+  #   image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.3
+  #   command: ["--model-id", "hindsight-ai/hs-rerank-1", "--auto-truncate"]
+  #   volumes: ["tei-cache:/data"]
+
+volumes:
+  pq-data:
+  # tei-cache:</code></pre></div>
+      <div class="code"><div class="bar"><span>terminal · compose</span><button class="copy" type="button"></button></div><pre><code>mkdir -p license &amp;&amp; cp /ruta/segura/license.json license/
+docker compose up -d
+docker compose exec memoria-server /usr/local/bin/paquidermus serve ns new alpha
+docker compose exec memoria-server /usr/local/bin/paquidermus serve token new agent-a --ns alpha --access write</code></pre></div>
+      <p>Para activar el rerank, descomenta el servicio <code>rerank</code> y pon esto en la configuración del espacio, o en <code>/data/config.template.lnd</code> para los espacios nuevos:</p>
+      <div class="code"><div class="bar"><span>config.lnd del espacio (dentro de @config)</span><button class="copy" type="button"></button></div><pre><code>rerank: yes
+rerank_url: http://rerank:80
+rerank_model: hindsight-ai/hs-rerank-1</code></pre></div>
+
+      <h3 class="dh">Imagen completa paquidermus:v0.5.1</h3>
+      <p>Trae <code>paquidermus-vec</code>, así que puede guardar vectores y buscar por significado si configuras embeddings, y <code>pdftotext</code> para leer PDF en la bandeja.</p>
+      <div class="code"><div class="bar"><span>docker run · paquidermus:v0.5.1</span><button class="copy" type="button"></button></div><pre><code>docker run -d --name pq \
+  -p 127.0.0.1:8080:8080 \
+  -v pq-data:/data \
+  paquidermus:v0.5.1
+
+docker exec pq paquidermus serve ns new alpha
+docker exec pq paquidermus serve token new agent-a --ns alpha --access write
+docker exec pq paquidermus healthcheck --url http://127.0.0.1:8080/healthz &amp;&amp; echo ok</code></pre></div>
+      <div class="code"><div class="bar"><span>docker-compose.yml · paquidermus:v0.5.1</span><button class="copy" type="button"></button></div><pre><code>services:
+  paquidermus:
+    image: paquidermus:v0.5.1
+    restart: unless-stopped
+    environment:
+      PAQUIDERMUS_ROOT: /data
+      # token opcional desde el entorno: «hash: secret://env/PQ_TOKEN_OPS» en server.lnd
+      PQ_TOKEN_OPS: ${PQ_TOKEN_OPS:-}
+    volumes:
+      - pq-data:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+volumes:
+  pq-data:</code></pre></div>
+
+      <h3 class="dh">Usar el servidor desde un agente</h3>
+      <div class="code"><div class="bar"><span>subir a la bandeja · configuración MCP por HTTP</span><button class="copy" type="button"></button></div><pre><code>curl -T informe.pdf -H "Authorization: Bearer $PQ" \
+  http://127.0.0.1:8080/ingest/alpha/informes/informe.pdf
+
+{ "mcpServers": { "paquidermus": { "url": "http://127.0.0.1:8080/mcp/alpha",
+  "headers": { "Authorization": "Bearer ${PQ_TOKEN}" } } } }</code></pre></div>
+      <div class="note"><b>Licencia:</b> una imagen <code>memoria-server</code> con licencia se compila con la clave pública Ed25519 del proveedor (<code>PQ_LICENSE_PUBKEY</code>). Esa clave es pública, pero la imagen con licencia se entrega de forma privada. Una compilación sin esa clave es de desarrollo: avisa y no comprueba licencias.</div>
+      <p class="fin">@@</p>
+    </section>
+
+    <!-- MODO DE USO -->
+    <section id="uso">
+      <span class="tag"><b>@seccion</b> modo-de-uso</span>
+      <h2>Modo de uso</h2>
+      <p class="lead">Tres niveles. Cada uno da por sabido el anterior.</p>
+
+      <div class="tabs-bar">
+        <div class="tabs" role="tablist" aria-label="Nivel de uso">
+          <button role="tab" id="tab-novato" aria-controls="novato" aria-selected="true" type="button">Novato</button>
+          <button role="tab" id="tab-medio" aria-controls="medio" aria-selected="false" tabindex="-1" type="button">Medio</button>
+          <button role="tab" id="tab-avanzado" aria-controls="avanzado" aria-selected="false" tabindex="-1" type="button">Avanzado</button>
+        </div>
+        <span class="spacer"></span>
+        <button class="ghost" id="showall" type="button" aria-pressed="false">Ver los tres niveles</button>
+        <button class="ghost" id="printbtn" type="button">Imprimir</button>
+      </div>
+
+      <div class="panels" id="panels">
+        <!-- NOVATO -->
+        <div class="panel" role="tabpanel" id="novato" aria-labelledby="tab-novato" tabindex="0">
+          <h3 class="panel-h">Nivel novato</h3>
+          <p>En diez minutos tienes un workspace indexado y sabes buscar en él.</p>
+          <ol class="steps">
+            <li>
+              <h4>Descarga y descomprime</h4>
+              <p>Baja <code>paquidermus-v0.5.1-linux-amd64.zip</code> desde la <a href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1" rel="noopener">página de la versión v0.5.1</a>. Trae dos binarios: <code>paquidermus</code> y <code>paquidermus-vec</code>. Pon los dos juntos en una carpeta de tu PATH.</p>
+              <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>python3 -m zipfile -e paquidermus-v0.5.1-linux-amd64.zip .   # o: unzip paquidermus-v0.5.1-linux-amd64.zip
+mkdir -p ~/.local/bin
+install -m 755 paquidermus/paquidermus paquidermus/paquidermus-vec ~/.local/bin/
+paquidermus --version</code></pre></div>
+            </li>
+            <li>
+              <h4>Crea el workspace</h4>
+              <p>Entra en la carpeta de tu proyecto y ejecuta <code>init</code>. Se crea <code>.paquidermus/</code> y se indexan los <code>.lnd</code> que ya existan.</p>
+              <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>cd mi-proyecto
+paquidermus init</code></pre></div>
+            </li>
+            <li>
+              <h4>Escribe una nota .lnd</h4>
+              <p>Un bloque empieza con <code>@tipo id</code> y termina con <code>@@</code>. Dentro van líneas <code>clave: valor</code>. Puedes usar nombres en español o en inglés: <code>@tarea</code> y <code>@task</code> son lo mismo.</p>
+              <div class="code"><div class="bar"><span>notas/proyecto.lnd</span><button class="copy" type="button"></button></div><pre><code>// perfil: lnd-1.1
+
+@tarea t-1
+titulo: Revisar el contrato del proveedor
+estado: pendiente
+@@
+
+@decision d-1
+pregunta: ¿Qué base de datos usar?
+opcion: SQLite
+estado: aceptada
+@@</code></pre></div>
+            </li>
+            <li>
+              <h4>Busca</h4>
+              <p>No hace falta reindexar a mano: <code>query</code> actualiza el índice antes de buscar.</p>
+              <div class="code"><div class="bar"><span>terminal · salida real</span><button class="copy" type="button"></button></div><pre><code>$ paquidermus query "contrato" --type tarea --status pendiente
+notas/proyecto.lnd:3  @task t-1  Revisar el contrato del proveedor
+    Revisar el «contrato» del proveedor pendiente
+1 results · mode keyword · 3.9ms</code></pre></div>
+              <p>Para una pregunta en lenguaje natural, <code>context</code> devuelve los bloques con su cita:</p>
+              <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>paquidermus context "qué base de datos usamos" --budget 2000
+paquidermus get d-1</code></pre></div>
+            </li>
+            <li>
+              <h4>Mete documentos por la bandeja</h4>
+              <p>Crea la carpeta <code>inbox/</code> en el workspace, copia ahí un PDF, un Word o un correo, y ejecuta <code>inbox</code>. El texto queda en <code>digest/</code> como <code>.lnd</code> y ya se puede buscar.</p>
+              <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>mkdir -p inbox
+cp ~/Descargas/informe.pdf ~/Descargas/contrato.docx inbox/
+paquidermus inbox
+paquidermus inbox status
+paquidermus query "informe"</code></pre></div>
+              <p class="muted">Para leer PDF hace falta <code>pdftotext</code> (paquete poppler-utils). Los documentos de Office no necesitan nada más.</p>
+            </li>
+          </ol>
+          <div class="tip">Si algo no cuadra, <code>paquidermus stats</code> dice cuántos archivos y bloques hay, y <code>paquidermus verify</code> comprueba que el índice coincide con los archivos.</div>
+        </div>
+
+        <!-- MEDIO -->
+        <div class="panel" role="tabpanel" id="medio" aria-labelledby="tab-medio" tabindex="0" hidden>
+          <h3 class="panel-h">Nivel medio</h3>
+
+          <h4>Protege secretos con Memory Defense</h4>
+          <p>La configuración vive en <code>.paquidermus/config.lnd</code>, y todas las claves van <em>dentro</em> del bloque <code>@config</code>, antes de su <code>@@</code>.</p>
+          <div class="code"><div class="bar"><span>.paquidermus/config.lnd</span><button class="copy" type="button"></button></div><pre><code>@config paquidermus
+extension: .lnd
+ignore: .git
+ignore: node_modules
+ignore: INDEX.lnd
+memory_defense: redact        # off | redact | block
+memory_defense_kinds: all     # all | secrets | pii | email,iban,…
+@@</code></pre></div>
+          <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>paquidermus scan
+paquidermus defense</code></pre></div>
+          <div class="note"><b>Ojo:</b> los <code>.lnd</code> en disco no cambian. Memory Defense protege lo que sale del índice, pero tus archivos originales y tus copias de seguridad siguen con el texto completo.</div>
+
+          <h4>Recall con presupuesto de tokens</h4>
+          <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>paquidermus recall "mantenimiento de la bomba 2026-03" --max-tokens 2000
+paquidermus recall "contrato proveedor" --lanes bm25,graph,temporal --json
+paquidermus recall "entregas" --since 2026-01 --until 2026-06</code></pre></div>
+          <p>La salida indica el estado de cada vía (<code>ok</code>, <code>empty</code>, <code>unavailable</code>, <code>off</code>). En el binario estático, <code>vector</code> sale como <code>unavailable</code> y se combinan las otras tres.</p>
+
+          <h4>Resúmenes y vista previa</h4>
+          <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>paquidermus summary --blocks
+paquidermus context "qué bloquea la entrega" --summaries --budget 1500
+paquidermus context "qué bloquea la entrega" --summaries --format lnd
+paquidermus meta</code></pre></div>
+
+          <h4>Conecta un cliente MCP por stdio</h4>
+          <p>Cualquier cliente MCP que lance procesos locales puede usar esta configuración. <code>-C</code> fija la carpeta del workspace.</p>
+          <div class="code"><div class="bar"><span>configuración MCP (JSON)</span><button class="copy" type="button"></button></div><pre><code>{
+  "mcpServers": {
+    "paquidermus": {
+      "command": "paquidermus",
+      "args": ["-C", "/ruta/a/mi-proyecto", "mcp"]
+    }
+  }
+}</code></pre></div>
+          <p>Por defecto las herramientas de lectura no piden token y las de administración sí. <code>paquidermus token new</code> crea el token de escritura; se muestra una sola vez y solo se guarda su sha256.</p>
+
+          <h4>Zips e ignore</h4>
+          <div class="code"><div class="bar"><span>.paquidermus/config.lnd (dentro de @config)</span><button class="copy" type="button"></button></div><pre><code>zip: yes                 # no = no indexar dentro de archivos .zip
+zip_max_archive: 256MiB
+zip_max_total: 256MiB
+zip_max_entry: 32MiB
+zip_max_entries: 10000
+zip_max_ratio: 100
+ignore: *.zip            # alternativa si solo quieres ignorar algunos</code></pre></div>
+          <p>Con <code>zip: yes</code>, consulta lo de dentro con su ruta virtual:</p>
+          <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>paquidermus scan
+paquidermus get 'archivo/a.zip!/inner/x.lnd#t-1'</code></pre></div>
+          <p>Si guardas un respaldo del workspace en <code>.zip</code>, déjalo con <code>zip: no</code> o añádelo a <code>ignore</code>, para no duplicar ids.</p>
+        </div>
+
+        <!-- AVANZADO -->
+        <div class="panel" role="tabpanel" id="avanzado" aria-labelledby="tab-avanzado" tabindex="0" hidden>
+          <h3 class="panel-h">Nivel avanzado</h3>
+
+          <h4>Vectores con paquidermus-vec</h4>
+          <p>Siempre llamas a <code>paquidermus</code>. Cuando hace falta vectores, él mismo ejecuta <code>paquidermus-vec</code> desde su carpeta o desde el PATH. Con Ollama local:</p>
+          <div class="code"><div class="bar"><span>terminal + config.lnd</span><button class="copy" type="button"></button></div><pre><code>ollama pull nomic-embed-text
+
+# dentro de @config en .paquidermus/config.lnd:
+embeddings: yes
+embeddings_url: http://localhost:11434
+embeddings_model: nomic-embed-text
+
+paquidermus embed --regenerate
+paquidermus query "cómo pagar a proveedores" --hybrid</code></pre></div>
+          <p>Los secretos solo se aceptan como <code>secret://env/VARIABLE</code>; un valor en claro en la configuración se rechaza. Si cambias de modelo, vuelve a ejecutar <code>embed --regenerate</code>. <code>usage</code> resume las peticiones de embeddings por día.</p>
+
+          <h4>Reordenamiento opcional</h4>
+          <p><code>rerank: yes</code> reordena los mejores <code>rerank_top</code> resultados (30 por defecto) con un modelo local, por ejemplo <code>hindsight-ai/hs-rerank-1</code> servido con Text Embeddings Inference. Si el reordenador no responde, la búsqueda conserva su orden.</p>
+          <div class="code"><div class="bar"><span>config.lnd (dentro de @config)</span><button class="copy" type="button"></button></div><pre><code>rerank: yes
+rerank_url: http://localhost:8081
+rerank_model: hindsight-ai/hs-rerank-1
+rerank_top: 30</code></pre></div>
+
+          <h4>Integridad firmada</h4>
+          <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>paquidermus integrity keygen --out ~/keys/memory.key   # una vez; imprime la clave pública
+paquidermus integrity build --key ~/keys/memory.key
+paquidermus integrity verify --pub CLAVE_PUBLICA_BASE64</code></pre></div>
+          <p>Guarda la clave pública en <code>integrity_public_key</code> para fijar al firmante. Códigos de salida: 0 correcto, 3 firma mala o no confiable, 4 contenido cambiado.</p>
+
+          <h4>Servidor HTTP con varios espacios</h4>
+          <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>export PAQUIDERMUS_ROOT=/srv/pq
+paquidermus serve ns new alpha
+paquidermus serve token new agent-a --ns alpha --access write    # se muestra una vez
+paquidermus serve token new ops --ns '*' --access admin
+paquidermus serve --listen 127.0.0.1:8080</code></pre></div>
+          <div class="tbl"><table>
+            <thead><tr><th>Acceso</th><th>Puede</th></tr></thead>
+            <tbody>
+              <tr><td><code>read</code></td><td>Herramientas MCP de lectura y <code>GET /files</code></td></tr>
+              <tr><td><code>write</code></td><td>Lo anterior más subir archivos a la bandeja</td></tr>
+              <tr><td><code>admin</code></td><td>Lo anterior más <code>scan</code>, <code>embed</code>, <code>index</code> y <code>verify</code></td></tr>
+            </tbody>
+          </table></div>
+          <div class="code"><div class="bar"><span>subir un archivo · cliente MCP por HTTP</span><button class="copy" type="button"></button></div><pre><code>curl -T informe.pdf -H "Authorization: Bearer $PQ" http://127.0.0.1:8080/ingest/alpha/q3/informe.pdf
+
+{ "mcpServers": { "paquidermus": { "url": "https://index.example.com/mcp/alpha",
+  "headers": { "Authorization": "Bearer ${PQ_TOKEN}" } } } }</code></pre></div>
+          <p id="docker-avanzado">Para correr el servidor en contenedores, con <code>memoria-server:v0.5.1</code> o la imagen completa <code>paquidermus:v0.5.1</code>, sigue la <a href="#docker">sección Docker v0.5.1</a>. Trae <code>docker run</code>, Compose, tokens, licencia y comprobación de salud.</p>
+
+          <h4>Packs y citas verificadas</h4>
+          <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>paquidermus schema install kit
+paquidermus schema lock
+paquidermus schema check --json
+
+paquidermus resolve 'docs/plan.lnd#t-1@1f0c2b7a9e4d'
+paquidermus resolve 'docs/plan.lnd · @tarea t-1 · h:74dff834f957'
+paquidermus resolve --all
+paquidermus export citations docs/</code></pre></div>
+          <p><code>resolve</code> responde <code>ok</code>, <code>stale</code>, <code>missing</code> o <code>invalid</code>, y sale con 5 si alguna cita está desactualizada o falta. Una cita 1.4 sin <code>h:</code> es solo una dirección: sale <code>stale</code> con <code>citation-without-hash</code>.</p>
+
+          <h4>Bandeja automática</h4>
+          <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>paquidermus inbox --watch --poll 5s
+paquidermus inbox --agent investigador
+paquidermus inbox status --json</code></pre></div>
+          <p><code>--watch</code> espera 2 segundos antes de tocar un archivo que aún se está copiando. Un archivo fallido no se reintenta en cada vuelta, solo a los 10 minutos o si cambia su contenido.</p>
+        </div>
+      </div>
+      <p class="fin" style="margin-top:28px">@@</p>
+    </section>
+
+
+    <!-- CASO DE USO -->
+    <section id="caso-de-uso">
+      <span class="tag"><b>@seccion</b> caso-de-uso · Montecristi.lean</span>
+      <h2>Caso real: leyes del Ecuador en Lean <span class="ver-inline">v0.5.1</span></h2>
+      <p class="lead">Probamos Paquidermus con un corpus jurídico de verdad: <a href="https://github.com/dsanchezp18/leyes-ecuador-lean" rel="noopener">Montecristi.lean</a>, la Constitución del Ecuador y partes del Código del Trabajo formalizadas en Lean 4. Cada artículo es una definición con su texto citado, y cada regla del Código se prueba conforme a la Constitución con un teorema.</p>
+      <div class="tip"><b>Proyecto independiente.</b> Montecristi.lean es un proyecto de terceros con licencia MIT; no está afiliado a Paquidermus y se usa aquí solo como ejemplo real. Todo lo de abajo se ejecutó con el binario estático de la v0.5.1. Es una demostración técnica de indexación, no asesoría legal. Las lecturas «I-xx» son decisiones del proyecto, no criterios de ninguna autoridad.</div>
+
+      <div class="figures">
+        <div class="fig"><b>997</b><span>bloques en 41 archivos <code>.lnd</code></span></div>
+        <div class="fig"><b>389 ms</b><span>primer <code>scan</code> completo, de cero</span></div>
+        <div class="fig"><b>3,3 ms</b><span>una consulta <code>query</code>, tiempo que informa el motor</span></div>
+        <div class="fig"><b>2,1 MB</b><span>índice <code>index.db</code>, con 153 relaciones y 0 colgantes</span></div>
+      </div>
+      <p class="fig-note">Medido en una sola máquina Linux amd64, sin vectores. Los tiempos varían según el equipo.</p>
+
+      <h3 class="dh">Cómo se convirtió</h3>
+      <p>Un script de Python, determinista y de unas 290 líneas, lee los docstrings del repositorio y escribe <code>.lnd</code>. No copia código Lean: guarda el texto citado de cada artículo, la firma de una línea y las referencias cruzadas. Los 41 archivos pasan <code>lnd_check.py --estricto</code> con 0 errores.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>En Montecristi.lean</th><th>En <code>.lnd</code></th><th>Bloques</th></tr></thead>
+        <tbody>
+          <tr><td>Constitución, 30 módulos</td><td><code>@nota</code> por definición o teorema documentado, más una nota por módulo</td><td>699</td></tr>
+          <tr><td>Código del Trabajo, 7 módulos; Acuerdos, 1</td><td><code>@nota</code> con <code>rel: conforme_a</code> hacia el artículo constitucional</td><td>68</td></tr>
+          <tr><td>Interpretaciones I-01 a I-65</td><td><code>@decision</code>, con <code>rel: interpreta</code> hacia el artículo</td><td>65</td></tr>
+          <tr><td>Remisiones entre artículos (CSV)</td><td><code>@nota</code> con <code>remite_desde</code> y <code>remite_a</code></td><td>164</td></tr>
+          <tr><td>Nota de un agente que cita sus fuentes</td><td><code>@nota</code> con 4 citas <code>ruta#id@hash</code></td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">En los bloques de salida, <code>[…]</code> marca líneas que se omitieron para acortar; lo demás es la salida tal cual. Las rutas absolutas del equipo se abrevian con <code>…</code>.</p>
+
+<h3 class="dh" id="cu-indexar">1. Indexar el corpus y buscar</h3>
+<p>Con los <code>.lnd</code> en una carpeta, <code>scan</code> crea el índice y <code>query</code> encuentra bloques. Memory Defense está en <code>redact</code> desde <code>.paquidermus/config.lnd</code> (<code>memory_defense: redact</code>).</p>
+<div class="code"><div class="bar"><span>terminal · scan, stats y query</span><button class="copy" type="button"></button></div><pre><code>paquidermus scan
+paquidermus stats
+paquidermus query &quot;despido indemnización&quot; --max 5
+paquidermus query &quot;jerarquía constitucional&quot; --max 4</code></pre></div>
+<div class="code"><div class="bar"><span>salida real · scan y stats</span></div><pre><code>41 files · 0 unchanged · 41 new · 0 changed · 0 deleted · 997 blocks reindexed · 41 events (389ms)
+[…]
+
+files 41 · blocks 997 (with id 997) · relations 153 (0 dangling) · facets 130 · events 41
+index.db 2136.1 KB · schema 2026.11.11-2 (02ee77668f735435) · estatico (CGO_ENABLED=0, ncruces/go-sqlite3 + FTS5, sin vectores)
+families: texto 932 · conocimiento 65 ·
+types: note 932 · decision 65 ·
+memory defense: redact · 0 blocks redacted · 0 blocked (see `paquidermus defense`)</code></pre></div>
+<div class="code"><div class="bar"><span>salida real · query «despido indemnización»</span></div><pre><code>codigo-trabajo/terminacion.lnd:49  @note ct-terminacion-indemnizacion-despido  CT Art. 188 · indemnizacionDespido
+    …188 · «indemnizacionDespido» CT 188 definicion Art. 188: «indemnización» por «despido» intempestivo Terminacion def «indemnizacionDespido»…
+agente/ejemplo-citas.lnd:8  @note agente-art188-fuentes  Fuentes para formalizar la indemnización por despido (Art. 188)
+    Fuentes para formalizar la «indemnización» por «despido» (Art. 188) La escala de meses sale…
+codigo-trabajo/terminacion.lnd:140  @note ct-terminacion-liquidacion-despido  CT Art. 188 · liquidacionDespido
+    …la «indemnización» se paga &quot;sin perjuicio de pagar las bonificaciones a las que se…
+codigo-trabajo/terminacion.lnd:31  @note ct-terminacion-meses-indemnizacion  CT Art. 188 · mesesIndemnizacion
+    …«indemnización» por «despido» intempestivo Terminacion def mesesIndemnizacion (diasServicio : Nat) : Nat Meses de remuneración que…
+codigo-trabajo/terminacion.lnd:74  @note ct-terminacion-meses-monotonos  CT · meses_monotonos
+    …«indemnización» por «despido» intempestivo Terminacion theorem meses_monotonos {d₁ d₂ : Nat} (h : d₁ ≤ d₂…
+5 results · mode keyword · 3.3ms</code></pre></div>
+<div class="code"><div class="bar"><span>salida real · query «jerarquía constitucional»</span></div><pre><code>constitucion/jerarquia.lnd:228  @note cre-jerarquia-casos-dictamen  CRE Art. 438 · CasosDictamen
+    …«Jerarquia» structure CasosDictamen Art. 438: la Corte emite &quot;dictamen previo y vinculante de «constitucionalidad»…
+constitucion/jerarquia.lnd:8  @note cre-jerarquia  Supremacía, jerarquía normativa y tratados (Constitución, Arts. 417, 419, 420, 422, 424, 425, 426 y 438)
+    Supremacía, «jerarquía» normativa y tratados (Constitución, Arts. 417, 419, 420, 422, 424, 425, 426…
+constitucion/jerarquia.lnd:256  @note cre-jerarquia-aplica-instrumento-internacional  CRE Art. 417 · aplicaInstrumentoInternacional
+    …tratados y aplicación directa «Jerarquia» def aplicaInstrumentoInternacional (favorConstitucion favorInstrumento : Nat) : Bool Art. 417: en…
+constitucion/jerarquia.lnd:349  @note cre-jerarquia-tratado-de-arbitraje-permitido  CRE Art. 422 · tratadoDeArbitrajePermitido
+    …tratados y aplicación directa «Jerarquia» def tratadoDeArbitrajePermitido (cedeJurisdiccionAArbitrajeInternacional controversiaContractualConPrivados instanciaRegionalLatinoamericana : Bool) : Bool Art. 422…
+4 results · mode keyword · 3.4ms</code></pre></div>
+<h3 class="dh" id="cu-recall">2. <code>recall</code> para un agente que formaliza un artículo</h3>
+<p>Un agente que va a formalizar el Art. 4 del Código necesita su regla gemela en la Constitución. <code>recall</code> combina BM25, el grafo de relaciones y la ventana temporal (en este build estático no hay vectores y lo dice) y devuelve bloques completos dentro del presupuesto de tokens. Aquí el Art. 326.2 de la Constitución, la remisión que menciona al Código y el teorema <code>conforme_a</code> llegan juntos, con su cita <code>ruta#id@hash</code>.</p>
+<div class="code"><div class="bar"><span>terminal · recall con presupuesto</span><button class="copy" type="button"></button></div><pre><code>paquidermus recall &quot;irrenunciabilidad de derechos del trabajador: Art. 326.2 de la Constitución y Art. 4 del Código del Trabajo&quot; --max-tokens 700 --max 6
+paquidermus rel ct-principios-art4-conforme-art326</code></pre></div>
+<div class="code"><div class="bar"><span>salida real · recall (primeros 3 de 6 bloques) y rel</span></div><pre><code>// recall: &quot;irrenunciabilidad de derechos del trabajador: Art. 326.2 de la Constitución y Art. 4 del Código del Trabajo&quot; used=700/700 blocks=6 candidates=18 omitted=12 rrf_k=60
+// lanes: bm25=ok(18) vector=unavailable graph=ok(5) temporal=empty
+// lane vector: static build: no vectors (use paquidermus-vec)
+
+// constitucion/trabajo.lnd#cre-trabajo-valor-efectivo@934458bed5c9 [note] rrf=0.0323 bm25#1 graph#3
+@nota cre-trabajo-valor-efectivo
+titulo: CRE Art. 326.2 · valorEfectivo
+norma: CRE
+articulo: 326
+numeral: 2
+declaracion: definicion
+seccion: Art. 326, numeral 2: irrenunciabilidad
+modulo: Trabajo
+firma: def valorEfectivo (pactado minimo : Centavos) : Centavos
+
+Art. 326.2: &quot;Los derechos laborales son irrenunciables e intangibles.
+Será nula toda estipulación en contrario.&quot;
+
+Si un contrato pacta `pactado` por un derecho que la ley garantiza en
+`minimo`, la cláusula inferior es nula y rige el mínimo legal. Una cláusula
+que mejora el mínimo sí vale.
+@@
+
+// remisiones.lnd#rem-cre-326-002@73a6c3cd142e [note] rrf=0.0320 bm25#4 graph#1
+@nota rem-cre-326-002
+titulo: CRE Art. 326 menciona: Código del Trabajo
+norma: CRE
+origen: 326
+tipo: ley
+parte: Arts. 1 a 444
+rel: remite_desde @(cre-trabajo-valor-efectivo)
+rel: remite_a @(ct-principios)
+
+La Constitución (Arts. 1 a 444, Art. 326) menciona «Código del Trabajo» (ley). Estado de la norma: vigente.
+@@
+
+// codigo-trabajo/principios.lnd#ct-principios-art4-conforme-art326@c3ceae34d162 [note] rrf=0.0313 bm25#6 graph#2
+@nota ct-principios-art4-conforme-art326
+titulo: CT Art. 4 · art4_conforme_art326
+norma: CT
+articulo: 4
+declaracion: teorema
+modulo: Principios
+firma: theorem art4_conforme_art326 (pactado minimo : Centavos) : irrenunciable pactado minimo = valorEfectivo pactado minimo
+rel: conforme_a @(cre-trabajo-valor-efectivo)
+
+El Art. 4 del Código es la misma regla que el Art. 326.2 de la
+Constitución.
+@@
+
+[… 3 bloques más en la salida completa …]
+
+→ conforme_a   cre-trabajo-valor-efectivo  [codigo-trabajo/principios.lnd:60]</code></pre></div>
+<h3 class="dh" id="cu-citas">3. Citas vivas con <code>resolve</code></h3>
+<p>La nota <code>agente/ejemplo-citas.lnd</code> cita cuatro bloques con hash. <code>resolve</code> acepta la forma <code>doc · @tipo id · h:12hex</code> y también <code>ruta#id@hash</code>; <code>resolve --all</code> revisa todas las citas escritas en el workspace. Para ver <code>stale</code>, se edita una <em>copia</em> con una reforma simulada del Art. 188 (el tope de «veinte y cinco meses» pasa a «veinte»): el workspace de la demo no se toca.</p>
+<div class="code"><div class="bar"><span>terminal · cita en estado ok</span><button class="copy" type="button"></button></div><pre><code>paquidermus resolve &quot;constitucion/trabajo.lnd · @nota cre-trabajo-valor-efectivo · h:934458bed5c9&quot;
+paquidermus resolve --all</code></pre></div>
+<div class="code"><div class="bar"><span>salida real · resolve ok</span></div><pre><code>ok      constitucion/trabajo.lnd · @nota cre-trabajo-valor-efectivo · h:934458bed5c9 -&gt; constitucion/trabajo.lnd#cre-trabajo-valor-efectivo@934458bed5c9
+
+ok      agente/ejemplo-citas.lnd:10:28 codigo-trabajo/terminacion.lnd#ct-terminacion-meses-indemnizacion@18828a1e8bd9
+ok      agente/ejemplo-citas.lnd:10:132 codigo-trabajo/terminacion.lnd#ct-terminacion-indemnizacion-despido@c79ec59b7fd8
+ok      agente/ejemplo-citas.lnd:11:48 constitucion/trabajo.lnd#cre-trabajo-valor-efectivo@934458bed5c9
+ok      agente/ejemplo-citas.lnd:12:38 interpretaciones.lnd#i-02@b3c702abd163</code></pre></div>
+<div class="code"><div class="bar"><span>terminal · reforma simulada en una copia y detección</span><button class="copy" type="button"></button></div><pre><code>cp -a . ../montecristi-copia &amp;&amp; cd ../montecristi-copia
+python3 - &lt;&lt;&#x27;PY&#x27;
+p = &quot;codigo-trabajo/terminacion.lnd&quot;
+s = open(p, encoding=&quot;utf-8&quot;).read()
+open(p, &quot;w&quot;, encoding=&quot;utf-8&quot;).write(s.replace(&quot;veinte y\n&gt; cinco meses&quot;, &quot;veinte\n&gt; meses&quot;))
+PY
+paquidermus scan
+paquidermus resolve --all; echo &quot;exit=$?&quot;
+paquidermus get &quot;codigo-trabajo/terminacion.lnd#ct-terminacion-meses-indemnizacion@18828a1e8bd9&quot;</code></pre></div>
+<div class="code"><div class="bar"><span>salida real · diff de la copia, scan y resolve</span></div><pre><code>--- codigo-trabajo/terminacion.lnd
++++ codigo-trabajo/terminacion.lnd
+@@ -42,8 +42,8 @@
+ &gt; Hasta tres años de servicio, con el valor correspondiente a tres meses de
+ &gt; remuneración; y,
+ &gt; De más de tres años, con el valor equivalente a un mes de remuneración por
+-&gt; cada año de servicio, sin que en ningún caso ese valor exceda de veinte y
+-&gt; cinco meses de remuneración.
++&gt; cada año de servicio, sin que en ningún caso ese valor exceda de veinte
++&gt; meses de remuneración.
+ @@
+ 
+ @nota ct-terminacion-indemnizacion-despido
+
+41 files · 40 unchanged · 0 new · 1 changed · 0 deleted · 11 blocks reindexed · 1 events (10ms)
+  #42 changed codigo-trabajo/terminacion.lnd ct-terminacion-meses-indemnizacion
+stale   agente/ejemplo-citas.lnd:10:28 codigo-trabajo/terminacion.lnd#ct-terminacion-meses-indemnizacion@18828a1e8bd9 -&gt; codigo-trabajo/terminacion.lnd#ct-terminacion-meses-indemnizacion@6d4f486724e1
+ok      agente/ejemplo-citas.lnd:10:132 codigo-trabajo/terminacion.lnd#ct-terminacion-indemnizacion-despido@c79ec59b7fd8
+ok      agente/ejemplo-citas.lnd:11:48 constitucion/trabajo.lnd#cre-trabajo-valor-efectivo@934458bed5c9
+ok      agente/ejemplo-citas.lnd:12:38 interpretaciones.lnd#i-02@b3c702abd163
+exit=5
+warning: anchor-stale: block changed; current anchor codigo-trabajo/terminacion.lnd#ct-terminacion-meses-indemnizacion@6d4f486724e1
+[…]</code></pre></div>
+<p>El mismo cambio que <code>scan</code> detecta deja la cita del Art. 188 en <code>stale</code> y sale con código 5; <code>resolve</code> entrega la cita nueva. Las otras tres siguen en <code>ok</code>. El agente sabe al instante que su formalización se apoya en un texto que cambió.</p>
+<h3 class="dh" id="cu-integridad">4. Integridad firmada y Memory Defense</h3>
+<p><code>integrity</code> firma con Ed25519 el hash de cada archivo y de cada bloque. La clave privada se crea <strong>fuera</strong> del workspace y se borra al terminar la prueba; la pública se fija en <code>integrity_public_key</code> o con <code>--pub</code>. En la prueba, editar un solo artículo ya sale como <code>modified</code> con código 4.</p>
+<div class="code"><div class="bar"><span>terminal · firmar y verificar</span><button class="copy" type="button"></button></div><pre><code>mkdir -p ../clave
+paquidermus integrity keygen --out ../clave/firma.key
+paquidermus integrity build --key ../clave/firma.key
+paquidermus integrity verify
+paquidermus integrity verify --pub CLAVE_PUBLICA     # la que imprimió keygen
+# editar un artículo en constitucion/trabajo.lnd, luego:
+paquidermus scan
+paquidermus integrity verify --pub CLAVE_PUBLICA; echo &quot;exit=$?&quot;
+rm -r ../clave                                       # borra la clave privada de la prueba</code></pre></div>
+<div class="code"><div class="bar"><span>salida real · integrity (clave de prueba ya borrada)</span></div><pre><code>private key written to ../clave/firma.key (0600; keep it out of the workspace and the repository)
+public key (pin it as «integrity_public_key» in config.lnd): WoeQxPi7RyDqT6ydBO4Atfb9ADipPk6b7hsUwxZjQdo=
+integrity manifest: …/.paquidermus/integrity.json · 41 files · 997 blocks · signed
+integrity: ok · trust: self-signed (tamper-evident only) · key WoeQxPi7RyDqT6ydBO4Atfb9ADipPk6b7hsUwxZjQdo= · signed 2026-12-11T19:11:31Z · 41 files · 997 blocks
+
+integrity: ok · trust: pinned · key WoeQxPi7RyDqT6ydBO4Atfb9ADipPk6b7hsUwxZjQdo= · signed 2026-12-11T19:11:31Z · 41 files · 997 blocks
+41 files · 40 unchanged · 0 new · 1 changed · 0 deleted · 13 blocks reindexed · 1 events (12ms)
+  #42 changed constitucion/trabajo.lnd cre-trabajo-valor-efectivo
+integrity: modified · trust: pinned · key WoeQxPi7RyDqT6ydBO4Atfb9ADipPk6b7hsUwxZjQdo= · signed 2026-12-11T19:11:31Z · 41 files · 997 blocks
+  modified constitucion/trabajo.lnd
+  modified constitucion/trabajo.lnd#cre-trabajo-valor-efectivo (line 36)
+exit=4</code></pre></div>
+<p>Memory Defense protege datos personales <em>antes</em> de indexar. Con una nota <strong>sintética</strong> (cédula y RUC inventados con dígito verificador válido, correo <code>@example.com</code>), el índice guarda marcas en lugar de los valores. El archivo original no se modifica y <code>defense</code> lista qué se redactó sin guardar el valor. Buscar el número ya no devuelve nada.</p>
+<div class="code"><div class="bar"><span>terminal · nota sintética en una copia</span><button class="copy" type="button"></button></div><pre><code>cat &gt; expediente-sintetico.lnd &lt;&lt;&#x27;LND&#x27;
+# Expediente SINTÉTICO de prueba
+Datos inventados para probar Memory Defense. No son de una persona real.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: expediente-sintetico
+
+---
+
+@nota exp-despido-001
+titulo: Expediente de despido (SINTÉTICO)
+Trabajador de prueba, cédula 1700000001, RUC 1700000001001, correo trabajador.prueba@example.com. Despido intempestivo con 4 años de servicio: se aplica el Art. 188.
+@@
+LND
+paquidermus scan
+paquidermus get exp-despido-001
+paquidermus defense
+paquidermus query &quot;1700000001&quot; --max 3</code></pre></div>
+<div class="code"><div class="bar"><span>salida real · Memory Defense (redact)</span></div><pre><code>42 files · 41 unchanged · 1 new · 0 changed · 0 deleted · 1 blocks reindexed · 1 events · memory defense: 1 blocks redacted, 0 blocked (4ms)
+  #42 file_added expediente-sintetico.lnd 
+@nota exp-despido-001
+titulo: Expediente de despido (SINTÉTICO)
+Trabajador de prueba, cédula [REDACTED:cedula_ec], RUC [REDACTED:ruc_ec], correo [REDACTED:email]. Despido intempestivo con 4 años de servicio: se aplica el Art. 188.
+@@
+memory defense: redact · kinds: private_key,aws_key,github_token,slack_token,api_key,jwt,bearer_token,connection_string,password,email,phone,card,ssn,ip,cedula_ec,ruc_ec,iban,ipv6
+ledger: 1 blocks redacted · 0 blocked (not indexed)
+  redacted expediente-sintetico.lnd:8 #exp-despido-001  cedula_ec×1 email×1 ruc_ec×1
+0 results · mode keyword · 9.4ms</code></pre></div>
+<h3 class="dh" id="cu-prompt">Prompt para un agente con un corpus jurídico o formal</h3>
+<p class="meta muted">Para pegar en cualquier asistente con MCP o terminal. Cambia la ruta del workspace.</p>
+<div class="code prompt"><div class="bar"><span>prompt · corpus jurídico o formal</span><button class="copy" type="button"></button></div><pre><code>Vas a trabajar con Paquidermus v0.5.1 sobre un corpus jurídico o formal (artículos, teoremas,
+interpretaciones y remisiones) convertido a .lnd.
+El workspace está en: /ruta/a/mi-proyecto
+
+REGLAS
+1. No afirmes qué dice un artículo de memoria. Antes de citar, recupéralo:
+   `paquidermus -C /ruta/a/mi-proyecto recall &quot;PREGUNTA&quot; --max-tokens 1500` (o la herramienta MCP recall).
+   Para un bloque exacto usa `get ID`. Los resultados traen la cita ruta#id@hash: guárdala.
+2. Para formalizar o comentar un artículo, busca también su norma relacionada: sigue las relaciones
+   (conforme_a, interpreta, interpretada_por, remite_desde, remite_a) con `rel ID` o con el grafo de recall.
+   Menciona cada interpretación I-xx que use el artículo y di que es una decisión del proyecto,
+   no un criterio de una autoridad.
+3. Escribe tus conclusiones en un archivo .lnd nuevo (por ejemplo agente/NOMBRE.lnd), con cada fuente
+   como cita ruta#id@hash. No edites los bloques de la ley ni de las interpretaciones sin que yo lo pida.
+4. Antes de entregar, ejecuta `paquidermus resolve --all`. Si alguna cita sale stale, lee el bloque actual
+   con `get`, di qué cambió y actualiza tu texto; no sigas apoyándote en el texto viejo. Si sale missing,
+   avísame.
+5. Si hay un manifiesto firmado, ejecuta `paquidermus integrity verify --pub CLAVE_PUBLICA` al empezar y
+   al terminar. Si sale modified (código 4), dime qué archivos cambiaron antes de continuar.
+6. Respeta Memory Defense: [REDACTED:cedula_ec] o [REDACTED:ruc_ec] significa que ahí había un dato
+   protegido. No intentes reconstruirlo ni uses --include-hidden sin mi permiso.
+7. No inventes números de artículo ni citas textuales. Si no encuentras el artículo en el índice,
+   dilo y propón qué buscar.
+
+RESPUESTA
+Termina con: fuentes citadas (ruta#id@hash), resultado de resolve --all, avisos que viste y
+lo que dejaste escrito en agente/.</code></pre></div>
+      <p class="fin">@@</p>
+    </section>
+
+    <!-- GUÍA PARA IAS -->
+    <section id="ias">
+      <span class="tag"><b>@seccion</b> guia-ias</span>
+      <h2>Guía para IAs</h2>
+      <p class="lead">Cómo debe trabajar un agente con Paquidermus. La referencia completa viene en <code>README-AI.lnd</code>, dentro del zip de la versión.</p>
+
+      <div class="cols">
+        <div>
+          <h3>Por MCP</h3>
+          <p>Lectura: <code>search</code>, <code>context</code>, <code>recall</code>, <code>get</code>, <code>resolve</code>, <code>rel</code>, <code>changes</code>, <code>timeline</code>, <code>stats</code>, <code>meta</code>, <code>summary</code>, <code>integrity_verify</code> e <code>inbox</code>. También hay <code>schema_diff</code> y <code>schema_impact</code>, de solo lectura.</p>
+          <p>Administración, con token: <code>scan</code>, <code>embed</code>, <code>schema_update</code>, <code>index</code> y <code>verify</code>.</p>
+        </div>
+        <div>
+          <h3>Sin MCP</h3>
+          <p>Si el agente puede ejecutar comandos, usa la CLI con <code>--json</code> y <code>-C RUTA</code> para elegir el workspace. La búsqueda en la terminal se llama <code>query</code>; <code>search</code> es su nombre en MCP. Por ejemplo: <code>paquidermus -C RUTA context "pregunta" --json</code>.</p>
+        </div>
+      </div>
+
+      <ol class="rules">
+        <li><div><strong>Empieza por <code>context</code> o <code>recall</code>.</strong> Pide un presupuesto (<code>budget</code> o <code>max_tokens</code>) acorde a lo que vas a leer. Usa <code>summaries: true</code> si solo necesitas orientarte.</div></li>
+        <li><div><strong>Lee bloques, no archivos.</strong> <code>search</code> encuentra, <code>get</code> trae el texto exacto de un bloque por id, <code>doc#id</code> o cita.</div></li>
+        <li><div><strong>Cita con hash.</strong> Guarda el <code>anchor</code> de cada bloque que uses (<code>ruta#id@hash</code>) y pásalo por <code>resolve</code> antes de apoyarte en él. Si sale <code>stale</code>, lee el bloque actual con <code>current_anchor</code>.</div></li>
+        <li><div><strong>Sigue los cambios.</strong> Guarda el <code>cursor</code> de <code>changes</code> y úsalo en la siguiente llamada. Los borrados llegan con <code>tombstone: true</code>.</div></li>
+        <li><div><strong>Respeta Memory Defense y los bloques ocultos.</strong> No intentes recuperar lo redactado ni uses <code>include_hidden</code> sin que la persona lo pida. <code>[REDACTED:tipo]</code> significa que ahí había un dato protegido.</div></li>
+        <li><div><strong>No escribas en los <code>.lnd</code> del usuario sin permiso.</strong> Paquidermus no los modifica; si el agente guarda una decisión, que sea en un archivo acordado y en el idioma de ese archivo.</div></li>
+        <li><div><strong>Mira los avisos.</strong> Los resultados pueden traer <code>warnings</code> con errores de análisis o ids duplicados. Menciónalos; no intentes arreglarlos solo.</div></li>
+        <li><div><strong>La bandeja se consulta, no se procesa desde MCP.</strong> <code>inbox</code> por MCP es de solo lectura: dice qué está <code>processed</code>, <code>failed</code> o <code>waiting</code>. Procesar es trabajo de <code>paquidermus inbox</code> o del vigilante del servidor.</div></li>
+      </ol>
+    </section>
+
+    <!-- PROMPTS -->
+    <section id="prompts">
+      <span class="tag"><b>@seccion</b> prompts</span>
+      <h2>Prompts listos para copiar</h2>
+      <p class="lead">Cambia <code>/ruta/a/mi-proyecto</code> por la carpeta real del workspace.</p>
+
+      <div class="prompt-block">
+        <h3>1. Prompt principal, todo en uno</h3>
+        <p class="meta">Para pegar en Cursor, Claude, ChatGPT, un agente local o cualquier asistente que pueda usar MCP o la terminal. Sirve para empezar desde cero.</p>
+        <div class="code prompt"><div class="bar"><span>prompt · todo en uno</span><button class="copy" type="button"></button></div><pre><code>Vas a trabajar con Paquidermus v0.5.1, un índice y memoria local en archivos .lnd.
+El workspace está en: /ruta/a/mi-proyecto
+
+PREPARACIÓN
+1. Comprueba la instalación: `paquidermus --version`. Si no existe, dime que descargue
+   paquidermus-v0.5.1-linux-amd64.zip de
+   https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1 y me detengo.
+2. Si la carpeta no tiene .paquidermus/, ejecuta `paquidermus -C /ruta/a/mi-proyecto init`.
+3. Si tienes herramientas MCP de Paquidermus, úsalas. Si no, usa la terminal con --json.
+   Configuración MCP por stdio:
+   { "mcpServers": { "paquidermus": { "command": "paquidermus",
+     "args": ["-C", "/ruta/a/mi-proyecto", "mcp"] } } }
+
+CÓMO CONSULTAR
+- Empieza por `context` (MCP: question, budget; CLI: paquidermus context "pregunta" --budget 2000).
+  Para preguntas con fechas o relaciones usa `recall` (query, max_tokens, since, until).
+- Para orientarte sin leer mucho: `summary`, `meta`, o `context` con summaries: true.
+- Lee un bloque concreto con `get` (id, doc#id o cita). No pidas archivos enteros.
+- Cada resultado trae un `anchor` del tipo ruta#id@hash. Cítalo cuando uses un bloque.
+- Antes de apoyarte en una cita, verifícala con `resolve`. Si sale stale, usa current_anchor.
+- Guarda el `cursor` de `changes` para saber qué cambió desde la última vez.
+
+REGLAS
+- No uses include_hidden salvo que yo lo pida.
+- Si ves [REDACTED:...], no intentes recuperar el valor.
+- Si hay `warnings`, dímelos tal cual. No corrijas archivos por tu cuenta.
+- No modifiques mis .lnd sin mi permiso. Si guardamos algo, hazlo en el archivo que yo indique
+  y en el idioma de ese archivo, con bloques @tipo id ... @@.
+- La herramienta MCP `inbox` solo informa del estado de la bandeja; para procesar,
+  ejecuta `paquidermus inbox`.
+- Si existe README-AI.lnd en el workspace o junto al binario, léelo antes de tareas avanzadas.
+
+Responde citando los bloques que uses, por ejemplo: notas/proyecto.lnd#d-1@a88bd8c26a4c.
+Cuando estés listo, dime cuántos archivos y bloques hay (`stats`) y espera mi pregunta.</code></pre></div>
+      </div>
+
+      <div class="prompt-block">
+        <h3>2. Prompt corto para cada sesión</h3>
+        <p class="meta">Para añadir a las instrucciones del agente en el día a día.</p>
+        <div class="code prompt"><div class="bar"><span>prompt · sesión diaria</span><button class="copy" type="button"></button></div><pre><code>Antes de responder, consulta la memoria de Paquidermus del workspace:
+usa `context` o `recall` con la pregunta, lee con `get` solo los bloques útiles
+y cita cada uno con su anchor (ruta#id@hash). Si una cita sale stale en `resolve`,
+usa el bloque actual. Revisa `changes` desde el último cursor si lo tienes.
+Respeta Memory Defense y no pidas bloques ocultos.
+Al cerrar la sesión, propón en .lnd las decisiones tomadas y las tareas nuevas,
+y espera mi confirmación antes de escribirlas.</code></pre></div>
+      </div>
+
+      <div class="prompt-block">
+        <h3>3. Configuración MCP</h3>
+        <p class="meta">Local por stdio, y por HTTP si usas el servidor.</p>
+        <div class="code"><div class="bar"><span>MCP por stdio (JSON)</span><button class="copy" type="button"></button></div><pre><code>{
+  "mcpServers": {
+    "paquidermus": {
+      "command": "paquidermus",
+      "args": ["-C", "/ruta/a/mi-proyecto", "mcp"]
+    }
+  }
+}</code></pre></div>
+        <div class="code"><div class="bar"><span>MCP por HTTP, servidor (JSON)</span><button class="copy" type="button"></button></div><pre><code>{
+  "mcpServers": {
+    "paquidermus": {
+      "url": "https://index.example.com/mcp/alpha",
+      "headers": { "Authorization": "Bearer ${PQ_TOKEN}" }
+    }
+  }
+}</code></pre></div>
+        <p class="muted">Algunos clientes usan otra clave raíz en vez de <code>mcpServers</code>; el contenido del servidor es el mismo. Por stdio, el token de administración se pasa con la variable <code>PAQUIDERMUS_TOKEN</code>.</p>
+      </div>
+      <p class="fin">@@</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="in">
+    <span>Paquidermus v0.5.1 · <a href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1" rel="noopener">Descargas y notas de la versión</a></span>
+    <span>Linux amd64 · sha256 del zip: <code>8b36879f…3b3b07</code></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+
+  /* tema */
+  var themeBtn = document.getElementById('theme');
+  themeBtn.addEventListener('click', function(){
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('pq-theme', t); } catch (e) {}
+  });
+
+  /* copiar */
+  var ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  document.querySelectorAll('.code').forEach(function(box){
+    var btn = box.querySelector('.copy');
+    var pre = box.querySelector('pre');
+    if (!btn || !pre) return;
+    btn.innerHTML = ICON + '<span>Copiar</span>';
+    btn.setAttribute('aria-label', 'Copiar al portapapeles');
+    var timer;
+    btn.addEventListener('click', function(){
+      copyText(pre.innerText.replace(/\n$/, '')).then(function(ok){
+        clearTimeout(timer);
+        btn.classList.toggle('ok', ok);
+        btn.classList.toggle('err', !ok);
+        btn.innerHTML = (ok ? CHECK : '') + '<span>' + (ok ? 'Copiado' : 'No se pudo copiar') + '</span>';
+        timer = setTimeout(function(){
+          btn.classList.remove('ok', 'err');
+          btn.innerHTML = ICON + '<span>Copiar</span>';
+        }, 1800);
+      });
+    });
+  });
+
+  /* pestañas */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = document.getElementById('panels');
+  var showAll = document.getElementById('showall');
+  var allMode = false;
+
+  function select(tab, focus, animate){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute('aria-controls'));
+      p.hidden = allMode ? false : !on;
+      p.classList.remove('anim');
+      if (on && animate && !allMode) { void p.offsetWidth; p.classList.add('anim'); }
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){
+      if (allMode) setAll(false);
+      select(t, false, true);
+      var p = document.getElementById(t.getAttribute('aria-controls'));
+      var top = p.getBoundingClientRect().top + window.scrollY - 130;
+      if (window.scrollY > top) window.scrollTo({top: top, behavior: 'smooth'});
+    });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); if (allMode) setAll(false); select(n, true, true); }
+    });
+  });
+  function setAll(v){
+    allMode = v;
+    panels.classList.toggle('all', v);
+    showAll.setAttribute('aria-pressed', v ? 'true' : 'false');
+    showAll.textContent = v ? 'Ver por nivel' : 'Ver los tres niveles';
+    var cur = tabs.filter(function(t){ return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    select(cur, false, false);
+  }
+  showAll.addEventListener('click', function(){ setAll(!allMode); });
+  document.getElementById('printbtn').addEventListener('click', function(){ window.print(); });
+
+  /* enlaces a un nivel */
+  function fromHash(){
+    var id = location.hash.slice(1);
+    var map = {novato: 0, medio: 1, avanzado: 2};
+    if (id in map) { if (allMode) setAll(false); select(tabs[map[id]], false, false); }
+  }
+  window.addEventListener('hashchange', fromHash);
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){ setTimeout(fromHash, 0); });
+  });
+  fromHash();
+
+  /* índice lateral activo */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function spy(){
+    var y = window.scrollY + 120, idx = 0;
+    targets.forEach(function(el, i){
+      if (!el) return;
+      var top = el.getBoundingClientRect().top + window.scrollY;
+      var panel = el.closest('.panel');
+      if (panel && panel.hidden) return;
+      if (top <= y) idx = i;
+    });
+    links.forEach(function(a, i){ a.classList.toggle('cur', i === idx); });
+  }
+  window.addEventListener('scroll', spy, {passive: true});
+  spy();
+})();
+</script>
+</body>
+</html>
