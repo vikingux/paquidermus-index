@@ -1,0 +1,218 @@
+# Servicio público (Constitución, Arts. 225, 226, 228 y 230 a 232)
+Módulo Lean «ServicioPublico» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-servicio-publico · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-servicio-publico
+titulo: Servicio público (Constitución, Arts. 225, 226, 228 y 230 a 232)
+norma: CRE
+modulo: ServicioPublico
+declaraciones: 16
+fuente_lean: LeyesEcuador/Constitucion/ServicioPublico.lean
+
+Cuándo se puede tener más de un cargo público, qué declaración patrimonial es
+obligatoria y cuándo se presume enriquecimiento ilícito, y quién no puede ser
+funcionario de un organismo de control.
+@@
+
+@nota cre-servicio-publico-puede-tener-dos-cargos
+titulo: CRE Art. 230 · puedeTenerDosCargos
+norma: CRE
+articulo: 230
+declaracion: definicion
+modulo: ServicioPublico
+firma: def puedeTenerDosCargos (docenciaUniversitaria horarioPermite : Bool) : Bool
+
+Art. 230, numeral 1: se prohíbe "desempeñar más de un cargo público
+simultáneamente a excepción de la docencia universitaria siempre que su horario lo
+permita".
+@@
+
+@nota cre-servicio-publico-otro-cargo-no-docente-prohibido
+titulo: CRE · otro_cargo_no_docente_prohibido
+norma: CRE
+declaracion: teorema
+modulo: ServicioPublico
+firma: theorem otro_cargo_no_docente_prohibido (horarioPermite : Bool) : puedeTenerDosCargos false horarioPermite = false
+
+Fuera de la docencia universitaria, dos cargos públicos a la vez están
+prohibidos, aunque el horario lo permita.
+@@
+
+@nota cre-servicio-publico-puede-posesionarse
+titulo: CRE Art. 231 · puedePosesionarse
+norma: CRE
+articulo: 231
+declaracion: definicion
+modulo: ServicioPublico
+firma: def puedePosesionarse (presentoDeclaracion : Bool) : Bool
+
+Art. 231: "quienes incumplan este deber no podrán posesionarse en sus cargos".
+@@
+
+@nota cre-servicio-publico-presume-enriquecimiento-ilicito
+titulo: CRE Art. 231 · presumeEnriquecimientoIlicito
+norma: CRE
+articulo: 231
+declaracion: definicion
+modulo: ServicioPublico
+firma: def presumeEnriquecimientoIlicito (noPresentoAlTerminar inconsistenciaNoJustificada : Bool) : Bool
+rel: interpretada_por @(i-42)
+
+Art. 231: "La falta de presentación de la declaración al término de las
+funciones o la inconsistencia no justificada entre las declaraciones hará presumir
+enriquecimiento ilícito." La inconsistencia se recibe como dato (I-42).
+@@
+
+@nota cre-servicio-publico-una-causa-basta
+titulo: CRE · una_causa_basta
+norma: CRE
+declaracion: teorema
+modulo: ServicioPublico
+firma: theorem una_causa_basta (inconsistencia : Bool) : presumeEnriquecimientoIlicito true inconsistencia = true
+
+Basta una de las dos causas para que haya presunción.
+@@
+
+@nota cre-servicio-publico-puede-ser-funcionario-de-control
+titulo: CRE Art. 232 · puedeSerFuncionarioDeControl
+norma: CRE
+articulo: 232
+declaracion: definicion
+modulo: ServicioPublico
+firma: def puedeSerFuncionarioDeControl (tieneIntereses representaTerceros : Bool) : Bool
+
+Art. 232: "No podrán ser funcionarias ni funcionarios ni miembros de
+organismos directivos de entidades que ejerzan la potestad estatal de control y
+regulación, quienes tengan intereses en las áreas que vayan a ser controladas o
+reguladas o representen a terceros que los tengan".
+@@
+
+@nota cre-servicio-publico-control-sin-intereses
+titulo: CRE · control_sin_intereses
+norma: CRE
+declaracion: teorema
+modulo: ServicioPublico
+firma: theorem control_sin_intereses (t r : Bool) (h : puedeSerFuncionarioDeControl t r = true) : t = false ∧ r = false
+
+Quien llega a un organismo de control no tiene intereses propios ni representa
+a quien los tenga.
+@@
+
+@nota cre-servicio-publico-es-sector-publico
+titulo: CRE Art. 225 · esSectorPublico
+norma: CRE
+articulo: 225
+declaracion: definicion
+seccion: Art. 225: sector público
+modulo: ServicioPublico
+firma: def esSectorPublico (funcionDelEstado regimenAutonomo creadaPorLey personaDeGAD : Bool) : Bool
+
+Art. 225: "El sector público comprende: 1. Los organismos y dependencias de las
+funciones Ejecutiva, Legislativa, Judicial, Electoral y de Transparencia y Control
+Social." Y también "Las entidades que integran el régimen autónomo descentralizado",
+"Los organismos y entidades creados por la Constitución o la ley" y "Las personas
+jurídicas creadas por acto normativo de los gobiernos autónomos descentralizados".
+Basta una de las cuatro categorías.
+@@
+
+@nota cre-servicio-publico-persona-de-gad-es-sector-publico
+titulo: CRE · persona_de_gad_es_sector_publico
+norma: CRE
+declaracion: teorema
+seccion: Art. 225: sector público
+modulo: ServicioPublico
+firma: theorem persona_de_gad_es_sector_publico : esSectorPublico false false false true = true
+
+Una persona jurídica creada por un gobierno autónomo descentralizado es sector público
+aunque no sea de ninguna función ni de un régimen autónomo.
+@@
+
+@nota cre-servicio-publico-inhabilitado-por-corrupcion
+titulo: CRE Art. 233 · inhabilitadoPorCorrupcion
+norma: CRE
+articulo: 233
+declaracion: definicion
+seccion: Art. 233: responsabilidad y sanciones de servidores públicos
+modulo: ServicioPublico
+firma: def inhabilitadoPorCorrupcion (condenaEjecutoriadaPorDelitoListado : Bool) : Bool
+
+Art. 233: quienes tienen sentencia condenatoria ejecutoriada por los delitos listados
+"estarán impedidos para ser candidatos a cargos de elección popular, para contratar con el Estado,
+para desempeñar empleos o cargos públicos".
+@@
+
+@nota cre-servicio-publico-accion-imprescriptible
+titulo: CRE Art. 233 · accionImprescriptible
+norma: CRE
+articulo: 233
+declaracion: definicion
+seccion: Art. 233: responsabilidad y sanciones de servidores públicos
+modulo: ServicioPublico
+firma: def accionImprescriptible (delitoDeCorrupcion : Bool) : Bool
+
+Art. 233: "La acción para perseguirlos y las penas correspondientes serán imprescriptibles".
+@@
+
+@nota cre-servicio-publico-puede-ejercer-la-facultad
+titulo: CRE Art. 226 · puedeEjercerLaFacultad
+norma: CRE
+articulo: 226
+declaracion: definicion
+seccion: Art. 226: principio de legalidad
+modulo: ServicioPublico
+firma: def puedeEjercerLaFacultad (atribuidaPorLaConstitucionOLaLey : Bool) : Bool
+
+Art. 226: las instituciones y servidores públicos "ejercerán solamente las competencias y
+facultades que les sean atribuidas en la Constitución y la ley".
+@@
+
+@nota cre-servicio-publico-tipo-de-cargo
+titulo: CRE · TipoDeCargo
+norma: CRE
+declaracion: tipo
+seccion: Art. 228: ingreso por concurso
+modulo: ServicioPublico
+firma: inductive TipoDeCargo
+
+Cómo llega una persona a su cargo público.
+@@
+
+@nota cre-servicio-publico-requiere-concurso
+titulo: CRE Art. 228 · requiereConcurso
+norma: CRE
+articulo: 228
+declaracion: definicion
+seccion: Art. 228: ingreso por concurso
+modulo: ServicioPublico
+firma: def requiereConcurso : TipoDeCargo → Bool | .carrera => true | _ => false
+
+Art. 228: "El ingreso al servicio público, el ascenso y la promoción en la carrera
+administrativa se realizarán mediante concurso de méritos y oposición", "con excepción de las
+servidoras y servidores públicos de elección popular o de libre nombramiento y remoción".
+@@
+
+@nota cre-servicio-publico-destituir-ala-nominadora
+titulo: CRE Art. 228 · destituirALaNominadora
+norma: CRE
+articulo: 228
+declaracion: definicion
+seccion: Art. 228: ingreso por concurso
+modulo: ServicioPublico
+firma: def destituirALaNominadora (cargo : TipoDeCargo) (huboConcurso : Bool) : Bool
+
+Art. 228: "Su inobservancia provocará la destitución de la autoridad nominadora."
+@@
+
+@nota cre-servicio-publico-libre-nombramiento-sin-sancion
+titulo: CRE · libre_nombramiento_sin_sancion
+norma: CRE
+declaracion: teorema
+seccion: Art. 228: ingreso por concurso
+modulo: ServicioPublico
+firma: theorem libre_nombramiento_sin_sancion (c : Bool) : destituirALaNominadora .libreNombramientoYRemocion c = false
+
+Nombrar sin concurso a alguien de libre nombramiento no acarrea sanción.
+@@

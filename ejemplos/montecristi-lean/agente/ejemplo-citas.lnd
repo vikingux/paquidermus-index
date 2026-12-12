@@ -1,0 +1,13 @@
+# Ejemplo: nota de un agente con citas vivas
+Nota escrita a mano (no generada por convertir_lnd.py): un agente que formaliza el Art. 188 deja sus fuentes como citas con hash. Paquidermus las verifica con `resolve --all`.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: ejemplo-agente-citas
+
+---
+
+@nota agente-art188-fuentes
+titulo: Fuentes para formalizar la indemnización por despido (Art. 188)
+La escala de meses sale de codigo-trabajo/terminacion.lnd#ct-terminacion-meses-indemnizacion@18828a1e8bd9 y el cálculo del pago de codigo-trabajo/terminacion.lnd#ct-terminacion-indemnizacion-despido@c79ec59b7fd8.
+La irrenunciabilidad que protege ese mínimo es constitucion/trabajo.lnd#cre-trabajo-valor-efectivo@934458bed5c9 (Art. 326.2).
+La convención de 365 días por año es interpretaciones.lnd#i-02@b3c702abd163.
+@@

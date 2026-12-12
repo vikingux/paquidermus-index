@@ -1,0 +1,270 @@
+# Educación (Constitución, Arts. 28, 345, 348, 352 a 356)
+Módulo Lean «Educacion» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-educacion · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-educacion
+titulo: Educación (Constitución, Arts. 28, 345, 348, 352 a 356)
+norma: CRE
+modulo: Educacion
+declaraciones: 20
+fuente_lean: LeyesEcuador/Constitucion/Educacion.lean
+
+Qué niveles son obligatorios y hasta cuál es gratuita la educación pública; qué instituciones
+pueden recibir fondos públicos; cómo se crean universidades e institutos; y la inviolabilidad
+de los recintos universitarios.
+@@
+
+@nota cre-educacion-nivel-educativo
+titulo: CRE · NivelEducativo
+norma: CRE
+declaracion: tipo
+modulo: Educacion
+firma: inductive NivelEducativo
+rel: interpretada_por @(i-46)
+
+Niveles de educación superior. El tercer nivel son las carreras de grado (I-46).
+@@
+
+@nota cre-educacion-gratuita-en-publica
+titulo: CRE Art. 356 · gratuitaEnPublica
+norma: CRE
+articulo: 356
+declaracion: definicion
+modulo: Educacion
+firma: def gratuitaEnPublica : NivelEducativo → Bool | .tercero => true | .cuarto => false
+
+Art. 356: "La educación superior pública será gratuita hasta el tercer nivel."
+@@
+
+@nota cre-educacion-nivel
+titulo: CRE · Nivel
+norma: CRE
+declaracion: tipo
+seccion: Art. 28: obligatoriedad y gratuidad
+modulo: Educacion
+firma: inductive Nivel
+
+Todos los niveles, de la educación inicial al cuarto nivel.
+@@
+
+@nota cre-educacion-obligatorio
+titulo: CRE Art. 28 · obligatorio
+norma: CRE
+articulo: 28
+declaracion: definicion
+seccion: Art. 28: obligatoriedad y gratuidad
+modulo: Educacion
+firma: def obligatorio : Nivel → Bool | .inicial | .basico | .bachillerato => true | _ => false
+
+Art. 28: se garantizará "la obligatoriedad en el nivel inicial, básico y bachillerato o su
+equivalente".
+@@
+
+@nota cre-educacion-gratuita-hasta-tercer-nivel
+titulo: CRE Art. 28 · gratuitaHastaTercerNivel
+norma: CRE
+articulo: 28
+declaracion: definicion
+seccion: Art. 28: obligatoriedad y gratuidad
+modulo: Educacion
+firma: def gratuitaHastaTercerNivel : Nivel → Bool | .superiorCuartoNivel => false | _ => true
+
+Art. 28: "La educación pública será universal y laica en todos sus niveles, y gratuita hasta
+el tercer nivel de educación superior inclusive."
+@@
+
+@nota cre-educacion-obligatorio-es-gratuito
+titulo: CRE · obligatorio_es_gratuito
+norma: CRE
+declaracion: teorema
+seccion: Art. 28: obligatoriedad y gratuidad
+modulo: Educacion
+firma: theorem obligatorio_es_gratuito (n : Nivel) (h : obligatorio n = true) : gratuitaHastaTercerNivel n = true
+
+Lo obligatorio es gratuito en la educación pública.
+@@
+
+@nota cre-educacion-arts-28-y-356-coinciden
+titulo: CRE Art. 28 · arts_28_y_356_coinciden
+norma: CRE
+articulo: 28
+declaracion: teorema
+seccion: Art. 28: obligatoriedad y gratuidad
+modulo: Educacion
+firma: theorem arts_28_y_356_coinciden : gratuitaHastaTercerNivel .superiorTercerNivel = gratuitaEnPublica .tercero ∧ gratuitaHastaTercerNivel .superiorCuartoNivel =…
+
+Los Arts. 28 y 356 dicen lo mismo sobre la educación superior.
+@@
+
+@nota cre-educacion-costo-de-apoyo-psicologico
+titulo: CRE Art. 345 · costoDeApoyoPsicologico
+norma: CRE
+articulo: 345
+declaracion: definicion
+seccion: Arts. 345 y 348: servicios y financiamiento
+modulo: Educacion
+firma: def costoDeApoyoPsicologico (_precio : Nat) : Nat
+
+Art. 345: "En los establecimientos educativos se proporcionarán sin costo servicios de
+carácter social y de apoyo psicológico".
+@@
+
+@nota cre-educacion-puede-recibir-apoyo-educativo
+titulo: CRE Art. 348 · puedeRecibirApoyoEducativo
+norma: CRE
+articulo: 348
+declaracion: definicion
+seccion: Arts. 345 y 348: servicios y financiamiento
+modulo: Educacion
+firma: def puedeRecibirApoyoEducativo (cumplePrincipios rindeCuentas calificada : Bool) : Bool
+
+Art. 348: el Estado "podrá apoyar financieramente a la educación fiscomisional, artesanal y
+comunitaria, siempre que cumplan con los principios de gratuidad, obligatoriedad e igualdad de
+oportunidades, rindan cuentas de sus resultados educativos y del manejo de los recursos
+públicos, y estén debidamente calificadas".
+@@
+
+@nota cre-educacion-lucro-permitido
+titulo: CRE Art. 348 · lucroPermitido
+norma: CRE
+articulo: 348
+declaracion: definicion
+seccion: Arts. 345 y 348: servicios y financiamiento
+modulo: Educacion
+firma: def lucroPermitido (educacionSuperior recibeFinanciamientoPublico : Bool) : Bool
+
+Art. 348: "Las instituciones educativas que reciban financiamiento público no tendrán fines
+de lucro." Art. 352: las instituciones de educación superior, "sean públicas o particulares, no
+tendrán fines de lucro".
+@@
+
+@nota cre-educacion-universidad-particular-sin-lucro
+titulo: CRE · universidad_particular_sin_lucro
+norma: CRE
+declaracion: teorema
+seccion: Arts. 345 y 348: servicios y financiamiento
+modulo: Educacion
+firma: theorem universidad_particular_sin_lucro : lucroPermitido true false = false
+
+Una universidad particular sin fondos públicos tampoco puede lucrar.
+@@
+
+@nota cre-educacion-destituir-por-falta-de-transferencia
+titulo: CRE Art. 348 · destituirPorFaltaDeTransferencia
+norma: CRE
+articulo: 348
+declaracion: definicion
+seccion: Arts. 345 y 348: servicios y financiamiento
+modulo: Educacion
+firma: def destituirPorFaltaDeTransferencia (transferenciaOportuna : Bool) : Bool
+
+Art. 348: "La falta de transferencia de recursos en las condiciones señaladas será
+sancionada con la destitución de la autoridad y de las servidoras y servidores públicos remisos
+de su obligación."
+@@
+
+@nota cre-educacion-acreditador-bien-integrado
+titulo: CRE Art. 353 · acreditadorBienIntegrado
+norma: CRE
+articulo: 353
+declaracion: definicion
+seccion: Arts. 353 y 354: organismos y creación de instituciones
+modulo: Educacion
+firma: def acreditadorBienIntegrado (incluyeRepresentantesDeReguladas : Bool) : Bool
+
+Art. 353, numeral 2: el organismo de acreditación "no podrá conformarse por representantes
+de las instituciones objeto de regulación".
+@@
+
+@nota cre-educacion-tipo-ies
+titulo: CRE · TipoIES
+norma: CRE
+declaracion: tipo
+seccion: Arts. 353 y 354: organismos y creación de instituciones
+modulo: Educacion
+firma: inductive TipoIES
+
+Clases de instituciones de educación superior, a efectos de su creación.
+@@
+
+@nota cre-educacion-acto-de-creacion
+titulo: CRE · ActoDeCreacion
+norma: CRE
+declaracion: tipo
+seccion: Arts. 353 y 354: organismos y creación de instituciones
+modulo: Educacion
+firma: inductive ActoDeCreacion
+
+Cómo se crea la institución.
+@@
+
+@nota cre-educacion-creacion-valida
+titulo: CRE Art. 354 · creacionValida
+norma: CRE
+articulo: 354
+declaracion: definicion
+seccion: Arts. 353 y 354: organismos y creación de instituciones
+modulo: Educacion
+firma: def creacionValida (tipo : TipoIES) (acto : ActoDeCreacion) (informeDelOrganismoDelSistema informeDeCalidad informeDePlanificacionNacional : Bool) : Bool
+
+Art. 354: las universidades y escuelas politécnicas "se crearán por ley, previo informe
+favorable vinculante del organismo encargado de la planificación, regulación y coordinación del
+sistema"; los institutos y conservatorios "se crearán por resolución del organismo encargado de
+la planificación, regulación y coordinación del sistema, previo informe favorable de la
+institución de aseguramiento de la calidad del sistema y del organismo nacional de
+planificación". En los dos casos hacen falta los informes de calidad y de planificación
+nacional: el de las universidades "tendrá como base" esos dos.
+@@
+
+@nota cre-educacion-universidad-solo-por-ley
+titulo: CRE · universidad_solo_por_ley
+norma: CRE
+declaracion: teorema
+seccion: Arts. 353 y 354: organismos y creación de instituciones
+modulo: Educacion
+firma: theorem universidad_solo_por_ley : creacionValida .universidadOPolitecnica .resolucionDelOrganismoDePlanificacion true true true = false
+
+Una universidad no se crea por resolución, aunque tenga todos los informes.
+@@
+
+@nota cre-educacion-ley-sin-informe-vinculante
+titulo: CRE · ley_sin_informe_vinculante
+norma: CRE
+declaracion: teorema
+seccion: Arts. 353 y 354: organismos y creación de instituciones
+modulo: Educacion
+firma: theorem ley_sin_informe_vinculante : creacionValida .universidadOPolitecnica .ley false true true = false
+
+Una ley no basta sin el informe vinculante del organismo del sistema.
+@@
+
+@nota cre-educacion-allanamiento-universitario-permitido
+titulo: CRE Art. 355 · allanamientoUniversitarioPermitido
+norma: CRE
+articulo: 355
+declaracion: definicion
+seccion: Art. 355: autonomía universitaria
+modulo: Educacion
+firma: def allanamientoUniversitarioPermitido (autorizacion ordenJudicial delitoFlagrante : Bool) : Bool
+
+Art. 355: los recintos universitarios "son inviolables, no podrán ser allanados sino en los
+casos y términos en que pueda serlo el domicilio de una persona". La regla es la del Art. 66,
+numeral 22.
+@@
+
+@nota cre-educacion-ejecutivo-puede-intervenir-universidad
+titulo: CRE Art. 355 · ejecutivoPuedeIntervenirUniversidad
+norma: CRE
+articulo: 355
+declaracion: definicion
+seccion: Art. 355: autonomía universitaria
+modulo: Educacion
+firma: def ejecutivoPuedeIntervenirUniversidad : Bool
+
+Art. 355: "La Función Ejecutiva no podrá privar de sus rentas o asignaciones
+presupuestarias, o retardar las transferencias a ninguna institución del sistema, ni
+clausurarlas o reorganizarlas de forma total o parcial."
+@@

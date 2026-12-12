@@ -1,0 +1,1662 @@
+# Remisiones entre normas
+Remisiones internas del Código del Trabajo (2005) y menciones de la Constitución a otras normas.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-remisiones · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota rem-ct-020-018-001
+titulo: CT Art. 20 remite a Art. 18 (interna)
+norma: CT
+origen: 20
+destino: 18
+tipo: interna
+
+Contexto en el texto de 2005: «En esta clase de contratos se observará lo dispuesto en el Art. 18 de este Código.»
+@@
+
+@nota rem-ct-042-038-002
+titulo: CT Art. 42 remite a Art. 38 (interna)
+norma: CT
+origen: 42
+destino: 38
+tipo: interna
+
+Contexto en el texto de 2005: «enfermedades profesionales, con la salvedad prevista en el Art. 38 de este Código; 4. Establecer comedores para los trabajador»
+@@
+
+@nota rem-ct-042-122-003
+titulo: CT Art. 42 remite a Art. 122 (interna)
+norma: CT
+origen: 42
+destino: 122
+tipo: interna
+
+Contexto en el texto de 2005: «ales del Ministerio de Trabajo y Empleo, establecidas en el artículo 122 de este Código.»
+@@
+
+@nota rem-ct-043-057-004
+titulo: CT Art. 43 remite a Art. 57 (externa)
+norma: CT
+origen: 43
+destino: 57
+tipo: externa
+
+Contexto en el texto de 2005: «en filas por causas determinadas en las letras a) y b) del artículo 57 de la Ley de Servicio Militar Obligatorio en las Fuerzas Ar»
+@@
+
+@nota rem-ct-052-628-005
+titulo: CT Art. 52 remite a Art. 628 (interna)
+norma: CT
+origen: 52
+destino: 628
+tipo: interna
+
+Contexto en el texto de 2005: «ulta que será impuesta de conformidad con lo previsto en el artículo 628 de este Código, que impondrá el inspector del trabajo. En e»
+@@
+
+@nota rem-ct-055-047-006
+titulo: CT Art. 55 remite a Art. 47 (interna)
+norma: CT
+origen: 55
+destino: 47
+tipo: interna
+rel: remite_desde @(ct-jornada-suplementarias-validas)
+rel: remite_a @(ct-jornada-jornada-ordinaria-valida)
+
+Contexto en el texto de 2005: «a jornada de trabajo podrá exceder del límite fijado en los artículos 47 y 49 de este Código, siempre que se proceda con autorización del»
+@@
+
+@nota rem-ct-055-049-007
+titulo: CT Art. 55 remite a Art. 49 (interna)
+norma: CT
+origen: 55
+destino: 49
+tipo: interna
+rel: remite_desde @(ct-jornada-suplementarias-validas)
+
+Contexto en el texto de 2005: «a jornada de trabajo podrá exceder del límite fijado en los artículos 47 y 49 de este Código, siempre que se proceda con autorización del»
+@@
+
+@nota rem-ct-056-052-008
+titulo: CT Art. 56 remite a Art. 52 (interna)
+norma: CT
+origen: 56
+destino: 52
+tipo: interna
+
+Contexto en el texto de 2005: «ere alguno de los casos previstos en el numeral primero del artículo 52 de este Código, se podrá aumentar la jornada, debiendo el e»
+@@
+
+@nota rem-ct-060-055-009
+titulo: CT Art. 60 remite a Art. 55 (interna)
+norma: CT
+origen: 60
+destino: 55
+tipo: interna
+rel: remite_a @(ct-jornada-suplementarias-validas)
+
+Contexto en el texto de 2005: «horas suplementarias de conformidad con lo prescrito en el artículo 55, reglas 2 y 3 de este Código; 4. El trabajador que no quisier»
+@@
+
+@nota rem-ct-062-052-010
+titulo: CT Art. 62 remite a Art. 52 (interna)
+norma: CT
+origen: 62
+destino: 52
+tipo: interna
+
+Contexto en el texto de 2005: «abajo a destajo, exceptuándose los casos contemplados en el artículo 52 de este Código.»
+@@
+
+@nota rem-ct-066-093-011
+titulo: CT Art. 66 remite a Art. 93 (interna)
+norma: CT
+origen: 66
+destino: 93
+tipo: interna
+
+Contexto en el texto de 2005: «los trabajadores a destajo, de acuerdo a lo previsto en el artículo 93 de este Código.»
+@@
+
+@nota rem-ct-067-065-012
+titulo: CT Art. 67 remite a Art. 65 (interna)
+norma: CT
+origen: 67
+destino: 65
+tipo: interna
+
+Contexto en el texto de 2005: «- Cuando por razón de cualquier fiesta no determinada en el artículo 65 de este Código, el empleador licenciare a los trabajadores,»
+@@
+
+@nota rem-ct-068-052-013
+titulo: CT Art. 68 remite a Art. 52 (interna)
+norma: CT
+origen: 68
+destino: 52
+tipo: interna
+
+Contexto en el texto de 2005: «de trabajo, sin más excepciones que las determinadas en el artículo 52 de este Código y en las regulaciones legales sobre el traba»
+@@
+
+@nota rem-ct-071-095-014
+titulo: CT Art. 71 remite a Art. 95 (interna)
+norma: CT
+origen: 71
+destino: 95
+tipo: interna
+
+Contexto en el texto de 2005: «ormal en la empresa en el mismo período, como lo dispone el artículo 95 de este Código. Si el trabajador fuere separado o saliere d»
+@@
+
+@nota rem-ct-072-074-015
+titulo: CT Art. 72 remite a Art. 74 (interna)
+norma: CT
+origen: 72
+destino: 74
+tipo: interna
+
+Contexto en el texto de 2005: «echo a vacaciones las haya gozado, salvo lo dispuesto en el artículo 74 de este Código.»
+@@
+
+@nota rem-ct-076-071-016
+titulo: CT Art. 76 remite a Art. 71 (interna)
+norma: CT
+origen: 76
+destino: 71
+tipo: interna
+
+Contexto en el texto de 2005: «rgo. La liquidación se efectuará en la forma prevista en el artículo 71 de este Código.»
+@@
+
+@nota rem-ct-081-117-017
+titulo: CT Art. 81 remite a Art. 117 (interna)
+norma: CT
+origen: 81
+destino: 117
+tipo: interna
+
+Contexto en el texto de 2005: «los mínimos legales, de conformidad con lo prescrito en el artículo 117 de este Código.»
+@@
+
+@nota rem-ct-090-042-018
+titulo: CT Art. 90 remite a Art. 42 (interna)
+norma: CT
+origen: 90
+destino: 42
+tipo: interna
+
+Contexto en el texto de 2005: «sable en forma legal, salvo lo dispuesto en el numero 6 del artículo 42 de este Código.»
+@@
+
+@nota rem-ct-093-065-019
+titulo: CT Art. 93 remite a Art. 65 (interna)
+norma: CT
+origen: 93
+destino: 65
+tipo: interna
+
+Contexto en el texto de 2005: «tegra.- En los días de descanso obligatorio señalados en el artículo 65 de este Código, los trabajadores tendrán derecho a su remun»
+@@
+
+@nota rem-ct-105-628-020
+titulo: CT Art. 105 remite a Art. 628 (interna)
+norma: CT
+origen: 105
+destino: 628
+tipo: interna
+
+Contexto en el texto de 2005: «con una multa impuesta de conformidad con lo previsto en el artículo 628 de este Código, según la capacidad de la empresa, a juicio»
+@@
+
+@nota rem-ct-106-633-021
+titulo: CT Art. 106 remite a Art. 633 (interna)
+norma: CT
+origen: 106
+destino: 633
+tipo: interna
+
+Contexto en el texto de 2005: «ementará automáticamente los fondos a los que se refiere el artículo 633 de este Código. El empleador o empresario será sancionado p»
+@@
+
+@nota rem-ct-107-097-022
+titulo: CT Art. 107 remite a Art. 97 (interna)
+norma: CT
+origen: 107
+destino: 97
+tipo: interna
+rel: remite_a @(ct-remuneraciones-participacion-total)
+
+Contexto en el texto de 2005: «e por ciento de utilidades, en la forma que se ordena en el artículo 97 de este Código.»
+@@
+
+@nota rem-ct-111-095-023
+titulo: CT Art. 111 remite a Art. 95 (interna)
+norma: CT
+origen: 111
+destino: 95
+tipo: interna
+rel: remite_desde @(ct-remuneraciones-decimo-tercero-mensual)
+
+Contexto en el texto de 2005: «nciso anterior se calculará de acuerdo a lo dispuesto en el artículo 95 de este Código.»
+@@
+
+@nota rem-ct-114-112-024
+titulo: CT Art. 114 remite a Art. 112 (interna)
+norma: CT
+origen: 114
+destino: 112
+tipo: interna
+
+Contexto en el texto de 2005: «o precedente gozará de las mismas garantías señaladas en el artículo 112 de este Código.»
+@@
+
+@nota rem-ct-123-122-025
+titulo: CT Art. 123 remite a Art. 122 (interna)
+norma: CT
+origen: 123
+destino: 122
+tipo: interna
+
+Contexto en el texto de 2005: «vando que las mismas se integren de la forma prevista en el artículo 122 de este Código y cuidando que sus vocales representen democ»
+@@
+
+@nota rem-ct-131-001-026
+titulo: CT Art. 131 remite a Art. 1 (externa)
+norma: CT
+origen: 131
+destino: 1
+tipo: externa
+
+Contexto en el texto de 2005: «la que se expresa a continuación, en dólares, fijado por el artículo 1 de la Ley de Régimen Monetario y Banco del Estado: A PARTIR»
+@@
+
+@nota rem-ct-134-082-027
+titulo: CT Art. 134 remite a Art. 82 (externa)
+norma: CT
+origen: 134
+destino: 82
+tipo: externa
+rel: remite_desde @(ct-menores-trabajo-prohibido)
+
+Contexto en el texto de 2005: «catorce y los quince años, conforme a lo establecido en el artículo 82 del Código de la Niñez y de la Adolescencia, siempre que se»
+@@
+
+@nota rem-ct-140-138-028
+titulo: CT Art. 140 remite a Art. 138 (interna)
+norma: CT
+origen: 140
+destino: 138
+tipo: interna
+
+Contexto en el texto de 2005: «subterráneos a que se refiere la letra f) del numeral 4 del artículo 138 de este Código, incluyen todos los realizados en cualquier»
+@@
+
+@nota rem-ct-147-134-029
+titulo: CT Art. 147 remite a Art. 134 (interna)
+norma: CT
+origen: 147
+destino: 134
+tipo: interna
+rel: remite_a @(ct-menores-trabajo-prohibido)
+
+Contexto en el texto de 2005: «larados en el registro, sin perjuicio de lo dispuesto en el artículo 134 de este Código.»
+@@
+
+@nota rem-ct-148-628-030
+titulo: CT Art. 148 remite a Art. 628 (interna)
+norma: CT
+origen: 148
+destino: 628
+tipo: interna
+
+Contexto en el texto de 2005: «as que serán impuestas de conformidad con lo previsto en el artículo 628 de este Código, impuestas por el Director Regional del Trab»
+@@
+
+@nota rem-ct-154-014-031
+titulo: CT Art. 154 remite a Art. 14 (interna)
+norma: CT
+origen: 154
+destino: 14
+tipo: interna
+
+Contexto en el texto de 2005: «anterior no comprende a las excepciones puntualizadas en el artículo 14 de este Código. Salvo en los casos determinados en el artíc»
+@@
+
+@nota rem-ct-154-172-032
+titulo: CT Art. 154 remite a Art. 172 (interna)
+norma: CT
+origen: 154
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «lo 14 de este Código. Salvo en los casos determinados en el artículo 172 de este Código, la mujer embarazada no podrá ser objeto de»
+@@
+
+@nota rem-ct-156-148-033
+titulo: CT Art. 156 remite a Art. 148 (interna)
+norma: CT
+origen: 156
+destino: 148
+tipo: interna
+
+Contexto en el texto de 2005: «Otras sanciones.- Salvo lo dispuesto en el artículo 148 de este Código, las infracciones de las reglas sobre el tra»
+@@
+
+@nota rem-ct-156-628-034
+titulo: CT Art. 156 remite a Art. 628 (interna)
+norma: CT
+origen: 156
+destino: 628
+tipo: interna
+
+Contexto en el texto de 2005: «ulta que será impuesta de conformidad con lo previsto en el artículo 628 de este Código en cada caso, según las circunstancias, pena»
+@@
+
+@nota rem-ct-162-042-035
+titulo: CT Art. 162 remite a Art. 42 (interna)
+norma: CT
+origen: 162
+destino: 42
+tipo: interna
+
+Contexto en el texto de 2005: «empleador y del aprendiz, las generales que constan en los artículos 42 y 45, de este Código respectivamente, en lo que fueran aplicables.»
+@@
+
+@nota rem-ct-162-045-036
+titulo: CT Art. 162 remite a Art. 45 (interna)
+norma: CT
+origen: 162
+destino: 45
+tipo: interna
+
+Contexto en el texto de 2005: «empleador y del aprendiz, las generales que constan en los artículos 42 y 45, de este Código respectivamente, en lo que fueran aplicables.»
+@@
+
+@nota rem-ct-164-161-037
+titulo: CT Art. 164 remite a Art. 161 (interna)
+norma: CT
+origen: 164
+destino: 161
+tipo: interna
+
+Contexto en el texto de 2005: «as obligaciones puntualizadas en las reglas 1, 2, 3 y 4 del artículo 161 de este Código; y, 2. Si el empleador o sus familiares, tra»
+@@
+
+@nota rem-ct-169-172-038
+titulo: CT Art. 169 remite a Art. 172 (interna)
+norma: CT
+origen: 169
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «eron evitar; 7. Por voluntad del empleador en los casos del artículo 172 de este Código; Suplemento -- Registro Oficial No 167 -- Vi»
+@@
+
+@nota rem-ct-169-173-039
+titulo: CT Art. 169 remite a Art. 173 (interna)
+norma: CT
+origen: 169
+destino: 173
+tipo: interna
+
+Contexto en el texto de 2005: «mbre del 2005 -- 23 8. Por voluntad del trabajador según el artículo 173 de este Código; y, 9. Por desahucio.»
+@@
+
+@nota rem-ct-170-169-040
+titulo: CT Art. 170 remite a Art. 169 (interna)
+norma: CT
+origen: 170
+destino: 169
+tipo: interna
+
+Contexto en el texto de 2005: «Terminación sin desahucio.- En los casos previstos en el artículo 169, numeral 3 de este Código, la terminación de la relación labo»
+@@
+
+@nota rem-ct-173-052-041
+titulo: CT Art. 173 remite a Art. 52 (interna)
+norma: CT
+origen: 173
+destino: 52
+tipo: interna
+
+Contexto en el texto de 2005: «a convenida, salvo en los casos de urgencia previstos en el artículo 52 de este Código, pero siempre dentro de lo convenido en el c»
+@@
+
+@nota rem-ct-174-014-042
+titulo: CT Art. 174 remite a Art. 14 (interna)
+norma: CT
+origen: 174
+destino: 14
+tipo: interna
+
+Contexto en el texto de 2005: «anterior no comprende a las excepciones puntualizadas en el artículo 14 de este Código ni al accidente que sufriera el trabajador a»
+@@
+
+@nota rem-ct-174-153-043
+titulo: CT Art. 174 remite a Art. 153 (interna)
+norma: CT
+origen: 174
+destino: 153
+tipo: interna
+
+Contexto en el texto de 2005: «fundada en el descanso que, con motivo del parto, señala el artículo 153 de este Código, sin perjuicio de lo establecido en el numer»
+@@
+
+@nota rem-ct-176-179-044
+titulo: CT Art. 176 remite a Art. 179 (interna)
+norma: CT
+origen: 176
+destino: 179
+tipo: interna
+
+Contexto en el texto de 2005: «al trabajo y al pago de la indemnización establecida por el artículo 179 de este Código. Tampoco tendrá derecho para reintegrarse al»
+@@
+
+@nota rem-ct-180-014-045
+titulo: CT Art. 180 remite a Art. 14 (interna)
+norma: CT
+origen: 180
+destino: 14
+tipo: interna
+
+Contexto en el texto de 2005: «Causales de terminación de los contratos previstos en el artículo 14.- Los contratos de trabajo a que se refiere el artículo 14»
+@@
+
+@nota rem-ct-180-014-046
+titulo: CT Art. 180 remite a Art. 14 (interna)
+norma: CT
+origen: 180
+destino: 14
+tipo: interna
+
+Contexto en el texto de 2005: «artículo 14.- Los contratos de trabajo a que se refiere el artículo 14 de este Código podrán terminar por las causas legales estab»
+@@
+
+@nota rem-ct-180-172-047
+titulo: CT Art. 180 remite a Art. 172 (interna)
+norma: CT
+origen: 180
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «podrán terminar por las causas legales establecidas en los artículos 172 y 173 de este Código. En caso de terminación intempestiva del con»
+@@
+
+@nota rem-ct-180-173-048
+titulo: CT Art. 180 remite a Art. 173 (interna)
+norma: CT
+origen: 180
+destino: 173
+tipo: interna
+
+Contexto en el texto de 2005: «podrán terminar por las causas legales establecidas en los artículos 172 y 173 de este Código. En caso de terminación intempestiva del con»
+@@
+
+@nota rem-ct-182-172-049
+titulo: CT Art. 182 remite a Art. 172 (interna)
+norma: CT
+origen: 182
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «a el regreso, salvo el caso contemplado en el numeral 4 del artículo 172 de este Código.»
+@@
+
+@nota rem-ct-183-172-050
+titulo: CT Art. 183 remite a Art. 172 (interna)
+norma: CT
+origen: 183
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «ficación del visto bueno.- En los casos contemplados en los artículos 172 y 173 de este Código, las causas aducidas para la terminación del»
+@@
+
+@nota rem-ct-183-173-051
+titulo: CT Art. 183 remite a Art. 173 (interna)
+norma: CT
+origen: 183
+destino: 173
+tipo: interna
+
+Contexto en el texto de 2005: «ficación del visto bueno.- En los casos contemplados en los artículos 172 y 173 de este Código, las causas aducidas para la terminación del»
+@@
+
+@nota rem-ct-187-172-052
+titulo: CT Art. 187 remite a Art. 172 (interna)
+norma: CT
+origen: 187
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «do el contrato de trabajo por las causas determinadas en el artículo 172 de este Código.»
+@@
+
+@nota rem-ct-188-185-053
+titulo: CT Art. 188 remite a Art. 185 (interna)
+norma: CT
+origen: 188
+destino: 185
+tipo: interna
+rel: remite_desde @(ct-terminacion-anios-art188)
+rel: remite_a @(ct-terminacion-desahucio-anios-completos)
+
+Contexto en el texto de 2005: «pagar las bonificaciones a las que se alude en el caso del artículo 185 de este Código. Si el trabajo fuere a destajo, se fijará la»
+@@
+
+@nota rem-ct-189-181-054
+titulo: CT Art. 189 remite a Art. 181 (interna)
+norma: CT
+origen: 189
+destino: 181
+tipo: interna
+
+Contexto en el texto de 2005: «determinadas en el artículo precedente o las fijadas en el artículo 181 de este Código.»
+@@
+
+@nota rem-ct-191-187-055
+titulo: CT Art. 191 remite a Art. 187 (interna)
+norma: CT
+origen: 191
+destino: 187
+tipo: interna
+
+Contexto en el texto de 2005: «jador.- Tendrá derecho a las indemnizaciones fijadas en los artículos 187 y 188 de este Código y a las bonificaciones establecidas en este»
+@@
+
+@nota rem-ct-191-188-056
+titulo: CT Art. 191 remite a Art. 188 (interna)
+norma: CT
+origen: 191
+destino: 188
+tipo: interna
+rel: remite_a @(ct-terminacion-anios-art188)
+
+Contexto en el texto de 2005: «jador.- Tendrá derecho a las indemnizaciones fijadas en los artículos 187 y 188 de este Código y a las bonificaciones establecidas en este»
+@@
+
+@nota rem-ct-191-173-057
+titulo: CT Art. 191 remite a Art. 173 (interna)
+norma: CT
+origen: 191
+destino: 173
+tipo: interna
+
+Contexto en el texto de 2005: «pare a consecuencia de una de las causas determinadas en el artículo 173 de este Código.»
+@@
+
+@nota rem-ct-193-185-058
+titulo: CT Art. 193 remite a Art. 185 (interna)
+norma: CT
+origen: 193
+destino: 185
+tipo: interna
+rel: remite_a @(ct-terminacion-desahucio-anios-completos)
+
+Contexto en el texto de 2005: «s cesantes la bonificación e indemnización previstas en los artículos 185 y 188 de este Código, respectivamente, sin perjuicio de lo que la»
+@@
+
+@nota rem-ct-193-188-059
+titulo: CT Art. 193 remite a Art. 188 (interna)
+norma: CT
+origen: 193
+destino: 188
+tipo: interna
+rel: remite_a @(ct-terminacion-anios-art188)
+
+Contexto en el texto de 2005: «s cesantes la bonificación e indemnización previstas en los artículos 185 y 188 de este Código, respectivamente, sin perjuicio de lo que la»
+@@
+
+@nota rem-ct-196-095-060
+titulo: CT Art. 196 remite a Art. 95 (interna)
+norma: CT
+origen: 196
+destino: 95
+tipo: interna
+
+Contexto en el texto de 2005: «a año de servicio se hará de acuerdo con lo dispuesto en el artículo 95 de este Código.»
+@@
+
+@nota rem-ct-202-200-061
+titulo: CT Art. 202 remite a Art. 200 (interna)
+norma: CT
+origen: 202
+destino: 200
+tipo: interna
+
+Contexto en el texto de 2005: «toriano de Seguridad Social ni en los casos previstos en el artículo 200, el empleador le entregará directamente al separarse del serv»
+@@
+
+@nota rem-ct-211-200-062
+titulo: CT Art. 211 remite a Art. 200 (interna)
+norma: CT
+origen: 211
+destino: 200
+tipo: interna
+
+Contexto en el texto de 2005: «serva acumulados, no modifica el derecho establecido por el artículo 200 de este Código. El empleador mantendrá las reservas necesar»
+@@
+
+@nota rem-ct-218-216-063
+titulo: CT Art. 218 remite a Art. 216 (interna)
+norma: CT
+origen: 218
+destino: 216
+tipo: interna
+
+Contexto en el texto de 2005: «la de coeficientes a la que se refiere la regla primera del artículo 216, es la siguiente: ANEXO No. 1 TABLA DE COEFICIENTES COEFICIEN»
+@@
+
+@nota rem-ct-225-474-064
+titulo: CT Art. 225 remite a Art. 474 (interna)
+norma: CT
+origen: 225
+destino: 474
+tipo: interna
+
+Contexto en el texto de 2005: «ciliación y Arbitraje, integrado en la forma señalada en el artículo 474 de este Código. El tribunal resolverá exclusivamente sobre»
+@@
+
+@nota rem-ct-230-476-065
+titulo: CT Art. 230 remite a Art. 476 (interna)
+norma: CT
+origen: 230
+destino: 476
+tipo: interna
+
+Contexto en el texto de 2005: «a audiencia de conciliación se observará lo previsto en los artículos 476, 477 y 478 de este Código.»
+@@
+
+@nota rem-ct-230-477-066
+titulo: CT Art. 230 remite a Art. 477 (interna)
+norma: CT
+origen: 230
+destino: 477
+tipo: interna
+
+Contexto en el texto de 2005: «a audiencia de conciliación se observará lo previsto en los artículos 476, 477 y 478 de este Código.»
+@@
+
+@nota rem-ct-230-478-067
+titulo: CT Art. 230 remite a Art. 478 (interna)
+norma: CT
+origen: 230
+destino: 478
+tipo: interna
+
+Contexto en el texto de 2005: «a audiencia de conciliación se observará lo previsto en los artículos 476, 477 y 478 de este Código.»
+@@
+
+@nota rem-ct-246-040-068
+titulo: CT Art. 246 remite a Art. 40 (interna)
+norma: CT
+origen: 246
+destino: 40
+tipo: interna
+
+Contexto en el texto de 2005: «ivos de trabajo surtirá los mismos efectos señalados por el artículo 40 de este Código para los individuales.»
+@@
+
+@nota rem-ct-248-233-069
+titulo: CT Art. 248 remite a Art. 233 (interna)
+norma: CT
+origen: 248
+destino: 233
+tipo: interna
+
+Contexto en el texto de 2005: «del presente Código, no siendo aplicable lo señalado en el artículo 233 de este Código en la parte relativa a las indemnizaciones,»
+@@
+
+@nota rem-ct-250-169-070
+titulo: CT Art. 250 remite a Art. 169 (interna)
+norma: CT
+origen: 250
+destino: 169
+tipo: interna
+
+Contexto en el texto de 2005: «por las causas fijadas en los numerales 1, 2, 3, 4 y 6 del artículo 169 de este Código. También terminan por disolución o extinción»
+@@
+
+@nota rem-ct-254-256-071
+titulo: CT Art. 254 remite a Art. 256 (interna)
+norma: CT
+origen: 254
+destino: 256
+tipo: interna
+
+Contexto en el texto de 2005: «tirá a la Dirección Regional del Trabajo para los fines del artículo 256 de este Código.»
+@@
+
+@nota rem-ct-258-252-072
+titulo: CT Art. 258 remite a Art. 252 (interna)
+norma: CT
+origen: 258
+destino: 252
+tipo: interna
+
+Contexto en el texto de 2005: «a mayoría de empleadores o trabajadores, computada según el artículo 252, no expresare su voluntad de dar por terminado el contrato.»
+@@
+
+@nota rem-ct-259-252-073
+titulo: CT Art. 259 remite a Art. 252 (interna)
+norma: CT
+origen: 259
+destino: 252
+tipo: interna
+
+Contexto en el texto de 2005: «representen las dos terceras partes a las que se refiere el artículo 252 de este Código.»
+@@
+
+@nota rem-ct-280-126-074
+titulo: CT Art. 280 remite a Art. 126 (interna)
+norma: CT
+origen: 280
+destino: 126
+tipo: interna
+
+Contexto en el texto de 2005: «en cuenta, además de las circunstancias determinadas en el artículo 126 de este Código, las siguientes: 1. La naturaleza del trabaj»
+@@
+
+@nota rem-ct-282-279-075
+titulo: CT Art. 282 remite a Art. 279 (interna)
+norma: CT
+origen: 282
+destino: 279
+tipo: interna
+
+Contexto en el texto de 2005: «cisiones.- Las decisiones de las comisiones previstas en el artículo 279 de este Código serán publicadas en el Registro Oficial y, a»
+@@
+
+@nota rem-ct-283-276-076
+titulo: CT Art. 283 remite a Art. 276 (interna)
+norma: CT
+origen: 283
+destino: 276
+tipo: interna
+
+Contexto en el texto de 2005: «e los trabajadores tengan la libreta a la que se refiere el artículo 276 de este Código, y que los empleadores lleven debidamente el»
+@@
+
+@nota rem-ct-291-286-077
+titulo: CT Art. 291 remite a Art. 286 (interna)
+norma: CT
+origen: 291
+destino: 286
+tipo: interna
+
+Contexto en el texto de 2005: «berán cumplir el requisito puntualizado en el numeral 3 del artículo 286 de este Código.»
+@@
+
+@nota rem-ct-301-294-078
+titulo: CT Art. 301 remite a Art. 294 (interna)
+norma: CT
+origen: 301
+destino: 294
+tipo: interna
+
+Contexto en el texto de 2005: «ión de nulidad.- Para los contratos a los que se refiere el artículo 294 de este Código no rigen las prescripciones del artículo 40»
+@@
+
+@nota rem-ct-301-040-079
+titulo: CT Art. 301 remite a Art. 40 (interna)
+norma: CT
+origen: 301
+destino: 40
+tipo: interna
+
+Contexto en el texto de 2005: «artículo 294 de este Código no rigen las prescripciones del artículo 40 de este Código. En estos casos, la nulidad podrá ser alegad»
+@@
+
+@nota rem-ct-304-302-080
+titulo: CT Art. 304 remite a Art. 302 (interna)
+norma: CT
+origen: 304
+destino: 302
+tipo: interna
+
+Contexto en el texto de 2005: «án de la exención a la que se refiere el inciso primero del artículo 302. Capítulo IV De los empleados privados»
+@@
+
+@nota rem-ct-307-010-081
+titulo: CT Art. 307 remite a Art. 10 (interna)
+norma: CT
+origen: 307
+destino: 10
+tipo: interna
+
+Contexto en el texto de 2005: «empleados públicos, sin perjuicio de lo establecido en los artículos 10 y 316 de este Código.»
+@@
+
+@nota rem-ct-307-316-082
+titulo: CT Art. 307 remite a Art. 316 (interna)
+norma: CT
+origen: 307
+destino: 316
+tipo: interna
+
+Contexto en el texto de 2005: «empleados públicos, sin perjuicio de lo establecido en los artículos 10 y 316 de este Código.»
+@@
+
+@nota rem-ct-323-082-083
+titulo: CT Art. 323 remite a Art. 82 (interna)
+norma: CT
+origen: 323
+destino: 82
+tipo: interna
+
+Contexto en el texto de 2005: «trabajadores de transporte la prohibición que contempla el artículo 82 de este Código.»
+@@
+
+@nota rem-ct-329-172-084
+titulo: CT Art. 329 remite a Art. 172 (interna)
+norma: CT
+origen: 329
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «iales de despido.- Además de las causas puntualizadas en el artículo 172 de este Código son faltas graves que autorizan el despido d»
+@@
+
+@nota rem-ct-350-353-085
+titulo: CT Art. 350 remite a Art. 353 (interna)
+norma: CT
+origen: 350
+destino: 353
+tipo: interna
+
+Contexto en el texto de 2005: «ende a toda clase de trabajadores, salvo lo dispuesto en el artículo 353 de este Código.»
+@@
+
+@nota rem-ct-367-369-086
+titulo: CT Art. 367 remite a Art. 369 (interna)
+norma: CT
+origen: 367
+destino: 369
+tipo: interna
+
+Contexto en el texto de 2005: «normas que para el cálculo de indemnizaciones contienen los artículos 369, 370, 371, 372 y 373 de este Código, sustitúyense, en lo que fueren aplicables c»
+@@
+
+@nota rem-ct-367-370-087
+titulo: CT Art. 367 remite a Art. 370 (interna)
+norma: CT
+origen: 367
+destino: 370
+tipo: interna
+
+Contexto en el texto de 2005: «normas que para el cálculo de indemnizaciones contienen los artículos 369, 370, 371, 372 y 373 de este Código, sustitúyense, en lo que fueren aplicables c»
+@@
+
+@nota rem-ct-367-371-088
+titulo: CT Art. 367 remite a Art. 371 (interna)
+norma: CT
+origen: 367
+destino: 371
+tipo: interna
+
+Contexto en el texto de 2005: «normas que para el cálculo de indemnizaciones contienen los artículos 369, 370, 371, 372 y 373 de este Código, sustitúyense, en lo que fueren aplicables c»
+@@
+
+@nota rem-ct-367-372-089
+titulo: CT Art. 367 remite a Art. 372 (interna)
+norma: CT
+origen: 367
+destino: 372
+tipo: interna
+
+Contexto en el texto de 2005: «normas que para el cálculo de indemnizaciones contienen los artículos 369, 370, 371, 372 y 373 de este Código, sustitúyense, en lo que fueren aplicables c»
+@@
+
+@nota rem-ct-367-373-090
+titulo: CT Art. 367 remite a Art. 373 (interna)
+norma: CT
+origen: 367
+destino: 373
+tipo: interna
+
+Contexto en el texto de 2005: «normas que para el cálculo de indemnizaciones contienen los artículos 369, 370, 371, 372 y 373 de este Código, sustitúyense, en lo que fueren aplicables c»
+@@
+
+@nota rem-ct-372-374-091
+titulo: CT Art. 372 remite a Art. 374 (interna)
+norma: CT
+origen: 372
+destino: 374
+tipo: interna
+
+Contexto en el texto de 2005: «el trabajo sufrirán las modificaciones establecidas en los artículos 374, 385 y 398 de este Código.»
+@@
+
+@nota rem-ct-372-385-092
+titulo: CT Art. 372 remite a Art. 385 (interna)
+norma: CT
+origen: 372
+destino: 385
+tipo: interna
+
+Contexto en el texto de 2005: «el trabajo sufrirán las modificaciones establecidas en los artículos 374, 385 y 398 de este Código.»
+@@
+
+@nota rem-ct-372-398-093
+titulo: CT Art. 372 remite a Art. 398 (interna)
+norma: CT
+origen: 372
+destino: 398
+tipo: interna
+
+Contexto en el texto de 2005: «el trabajo sufrirán las modificaciones establecidas en los artículos 374, 385 y 398 de este Código.»
+@@
+
+@nota rem-ct-376-363-094
+titulo: CT Art. 376 remite a Art. 363 (interna)
+norma: CT
+origen: 376
+destino: 363
+tipo: interna
+
+Contexto en el texto de 2005: «uientes: 1. La enfermedad debe ser de las catalogadas en el artículo 363 de este Código para la clase de trabajo realizado por la ví»
+@@
+
+@nota rem-ct-382-369-095
+titulo: CT Art. 382 remite a Art. 369 (interna)
+norma: CT
+origen: 382
+destino: 369
+tipo: interna
+
+Contexto en el texto de 2005: «e las indemnizaciones establecidas en el inciso primero del artículo 369 de este Código, siempre que hiciere reserva de tal derecho»
+@@
+
+@nota rem-ct-382-377-096
+titulo: CT Art. 382 remite a Art. 377 (interna)
+norma: CT
+origen: 382
+destino: 377
+tipo: interna
+
+Contexto en el texto de 2005: «rcibida por el trabajador, en los casos a que se refiere el artículo 377 de este Código y, a falta de los beneficiarios señalados en»
+@@
+
+@nota rem-ct-382-379-097
+titulo: CT Art. 382 remite a Art. 379 (interna)
+norma: CT
+origen: 382
+destino: 379
+tipo: interna
+
+Contexto en el texto de 2005: «ichos casos, se concederá a las personas a las que alude el artículo 379 de este Código. Estas pensiones cesarán respecto de las ben»
+@@
+
+@nota rem-ct-385-374-098
+titulo: CT Art. 385 remite a Art. 374 (interna)
+norma: CT
+origen: 385
+destino: 374
+tipo: interna
+
+Contexto en el texto de 2005: «del treinta por ciento, sin perjuicio de lo dispuesto en el artículo 374 de este Código. Siendo concurrentes las aludidas circunstan»
+@@
+
+@nota rem-ct-390-095-099
+titulo: CT Art. 390 remite a Art. 95 (interna)
+norma: CT
+origen: 390
+destino: 95
+tipo: interna
+
+Contexto en el texto de 2005: «l año anterior al accidente o enfermedad, de acuerdo con el artículo 95 de este Código. Para el trabajador que no ha laborado un añ»
+@@
+
+@nota rem-ct-409-406-100
+titulo: CT Art. 409 remite a Art. 406 (interna)
+norma: CT
+origen: 409
+destino: 406
+tipo: interna
+
+Contexto en el texto de 2005: «por la autoridad que conozca del asunto, de acuerdo con el artículo 406 de este Código, cuando la cuantía de la demanda excediere d»
+@@
+
+@nota rem-ct-409-539-101
+titulo: CT Art. 409 remite a Art. 539 (interna)
+norma: CT
+origen: 409
+destino: 539
+tipo: interna
+
+Contexto en el texto de 2005: «tencia en las respectivas jurisdicciones determinadas en el artículo 539 de este Código. Capítulo V De la prevención de los riesgos,»
+@@
+
+@nota rem-ct-412-628-102
+titulo: CT Art. 412 remite a Art. 628 (interna)
+norma: CT
+origen: 412
+destino: 628
+tipo: interna
+
+Contexto en el texto de 2005: «á para el efecto, impondrán una multa de conformidad con el artículo 628 de este Código al empleador, por cada trabajador carente de»
+@@
+
+@nota rem-ct-430-365-103
+titulo: CT Art. 430 remite a Art. 365 (interna)
+norma: CT
+origen: 430
+destino: 365
+tipo: interna
+
+Contexto en el texto de 2005: «demora asistencia médica y farmacéutica establecidas en el artículo 365; y, además, para prevenir los riesgos laborales a los que s»
+@@
+
+@nota rem-ct-435-628-104
+titulo: CT Art. 435 remite a Art. 628 (interna)
+norma: CT
+origen: 435
+destino: 628
+tipo: interna
+
+Contexto en el texto de 2005: «encia, impondrá multas de conformidad con lo previsto en el artículo 628 de este Código, teniendo en cuenta la capacidad económica d»
+@@
+
+@nota rem-ct-452-172-105
+titulo: CT Art. 452 remite a Art. 172 (interna)
+norma: CT
+origen: 452
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «Prohibición de desahucio y de despido.- Salvo los casos del artículo 172, el empleador no podrá desahuciar a ninguno de sus trabajador»
+@@
+
+@nota rem-ct-454-452-106
+titulo: CT Art. 454 remite a Art. 452 (interna)
+norma: CT
+origen: 454
+destino: 452
+tipo: interna
+
+Contexto en el texto de 2005: «ificación.- Recibida la notificación a la que se refiere el artículo 452 de este Código, el inspector del trabajo la notificará a su»
+@@
+
+@nota rem-ct-455-452-107
+titulo: CT Art. 455 remite a Art. 452 (interna)
+norma: CT
+origen: 455
+destino: 452
+tipo: interna
+
+Contexto en el texto de 2005: «legales.- El empleador que contraviniere la prohibición del artículo 452 de este Código, indemnizará al trabajador desahuciado o des»
+@@
+
+@nota rem-ct-459-452-108
+titulo: CT Art. 459 remite a Art. 452 (interna)
+norma: CT
+origen: 459
+destino: 452
+tipo: interna
+
+Contexto en el texto de 2005: «unta constituyente el número de trabajadores señalado en el artículo 452 de este Código; 2. Los estatutos del comité serán sometidos»
+@@
+
+@nota rem-ct-459-447-109
+titulo: CT Art. 459 remite a Art. 447 (interna)
+norma: CT
+origen: 459
+destino: 447
+tipo: interna
+
+Contexto en el texto de 2005: «n aplicables al comité de empresa las prescripciones de los artículos 447 y 456 de este Código, excepto la contenida en el numeral 5o del A»
+@@
+
+@nota rem-ct-459-456-110
+titulo: CT Art. 459 remite a Art. 456 (interna)
+norma: CT
+origen: 459
+destino: 456
+tipo: interna
+
+Contexto en el texto de 2005: «n aplicables al comité de empresa las prescripciones de los artículos 447 y 456 de este Código, excepto la contenida en el numeral 5o del A»
+@@
+
+@nota rem-ct-459-447-111
+titulo: CT Art. 459 remite a Art. 447 (interna)
+norma: CT
+origen: 459
+destino: 447
+tipo: interna
+
+Contexto en el texto de 2005: «6 de este Código, excepto la contenida en el numeral 5o del Art. 447 de este Código.»
+@@
+
+@nota rem-ct-464-459-112
+titulo: CT Art. 464 remite a Art. 459 (interna)
+norma: CT
+origen: 464
+destino: 459
+tipo: interna
+
+Contexto en el texto de 2005: «ros llegue a ser inferior al fijado en el primer inciso del artículo 459 de este Código.»
+@@
+
+@nota rem-ct-470-476-113
+titulo: CT Art. 470 remite a Art. 476 (interna)
+norma: CT
+origen: 470
+destino: 476
+tipo: interna
+
+Contexto en el texto de 2005: «n concurrir a estas reuniones conforme a lo dispuesto en el artículo 476 de este Código. Quienes hubieren intervenido como represent»
+@@
+
+@nota rem-ct-471-497-114
+titulo: CT Art. 471 remite a Art. 497 (interna)
+norma: CT
+origen: 471
+destino: 497
+tipo: interna
+
+Contexto en el texto de 2005: «vo por las causales previstas en los numerales 1, 2 y 7 del artículo 497 de este Código.»
+@@
+
+@nota rem-ct-489-469-115
+titulo: CT Art. 489 remite a Art. 469 (interna)
+norma: CT
+origen: 489
+destino: 469
+tipo: interna
+
+Contexto en el texto de 2005: «ctos colectivos y según las actas a las que se refieren los artículos 469 y 502 de este Código, tienen el mismo efecto, generalmente obliga»
+@@
+
+@nota rem-ct-489-502-116
+titulo: CT Art. 489 remite a Art. 502 (interna)
+norma: CT
+origen: 489
+destino: 502
+tipo: interna
+
+Contexto en el texto de 2005: «ctos colectivos y según las actas a las que se refieren los artículos 469 y 502 de este Código, tienen el mismo efecto, generalmente obliga»
+@@
+
+@nota rem-ct-491-488-117
+titulo: CT Art. 491 remite a Art. 488 (externa)
+norma: CT
+origen: 491
+destino: 488
+tipo: externa
+
+Contexto en el texto de 2005: «on los cuales se da término a los conflictos colectivos. El artículo 488 del Código de Procedimiento Civil regirá en esta materia, e»
+@@
+
+@nota rem-ct-492-628-118
+titulo: CT Art. 492 remite a Art. 628 (interna)
+norma: CT
+origen: 492
+destino: 628
+tipo: interna
+
+Contexto en el texto de 2005: «nstante en el acta, multa concordante con lo previsto en el artículo 628 de este Código, según la gravedad de la infracción, importa»
+@@
+
+@nota rem-ct-497-472-119
+titulo: CT Art. 497 remite a Art. 472 (interna)
+norma: CT
+origen: 497
+destino: 472
+tipo: interna
+
+Contexto en el texto de 2005: «unal de Conciliación y Arbitraje en el término fijado en el artículo 472 de este Código, o si organizado no funcionare por cualquier»
+@@
+
+@nota rem-ct-497-479-120
+titulo: CT Art. 497 remite a Art. 479 (interna)
+norma: CT
+origen: 497
+destino: 479
+tipo: interna
+
+Contexto en el texto de 2005: «5. Si no se pronuncia el fallo en el término previsto en el artículo 479 de este Código; 6. Si dentro de la etapa de conciliación ob»
+@@
+
+@nota rem-ct-497-488-121
+titulo: CT Art. 497 remite a Art. 488 (interna)
+norma: CT
+origen: 497
+destino: 488
+tipo: interna
+
+Contexto en el texto de 2005: «tro de la etapa de conciliación obligatoria, prevista en el artículo 488 de este Código, el empleador o su representante faltare en»
+@@
+
+@nota rem-ct-503-172-122
+titulo: CT Art. 503 remite a Art. 172 (interna)
+norma: CT
+origen: 503
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «podrán ser separados sino por las causas determinadas en el artículo 172 de este Código. Esta disposición se considerará obligatoria»
+@@
+
+@nota rem-ct-504-497-123
+titulo: CT Art. 504 remite a Art. 497 (interna)
+norma: CT
+origen: 504
+destino: 497
+tipo: interna
+
+Contexto en el texto de 2005: «Si declararen la huelga fuera de los casos indicados en el artículo 497 de este Código o la continuaren después de ejecutoriado el»
+@@
+
+@nota rem-ct-505-499-124
+titulo: CT Art. 505 remite a Art. 499 (interna)
+norma: CT
+origen: 505
+destino: 499
+tipo: interna
+
+Contexto en el texto de 2005: «as empresas. En este caso, se observará lo dispuesto en los artículos 499, 500 y 501 de este Código. El empleador no estará obligado al pago de»
+@@
+
+@nota rem-ct-505-500-125
+titulo: CT Art. 505 remite a Art. 500 (interna)
+norma: CT
+origen: 505
+destino: 500
+tipo: interna
+
+Contexto en el texto de 2005: «as empresas. En este caso, se observará lo dispuesto en los artículos 499, 500 y 501 de este Código. El empleador no estará obligado al pago de»
+@@
+
+@nota rem-ct-505-501-126
+titulo: CT Art. 505 remite a Art. 501 (interna)
+norma: CT
+origen: 505
+destino: 501
+tipo: interna
+
+Contexto en el texto de 2005: «as empresas. En este caso, se observará lo dispuesto en los artículos 499, 500 y 501 de este Código. El empleador no estará obligado al pago de»
+@@
+
+@nota rem-ct-506-498-127
+titulo: CT Art. 506 remite a Art. 498 (interna)
+norma: CT
+origen: 506
+destino: 498
+tipo: interna
+
+Contexto en el texto de 2005: «ro Oficial No 167 -- Viernes 16 de Diciembre del 2005 -- 61 artículo 498 de este Código. Esta resolución deberá notificarse al inspe»
+@@
+
+@nota rem-ct-507-513-128
+titulo: CT Art. 507 remite a Art. 513 (interna)
+norma: CT
+origen: 507
+destino: 513
+tipo: interna
+
+Contexto en el texto de 2005: «mo ilícita, en los casos señalados en el inciso segundo del artículo 513 de este Código.»
+@@
+
+@nota rem-ct-508-514-129
+titulo: CT Art. 508 remite a Art. 514 (interna)
+norma: CT
+origen: 508
+destino: 514
+tipo: interna
+
+Contexto en el texto de 2005: «empresas que presten servicios públicos, determinadas en el artículo 514 de este Código, la huelga solidaria se declarará conforme a»
+@@
+
+@nota rem-ct-508-514-130
+titulo: CT Art. 508 remite a Art. 514 (interna)
+norma: CT
+origen: 508
+destino: 514
+tipo: interna
+
+Contexto en el texto de 2005: «a se declarará conforme a lo previsto en este Capítulo y al artículo 514 de este Código.»
+@@
+
+@nota rem-ct-509-503-131
+titulo: CT Art. 509 remite a Art. 503 (interna)
+norma: CT
+origen: 509
+destino: 503
+tipo: interna
+
+Contexto en el texto de 2005: «os no gozarán de la garantía de estabilidad, prevista en el artículo 503 de este Código.»
+@@
+
+@nota rem-ct-514-118-132
+titulo: CT Art. 514 remite a Art. 118 (externa)
+norma: CT
+origen: 514
+destino: 118
+tipo: externa
+
+Contexto en el texto de 2005: «esas e instituciones del Sector Público, determinadas en el artículo 118 de la Constitución Política de la República, Banco Central»
+@@
+
+@nota rem-ct-516-172-133
+titulo: CT Art. 516 remite a Art. 172 (interna)
+norma: CT
+origen: 516
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «no laborados, sin perjuicio de incurrir en las causales del artículo 172 de este Código. 62 -- Suplemento -- Registro Oficial No 167»
+@@
+
+@nota rem-ct-520-628-134
+titulo: CT Art. 520 remite a Art. 628 (interna)
+norma: CT
+origen: 520
+destino: 628
+tipo: interna
+
+Contexto en el texto de 2005: «pudiendo éstos imponer una multa en el monto previsto en el artículo 628 de este Código, para los inspectores de trabajo, si se trat»
+@@
+
+@nota rem-ct-545-542-135
+titulo: CT Art. 545 remite a Art. 542 (interna)
+norma: CT
+origen: 545
+destino: 542
+tipo: interna
+
+Contexto en el texto de 2005: «Efectuar las visitas a las que se refiere el numeral 5 del artículo 542 de este Código; 4. Cerciorarse, por los medios conducentes,»
+@@
+
+@nota rem-ct-576-082-136
+titulo: CT Art. 576 remite a Art. 82 (externa)
+norma: CT
+origen: 576
+destino: 82
+tipo: externa
+
+Contexto en el texto de 2005: «r será destituido de su cargo. En los casos previstos en el artículo 82 del Código de Procedimiento Civil, para efectos del término»
+@@
+
+@nota rem-ct-583-488-137
+titulo: CT Art. 583 remite a Art. 488 (externa)
+norma: CT
+origen: 583
+destino: 488
+tipo: externa
+
+Contexto en el texto de 2005: «en materia laboral se ejecutarán en la forma señalada en el artículo 488 del Código de Procedimiento Civil.»
+@@
+
+@nota rem-ct-584-609-138
+titulo: CT Art. 584 remite a Art. 609 (interna)
+norma: CT
+origen: 584
+destino: 609
+tipo: interna
+
+Contexto en el texto de 2005: «ción.- En caso de apelación en los términos señalados en el artículo 609 de este Código, el proceso pasará a conocimiento de la resp»
+@@
+
+@nota rem-ct-584-610-139
+titulo: CT Art. 584 remite a Art. 610 (interna)
+norma: CT
+origen: 584
+destino: 610
+tipo: interna
+
+Contexto en el texto de 2005: «posición se aplicará también para los casos señalados en el artículo 610 de este Código. Será aplicable a cada uno de los miembros d»
+@@
+
+@nota rem-ct-589-621-140
+titulo: CT Art. 589 remite a Art. 621 (interna)
+norma: CT
+origen: 589
+destino: 621
+tipo: interna
+
+Contexto en el texto de 2005: «inspector hubiere conocido anteriormente del caso según el artículo 621 de este Código se tendrá por informe su resolución al conce»
+@@
+
+@nota rem-ct-598-405-141
+titulo: CT Art. 598 remite a Art. 405 (interna)
+norma: CT
+origen: 598
+destino: 405
+tipo: interna
+
+Contexto en el texto de 2005: «nfermedad profesional, y los informes a que se refieren los artículos 405, 406, 407 y 409 de este Código. Todos estos documentos se tendrán en cuenta»
+@@
+
+@nota rem-ct-598-406-142
+titulo: CT Art. 598 remite a Art. 406 (interna)
+norma: CT
+origen: 598
+destino: 406
+tipo: interna
+
+Contexto en el texto de 2005: «nfermedad profesional, y los informes a que se refieren los artículos 405, 406, 407 y 409 de este Código. Todos estos documentos se tendrán en cuenta»
+@@
+
+@nota rem-ct-598-407-143
+titulo: CT Art. 598 remite a Art. 407 (interna)
+norma: CT
+origen: 598
+destino: 407
+tipo: interna
+
+Contexto en el texto de 2005: «nfermedad profesional, y los informes a que se refieren los artículos 405, 406, 407 y 409 de este Código. Todos estos documentos se tendrán en cuenta»
+@@
+
+@nota rem-ct-598-409-144
+titulo: CT Art. 598 remite a Art. 409 (interna)
+norma: CT
+origen: 598
+destino: 409
+tipo: interna
+
+Contexto en el texto de 2005: «nfermedad profesional, y los informes a que se refieren los artículos 405, 406, 407 y 409 de este Código. Todos estos documentos se tendrán en cuenta»
+@@
+
+@nota rem-ct-605-506-145
+titulo: CT Art. 605 remite a Art. 506 (externa)
+norma: CT
+origen: 605
+destino: 506
+tipo: externa
+
+Contexto en el texto de 2005: «ta que se impusiere al tercerista excluyente aplicándose el artículo 506 del Código de Procedimiento Civil, corresponderá a quien hu»
+@@
+
+@nota rem-ct-621-172-146
+titulo: CT Art. 621 remite a Art. 172 (interna)
+norma: CT
+origen: 621
+destino: 172
+tipo: interna
+
+Contexto en el texto de 2005: «to de trabajo por alguno de los motivos determinados en los artículos 172 y 173 de este Código, notificará al interesado dentro de veinticu»
+@@
+
+@nota rem-ct-621-173-147
+titulo: CT Art. 621 remite a Art. 173 (interna)
+norma: CT
+origen: 621
+destino: 173
+tipo: interna
+
+Contexto en el texto de 2005: «to de trabajo por alguno de los motivos determinados en los artículos 172 y 173 de este Código, notificará al interesado dentro de veinticu»
+@@
+
+@nota rem-ct-623-621-148
+titulo: CT Art. 623 remite a Art. 621 (interna)
+norma: CT
+origen: 623
+destino: 621
+tipo: interna
+
+Contexto en el texto de 2005: «an tal sanción. Para este efecto, el trámite previsto en el artículo 621 de este Código se seguirá ante el Director Regional del Tra»
+@@
+
+@nota rem-ct-624-184-149
+titulo: CT Art. 624 remite a Art. 184 (interna)
+norma: CT
+origen: 624
+destino: 184
+tipo: interna
+
+Contexto en el texto de 2005: «Trámite de desahucio.- El desahucio al que se refiere el artículo 184 de este Código deberá darse mediante solicitud escrita pres»
+@@
+
+@nota rem-ct-628-095-150
+titulo: CT Art. 628 remite a Art. 95 (externa)
+norma: CT
+origen: 628
+destino: 95
+tipo: externa
+
+Contexto en el texto de 2005: «os Unidos de América, sin perjuicio de lo establecido en el artículo 95 del Código de la Niñez y Adolescencia. Los jueces y los ins»
+@@
+
+@nota rem-ct-637-009-151
+titulo: CT Art. 637 remite a Art. 9 (externa)
+norma: CT
+origen: 637
+destino: 9
+tipo: externa
+
+Contexto en el texto de 2005: «necientes al sector público, se aplicarán las normas de los artículos 9, 10 y 12 de la Ley Orgánica de la Procuraduría General del Estado. D»
+@@
+
+@nota rem-ct-637-010-152
+titulo: CT Art. 637 remite a Art. 10 (externa)
+norma: CT
+origen: 637
+destino: 10
+tipo: externa
+
+Contexto en el texto de 2005: «necientes al sector público, se aplicarán las normas de los artículos 9, 10 y 12 de la Ley Orgánica de la Procuraduría General del Estado. D»
+@@
+
+@nota rem-ct-637-012-153
+titulo: CT Art. 637 remite a Art. 12 (externa)
+norma: CT
+origen: 637
+destino: 12
+tipo: externa
+
+Contexto en el texto de 2005: «necientes al sector público, se aplicarán las normas de los artículos 9, 10 y 12 de la Ley Orgánica de la Procuraduría General del Estado. D»
+@@
+
+@nota rem-ct-637-065-154
+titulo: CT Art. 637 remite a Art. 65 (externa)
+norma: CT
+origen: 637
+destino: 65
+tipo: externa
+
+Contexto en el texto de 2005: «áctica de diligencias preparatorias a las que se refiere el artículo 65 del Código de Procedimiento Civil, en relación con asuntos»
+@@
+
+@nota rem-ct-637-139-155
+titulo: CT Art. 637 remite a Art. 139 (externa)
+norma: CT
+origen: 637
+destino: 139
+tipo: externa
+
+Contexto en el texto de 2005: «odificación, de acuerdo con lo dispuesto en el número 2 del Art. 139 de la Constitución Política de la República. Cumplidos los»
+@@
+
+@nota rem-ct-637-160-156
+titulo: CT Art. 637 remite a Art. 160 (externa)
+norma: CT
+origen: 637
+destino: 160
+tipo: externa
+
+Contexto en el texto de 2005: «ón Política de la República. Cumplidos los presupuestos del Art. 160 de la Constitución Política de la República, publíquese en»
+@@
+
+@nota rem-cre-229-001
+titulo: CRE Art. 229 menciona: Código de Trabajo
+norma: CRE
+origen: 229
+tipo: ley
+parte: Arts. 1 a 444
+rel: remite_a @(ct-principios)
+
+La Constitución (Arts. 1 a 444, Art. 229) menciona «Código de Trabajo» (ley). Estado de la norma: vigente (el nombre oficial es Código del Trabajo).
+@@
+
+@nota rem-cre-326-002
+titulo: CRE Art. 326 menciona: Código del Trabajo
+norma: CRE
+origen: 326
+tipo: ley
+parte: Arts. 1 a 444
+rel: remite_desde @(cre-trabajo-valor-efectivo)
+rel: remite_a @(ct-principios)
+
+La Constitución (Arts. 1 a 444, Art. 326) menciona «Código del Trabajo» (ley). Estado de la norma: vigente.
+@@
+
+@nota rem-cre-003-003
+titulo: CRE Art. 3 menciona: artículo 27 de la Ley Orgánica de Régimen Municipal
+norma: CRE
+origen: 3
+tipo: artículo
+parte: Régimen de Transición
+
+La Constitución (Régimen de Transición, Art. 3) menciona «artículo 27 de la Ley Orgánica de Régimen Municipal» (artículo). Estado de la norma: sin dato.
+@@
+
+@nota rem-cre-003-004
+titulo: CRE Art. 3 menciona: Ley Orgánica de Régimen Municipal
+norma: CRE
+origen: 3
+tipo: ley
+parte: Régimen de Transición
+
+La Constitución (Régimen de Transición, Art. 3) menciona «Ley Orgánica de Régimen Municipal» (ley). Estado de la norma: derogada por el COOTAD, R.O.-S. 303, 19-X-2010.
+@@
+
+@nota rem-cre-008-005
+titulo: CRE Art. 8 menciona: Ley Orgánica de Elecciones para la actualización de domicilio y la elaboración del regi
+norma: CRE
+origen: 8
+tipo: ley
+parte: Régimen de Transición
+
+La Constitución (Régimen de Transición, Art. 8) menciona «Ley Orgánica de Elecciones para la actualización de domicilio y la elaboración del regi» (ley). Estado de la norma: derogada por el Código de la Democracia, R.O.-S. 578, 27-IV-2009.
+@@
+
+@nota rem-cre-012-006
+titulo: CRE Art. 12 menciona: artículo 10 de la Ley Orgánica del Control del Gasto Electoral y de la Propaganda Electoral
+norma: CRE
+origen: 12
+tipo: artículo
+parte: Régimen de Transición
+
+La Constitución (Régimen de Transición, Art. 12) menciona «artículo 10 de la Ley Orgánica del Control del Gasto Electoral y de la Propaganda Electoral» (artículo). Estado de la norma: sin dato.
+@@
+
+@nota rem-cre-012-007
+titulo: CRE Art. 12 menciona: Ley Orgánica del Control del Gasto Electoral y de la Propaganda Electoral
+norma: CRE
+origen: 12
+tipo: ley
+parte: Régimen de Transición
+
+La Constitución (Régimen de Transición, Art. 12) menciona «Ley Orgánica del Control del Gasto Electoral y de la Propaganda Electoral» (ley). Estado de la norma: derogada por el Código de la Democracia, R.O.-S. 578, 27-IV-2009.
+@@
+
+@nota rem-cre-015-008
+titulo: CRE Art. 15 menciona: Ley Orgánica de Elecciones y en las demás leyes conexas
+norma: CRE
+origen: 15
+tipo: ley
+parte: Régimen de Transición
+
+La Constitución (Régimen de Transición, Art. 15) menciona «Ley Orgánica de Elecciones y en las demás leyes conexas» (ley). Estado de la norma: derogada por el Código de la Democracia, R.O.-S. 578, 27-IV-2009.
+@@

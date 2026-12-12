@@ -1,0 +1,14 @@
+memoria-server (the files in this directory) is dual-licensed.
+
+You may use it under EITHER:
+
+  1. the GNU Affero General Public License, version 3 (AGPL-3.0-only):
+     see ../../LICENSE-AGPL-3.0
+  2. a Commercial License, for use in closed-source products or hosted/SaaS
+     services without the AGPL obligations:
+     see ../../COMMERCIAL-LICENSE.md
+
+Copyright 2026 Kleber Carbo
+
+The rest of the repository is licensed under Apache-2.0 (../../LICENSE).
+Licencia dual: AGPL-3.0 o Licencia Comercial.

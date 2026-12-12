@@ -1,0 +1,139 @@
+# Digest rules
+How Paquidermus turns a file dropped in a namespace inbox into .lnd blocks. The first block whose «pattern» matches the file name wins. A namespace can override this file with .paquidermus/digest-tipos.lnd (same format, checked first).
+
+// perfil: lnd-1.1 · ámbito: paquidermus/digest · fecha: 2026-11-04 · vistas sugeridas: web
+
+Modes: «skip» never digests (temporary or already .lnd files); «text» splits prose into paragraph chunks; «code» wraps the content in fenced chunks with «lang»; «pdf» extracts text with pdftotext (poppler) and then works like text; «archive» reads a .zip in memory under hard limits and digests each inner file with these same rules (nested archives and unsafe names are refused and listed); «html» reduces a page to plain text (scripts, styles and comments dropped; nothing is fetched or run); «email» parses an .eml (headers, text body, each attachment digested with these same rules) and «mbox» does it for every message of a mailbox, both under the archive limits (an archive attached to a message is nesting and is refused); «meta» writes only the metadata block (name, mime, size, sha256). A file that matches nothing is digested as text when its first bytes look like UTF-8 text, else as meta. Originals are never modified: digests live in digest/ and are rebuilt when the original's sha256 changes.
+
+---
+
+@nota dg-skip
+titulo: Temporary, partial and hidden files
+mode: skip
+pattern: .*
+pattern: *.PARTIAL
+pattern: *.part
+pattern: *.tmp
+pattern: *~
+@@
+
+@nota dg-lnd
+titulo: LND files are indexed as they are
+mode: skip
+pattern: *.lnd
+@@
+
+@nota dg-text
+titulo: Prose
+mode: text
+pattern: *.md
+pattern: *.markdown
+pattern: *.txt
+pattern: *.text
+pattern: *.rst
+pattern: *.org
+pattern: *.adoc
+pattern: *.log
+@@
+
+@nota dg-pdf
+titulo: PDF via pdftotext
+mode: pdf
+pattern: *.pdf
+@@
+
+@nota dg-office
+titulo: Office documents (text extracted locally)
+mode: office
+pattern: *.docx
+pattern: *.xlsx
+pattern: *.pptx
+pattern: *.odt
+pattern: *.ods
+pattern: *.odp
+@@
+
+@nota dg-csv
+titulo: Tables
+mode: code
+lang: csv
+pattern: *.csv
+pattern: *.tsv
+@@
+
+@nota dg-json
+titulo: Structured data
+mode: code
+lang: json
+pattern: *.json
+pattern: *.jsonl
+pattern: *.ndjson
+@@
+
+@nota dg-yaml
+titulo: YAML and TOML
+mode: code
+lang: yaml
+pattern: *.yaml
+pattern: *.yml
+pattern: *.toml
+@@
+
+@nota dg-html
+titulo: HTML pages (reduced to text: no scripts run, nothing fetched)
+mode: html
+pattern: *.html
+pattern: *.htm
+pattern: *.xhtml
+@@
+
+@nota dg-markup
+titulo: Markup
+mode: code
+lang: html
+pattern: *.xml
+pattern: *.svg
+@@
+
+@nota dg-email
+titulo: Email messages (headers, text body, attachments through the same modes)
+mode: email
+pattern: *.eml
+@@
+
+@nota dg-mbox
+titulo: Mailboxes (one entry per message)
+mode: mbox
+pattern: *.mbox
+@@
+
+@nota dg-source
+titulo: Source code
+mode: code
+pattern: *.go
+pattern: *.py
+pattern: *.js
+pattern: *.ts
+pattern: *.php
+pattern: *.sh
+pattern: *.sql
+@@
+
+@nota dg-archive
+titulo: Zip archives (read in memory, with limits)
+mode: archive
+pattern: *.zip
+@@
+
+@nota dg-binary
+titulo: Media and other archives: metadata only
+mode: meta
+pattern: *.png
+pattern: *.jpg
+pattern: *.jpeg
+pattern: *.gif
+pattern: *.webp
+pattern: *.mp3
+pattern: *.mp4
+pattern: *.gz
+@@

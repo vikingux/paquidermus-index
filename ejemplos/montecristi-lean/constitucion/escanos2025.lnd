@@ -1,0 +1,133 @@
+# Asambleístas provinciales con el Censo 2022 (Art. 118)
+Módulo Lean «Escanos2025» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-escanos2025 · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-escanos2025
+titulo: Asambleístas provinciales con el Censo 2022 (Art. 118)
+norma: CRE
+modulo: Escanos2025
+declaraciones: 9
+fuente_lean: LeyesEcuador/Constitucion/Escanos2025.lean
+
+El Art. 118, numeral 2, reparte los asambleístas provinciales "de acuerdo al
+último censo nacional de la población". Este módulo aplica la fórmula de
+`Asamblea.lean` a la población de cada provincia en el Censo 2022 y compara el
+resultado con lo que se eligió en 2025.
+
+Población: INEC, Censo 2022, Reporte Técnico (febrero de 2024), tabla 4,
+"Población por provincia". Distrito Metropolitano de Quito: 2.679.722
+habitantes, también del INEC.
+
+Para 2025 el Consejo Nacional Electoral asignó 130 asambleístas provinciales
+(Resolución PLE-CNE-1-11-9-2024, Registro Oficial, Suplemento 642, de 12 de
+septiembre de 2024).
+La fórmula aplicada a las 24 provincias da 128. La diferencia está toda en
+Pichincha: el numeral 3 deja a la ley "la elección de asambleístas de regiones,
+de distritos metropolitanos", y el Código de la Democracia (Art. 150) cuenta al
+Distrito Metropolitano de Quito como una circunscripción aparte. Con la fórmula
+aplicada a Quito y al resto de Pichincha por separado salen 19 escaños en vez de
+17.
+@@
+
+@nota cre-escanos2025-censo2022
+titulo: CRE · censo2022
+norma: CRE
+declaracion: definicion
+modulo: Escanos2025
+firma: def censo2022 : List (String × Nat)
+
+Población de cada provincia en el Censo 2022, en el orden de la tabla del
+INEC.
+@@
+
+@nota cre-escanos2025-censo2022-total
+titulo: CRE · censo2022_total
+norma: CRE
+declaracion: teorema
+modulo: Escanos2025
+firma: theorem censo2022_total : (censo2022.map (·.2)).sum = 16938986
+
+Las 24 provincias suman la población nacional del censo, 16.938.986.
+@@
+
+@nota cre-escanos2025-escanos2022
+titulo: CRE Art. 118 · escanos2022
+norma: CRE
+articulo: 118
+declaracion: definicion
+modulo: Escanos2025
+firma: def escanos2022 : List (String × Nat)
+
+Escaños de cada provincia con la fórmula del Art. 118, numeral 2.
+@@
+
+@nota cre-escanos2025-escanos2022-total
+titulo: CRE · escanos2022_total
+norma: CRE
+declaracion: teorema
+modulo: Escanos2025
+firma: theorem escanos2022_total : (escanos2022.map (·.2)).sum = 128
+
+Aplicada a las provincias, la fórmula da 128 asambleístas provinciales.
+@@
+
+@nota cre-escanos2025-quito2022
+titulo: CRE · quito2022
+norma: CRE
+declaracion: definicion
+modulo: Escanos2025
+firma: def quito2022 : Nat
+
+Quito y el resto de Pichincha por separado eligen 15 y 4: 19 en total.
+@@
+
+@nota cre-escanos2025-escanos2025-con-quito
+titulo: CRE · escanos2025_con_quito
+norma: CRE
+declaracion: teorema
+modulo: Escanos2025
+firma: theorem escanos2025_con_quito : (escanos2022.map (·.2)).sum - asambleistasProvinciales 3089473 + asambleistasProvinciales quito2022 + asambleistasProvinciales…
+
+Con Quito aparte, el total sube de 128 a 130, la cifra que asignó el
+Consejo Nacional Electoral para 2025.
+@@
+
+@nota cre-escanos2025-cne2025
+titulo: CRE · cne2025
+norma: CRE
+declaracion: definicion
+modulo: Escanos2025
+firma: def cne2025 : List (String × Nat)
+
+Asambleístas provinciales que publicó el Consejo Nacional Electoral para
+2025, en el mismo orden que `censo2022`. Pichincha incluye al Distrito
+Metropolitano de Quito: tres circunscripciones de cinco en Quito y una de
+cuatro en el resto de la provincia.
+@@
+
+@nota cre-escanos2025-formula-coincide-salvo-pichincha
+titulo: CRE Art. 118 · formula_coincide_salvo_pichincha
+norma: CRE
+articulo: 118
+declaracion: teorema
+modulo: Escanos2025
+firma: theorem formula_coincide_salvo_pichincha : (List.zip escanos2022 cne2025).filter (fun p => p.1.2 != p.2.2) = [(("Pichincha", 17), ("Pichincha", 19))]
+
+La fórmula del Art. 118 y la asignación del Consejo Nacional Electoral
+coinciden en todas las provincias menos Pichincha.
+@@
+
+@nota cre-escanos2025-partir-no-resta
+titulo: CRE · partir_no_resta
+norma: CRE
+declaracion: teorema
+modulo: Escanos2025
+firma: theorem partir_no_resta (a b : Nat) : asambleistasProvinciales (a + b) ≤ asambleistasProvinciales a + asambleistasProvinciales b
+
+Partir una circunscripción en dos nunca le quita escaños: cada parte tiene
+sus dos fijos, y como mucho se pierde un grupo de doscientos mil y una fracción.
+Por eso separar a Quito solo puede sumar.
+@@

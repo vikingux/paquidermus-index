@@ -1,0 +1,2372 @@
+{
+ "version": 3,
+ "registry": "2026.11.11-3",
+ "description": "Single lexicon for LANDDY .lnd: block TYPE names and field KEYS. Language order (d-idiomas-1111): en canonical, es first alias, zh (Simplified Chinese, zh-Hans; d-a24-respuestas-1111) third alias, every zh name gated by review. The reader accepts en, es, zh and former names; writers emit en, or the file's own language when editing an existing file (d-a24-respuestas-1111). header: reserved keys of the file-level profile comment («// profile: lnd-1.1 · scope: … · suggested_views: …»); views: names in suggested_views. A name repeated across entries is a load error. tipos-es-en.json (v2) stays as a derived export for external copies until they migrate.",
+ "languages": {
+  "en": {
+   "role": "canonical",
+   "status": "stable"
+  },
+  "es": {
+   "role": "alias",
+   "status": "stable"
+  },
+  "zh": {
+   "role": "alias",
+   "status": "draft",
+   "variant": "zh-Hans",
+   "script": "Simplified",
+   "note": "Every zh name, in types, fields, header and views, carries a review state (relayed 2026-11-11, round 2): pending-eval → eval-passed (OpenRouter eval) → native-approved. The reader resolves a zh name only from eval-passed on; pending-eval names are only checked for collisions. kind: inherited (machine translation from keywords.json 1.2 and the registry), candidate (new name proposed for a key that had none), former (earlier zh name; once loaded it reads as a former name)."
+  }
+ },
+ "review_states": [
+  "pending-eval",
+  "eval-passed",
+  "native-approved"
+ ],
+ "reserved": {
+  "cita": "draft 1.4 §15.2: citation/anchor «doc · @type id · h:12hex»; not a type name"
+ },
+ "types": [
+  {
+   "en": "action",
+   "es": [
+    "accion"
+   ],
+   "zh": [
+    {
+     "name": "操作",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "productividad",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "claim",
+   "es": [
+    "afirmacion"
+   ],
+   "zh": [
+    {
+     "name": "断言",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "conocimiento",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "files",
+   "es": [
+    "archivos"
+   ],
+   "zh": [
+    {
+     "name": "文件列表",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "archivos",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "ascii",
+   "es": [],
+   "zh": [
+    {
+     "name": "字符画",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "字符图",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "family": "texto",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "audio",
+   "es": [],
+   "zh": [],
+   "family": "medios",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "blogpost",
+   "es": [],
+   "zh": [],
+   "family": "blog",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "callout",
+   "es": [
+    "aviso"
+   ],
+   "zh": [],
+   "family": "texto",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "field",
+   "es": [
+    "campo"
+   ],
+   "zh": [],
+   "family": "sistema",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "lane",
+   "es": [
+    "carril"
+   ],
+   "zh": [],
+   "family": "bpm",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "cart",
+   "es": [
+    "carrito"
+   ],
+   "zh": [],
+   "family": "ecommerce",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "code",
+   "es": [
+    "codigo"
+   ],
+   "zh": [
+    {
+     "name": "代码",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "texto",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "columns",
+   "es": [
+    "columnas"
+   ],
+   "zh": [],
+   "family": "web",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "comment",
+   "es": [
+    "comentario"
+   ],
+   "zh": [],
+   "family": "texto",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "gateway",
+   "es": [
+    "compuerta"
+   ],
+   "zh": [],
+   "family": "bpm",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "config",
+   "es": [],
+   "zh": [],
+   "family": "sistema",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "cta",
+   "es": [],
+   "zh": [],
+   "family": "web",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "decision",
+   "es": [],
+   "zh": [
+    {
+     "name": "决策",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "conocimiento",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "download",
+   "es": [
+    "descarga"
+   ],
+   "zh": [],
+   "family": "web",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "design",
+   "es": [
+    "diseno"
+   ],
+   "zh": [],
+   "family": "diseno",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "divider",
+   "es": [
+    "divisor"
+   ],
+   "zh": [],
+   "family": "texto",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "example",
+   "es": [
+    "ejemplo"
+   ],
+   "zh": [],
+   "family": "texto",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "embed",
+   "es": [],
+   "zh": [],
+   "family": "medios",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "link",
+   "es": [
+    "enlace"
+   ],
+   "zh": [],
+   "family": "web",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "entity",
+   "es": [
+    "entidad"
+   ],
+   "zh": [],
+   "family": "conocimiento",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "schema",
+   "es": [
+    "esquema"
+   ],
+   "zh": [],
+   "family": "sistema",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "experience",
+   "es": [
+    "experiencia"
+   ],
+   "zh": [
+    {
+     "name": "经验",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "conocimiento",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "faq",
+   "es": [],
+   "zh": [],
+   "family": "web",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "phase",
+   "es": [
+    "fase"
+   ],
+   "zh": [],
+   "family": "productividad",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "features",
+   "es": [
+    "caracteristicas"
+   ],
+   "zh": [
+    {
+     "name": "功能",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "特性",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "family": "texto",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "feed",
+   "es": [],
+   "zh": [],
+   "family": "fuentes-externas",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "form",
+   "es": [
+    "formulario"
+   ],
+   "zh": [],
+   "family": "web",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "source",
+   "es": [
+    "fuente"
+   ],
+   "zh": [
+    {
+     "name": "来源",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "conocimiento",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "gallery",
+   "es": [
+    "galeria"
+   ],
+   "zh": [],
+   "family": "medios",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "chart",
+   "es": [
+    "grafico"
+   ],
+   "zh": [],
+   "family": "dataviz",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "heading",
+   "es": [
+    "encabezado"
+   ],
+   "zh": [
+    {
+     "name": "章节",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "texto",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "hero",
+   "es": [],
+   "zh": [],
+   "family": "web",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "milestone",
+   "es": [
+    "hito"
+   ],
+   "zh": [],
+   "family": "productividad",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "iframe",
+   "es": [
+    "incrustado"
+   ],
+   "zh": [
+    {
+     "name": "嵌入",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "medios",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "image",
+   "es": [
+    "imagen"
+   ],
+   "zh": [
+    {
+     "name": "图片",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "medios",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "issue",
+   "es": [
+    "incidencia"
+   ],
+   "zh": [
+    {
+     "name": "议题",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "fuentes-externas",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "kpi",
+   "es": [],
+   "zh": [],
+   "family": "dataviz",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "linkset",
+   "es": [
+    "enlaces"
+   ],
+   "zh": [],
+   "family": "web",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "mermaid",
+   "es": [],
+   "zh": [],
+   "family": "dataviz",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "goal",
+   "es": [
+    "meta"
+   ],
+   "zh": [],
+   "family": "productividad",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "moved",
+   "es": [
+    "movido"
+   ],
+   "zh": [
+    {
+     "name": "已移动",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "archivos",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "note",
+   "es": [
+    "nota"
+   ],
+   "zh": [
+    {
+     "name": "备注",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "注释",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "family": "texto",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "package",
+   "es": [
+    "paquete"
+   ],
+   "zh": [],
+   "family": "productividad",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "step",
+   "es": [
+    "paso"
+   ],
+   "zh": [],
+   "family": "bpm",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "paylink",
+   "es": [],
+   "zh": [],
+   "family": "ecommerce",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "order",
+   "es": [
+    "pedido"
+   ],
+   "zh": [],
+   "family": "ecommerce",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "playlist",
+   "es": [
+    "lista_reproduccion"
+   ],
+   "zh": [
+    {
+     "name": "播放列表",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "medios",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "process",
+   "es": [
+    "proceso"
+   ],
+   "zh": [],
+   "family": "bpm",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "product",
+   "es": [
+    "producto-tienda"
+   ],
+   "zh": [],
+   "family": "ecommerce",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "producto",
+   "es": [],
+   "zh": [],
+   "family": "producto",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "persona",
+   "es": [
+    "perfil-persona"
+   ],
+   "zh": [],
+   "former": [
+    "profile"
+   ],
+   "family": "web",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "prompt",
+   "es": [],
+   "zh": [],
+   "family": "ia",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "quote",
+   "es": [],
+   "zh": [],
+   "family": "texto",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "repo",
+   "es": [],
+   "zh": [
+    {
+     "name": "仓库",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "fuentes-externas",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "runbook",
+   "es": [],
+   "zh": [],
+   "family": "productividad",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "secret",
+   "es": [
+    "secreto"
+   ],
+   "zh": [],
+   "family": "seguridad",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "series",
+   "es": [
+    "serie"
+   ],
+   "zh": [],
+   "family": "blog",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "stat",
+   "es": [
+    "dato"
+   ],
+   "zh": [
+    {
+     "name": "指标",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "统计",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "family": "dataviz",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "stream",
+   "es": [],
+   "zh": [
+    {
+     "name": "直播流",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "medios",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "table",
+   "es": [
+    "tabla"
+   ],
+   "zh": [
+    {
+     "name": "表格",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "datos",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "board",
+   "es": [
+    "tablero"
+   ],
+   "zh": [
+    {
+     "name": "看板",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "productividad",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "task",
+   "es": [
+    "tarea"
+   ],
+   "zh": [
+    {
+     "name": "任务",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "family": "productividad",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "tasklist",
+   "es": [],
+   "zh": [],
+   "family": "productividad",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "timeline",
+   "es": [],
+   "zh": [],
+   "family": "productividad",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "type",
+   "es": [
+    "tipo"
+   ],
+   "zh": [],
+   "family": "sistema",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "variant",
+   "es": [
+    "variante"
+   ],
+   "zh": [],
+   "family": "ecommerce",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "video",
+   "es": [],
+   "zh": [],
+   "family": "medios",
+   "origin": "registro 1.3"
+  },
+  {
+   "en": "wireframe",
+   "es": [],
+   "zh": [
+    {
+     "name": "线框图",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "线框",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "family": "diseno",
+   "origin": "spec-1.3 §6"
+  },
+  {
+   "en": "tombstone",
+   "es": [
+    "tumba"
+   ],
+   "zh": [],
+   "family": "sistema",
+   "origin": "borrador 1.4"
+  },
+  {
+   "en": "pack",
+   "es": [],
+   "zh": [],
+   "family": "sistema",
+   "origin": "borrador 1.4"
+  },
+  {
+   "en": "retire",
+   "es": [
+    "retira"
+   ],
+   "zh": [],
+   "family": "sistema",
+   "origin": "borrador 1.4"
+  }
+ ],
+ "fields": [
+  {
+   "en": "alias",
+   "es": [],
+   "zh": [
+    {
+     "name": "别名",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "keys the Go engine reads in @tipo/@campo/@equivalencia/@pack (esquema/esquema.go, internal/lnd/packs.go); en is a proposal"
+  },
+  {
+   "en": "alt",
+   "es": [],
+   "zh": [
+    {
+     "name": "替代文本",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "applies_to",
+   "es": [
+    "aplica_a"
+   ],
+   "zh": [
+    {
+     "name": "适用于",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "assumed",
+   "es": [
+    "supuesto"
+   ],
+   "zh": [
+    {
+     "name": "假定",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "cache",
+   "es": [],
+   "zh": [
+    {
+     "name": "缓存",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "candidates",
+   "es": [
+    "candidatas"
+   ],
+   "zh": [
+    {
+     "name": "候选集",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "cart",
+   "es": [
+    "carrito"
+   ],
+   "zh": [
+    {
+     "name": "购物车",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "certainty",
+   "es": [
+    "certeza"
+   ],
+   "zh": [
+    {
+     "name": "确定性",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "chosen",
+   "es": [
+    "elegida"
+   ],
+   "zh": [
+    {
+     "name": "选定",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "closed",
+   "es": [
+    "cerrado"
+   ],
+   "zh": [],
+   "origin": "ontology pack keys (draft 1.4 §6, logistics pack): «fields:» lists a type's declared keys, «closed:» restricts a field to its «value:» set; no zh until a reviewed name exists"
+  },
+  {
+   "en": "code_lang",
+   "es": [
+    "lenguaje"
+   ],
+   "zh": [
+    {
+     "name": "编程语言",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "column",
+   "es": [
+    "columna"
+   ],
+   "zh": [
+    {
+     "name": "列",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "confidence",
+   "es": [
+    "confianza"
+   ],
+   "zh": [
+    {
+     "name": "置信度",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "criterion",
+   "es": [
+    "criterio"
+   ],
+   "zh": [
+    {
+     "name": "标准",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "准则",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "currency",
+   "es": [
+    "moneda"
+   ],
+   "zh": [
+    {
+     "name": "货币",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "data",
+   "es": [
+    "datos"
+   ],
+   "zh": [
+    {
+     "name": "数据",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "date",
+   "es": [
+    "fecha"
+   ],
+   "zh": [
+    {
+     "name": "日期",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "depends_on",
+   "es": [
+    "depende",
+    "depende_de"
+   ],
+   "zh": [
+    {
+     "name": "依赖",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "done",
+   "es": [
+    "hecho"
+   ],
+   "zh": [
+    {
+     "name": "完成",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "duration",
+   "es": [
+    "duracion"
+   ],
+   "zh": [
+    {
+     "name": "时长",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "event",
+   "es": [
+    "evento"
+   ],
+   "zh": [],
+   "origin": "dataset keys (demo, d-idiomas-1111): «evento:» lines of @timeline, «oculto:» hides a block on screen (not encryption), «pista:» a hint; en canonical, es alias, no zh until a reviewed name exists"
+  },
+  {
+   "en": "facet",
+   "es": [
+    "faceta"
+   ],
+   "zh": [
+    {
+     "name": "分面",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "keys the Go engine reads in @tipo/@campo/@equivalencia/@pack (esquema/esquema.go, internal/lnd/packs.go); en is a proposal"
+  },
+  {
+   "en": "family",
+   "es": [
+    "familia"
+   ],
+   "zh": [
+    {
+     "name": "类别",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "keys the Go engine reads in @tipo/@campo/@equivalencia/@pack (esquema/esquema.go, internal/lnd/packs.go); en is a proposal"
+  },
+  {
+   "en": "fields",
+   "es": [
+    "campos"
+   ],
+   "zh": [],
+   "origin": "ontology pack keys (draft 1.4 §6, logistics pack): «fields:» lists a type's declared keys, «closed:» restricts a field to its «value:» set; no zh until a reviewed name exists"
+  },
+  {
+   "en": "file",
+   "es": [
+    "archivo"
+   ],
+   "zh": [
+    {
+     "name": "文件",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "format",
+   "es": [
+    "formato"
+   ],
+   "zh": [
+    {
+     "name": "格式",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "generated_by",
+   "es": [
+    "generado_por"
+   ],
+   "zh": [
+    {
+     "name": "生成者",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "hash",
+   "es": [],
+   "zh": [
+    {
+     "name": "哈希",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "hidden",
+   "es": [
+    "oculto"
+   ],
+   "zh": [],
+   "origin": "dataset keys (demo, d-idiomas-1111): «evento:» lines of @timeline, «oculto:» hides a block on screen (not encryption), «pista:» a hint; en canonical, es alias, no zh until a reviewed name exists"
+  },
+  {
+   "en": "hint",
+   "es": [
+    "pista"
+   ],
+   "zh": [],
+   "origin": "dataset keys (demo, d-idiomas-1111): «evento:» lines of @timeline, «oculto:» hides a block on screen (not encryption), «pista:» a hint; en canonical, es alias, no zh until a reviewed name exists"
+  },
+  {
+   "en": "icon",
+   "es": [
+    "icono"
+   ],
+   "zh": [
+    {
+     "name": "图标",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "id",
+   "es": [],
+   "zh": [],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "item",
+   "es": [],
+   "zh": [
+    {
+     "name": "条目",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "keys",
+   "es": [
+    "claves"
+   ],
+   "zh": [
+    {
+     "name": "键名语言",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "键语言",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "label",
+   "es": [
+    "etiqueta"
+   ],
+   "zh": [
+    {
+     "name": "标签",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "lane",
+   "es": [
+    "carril"
+   ],
+   "zh": [
+    {
+     "name": "泳道",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "lesson",
+   "es": [
+    "leccion"
+   ],
+   "zh": [
+    {
+     "name": "教训",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "经验教训",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "level",
+   "es": [
+    "nivel"
+   ],
+   "zh": [
+    {
+     "name": "层级",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "license",
+   "es": [
+    "licencia"
+   ],
+   "zh": [
+    {
+     "name": "许可证",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "locale",
+   "es": [
+    "idioma"
+   ],
+   "zh": [
+    {
+     "name": "语种",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "mode",
+   "es": [
+    "modo"
+   ],
+   "zh": [
+    {
+     "name": "模式",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "keys the Go engine reads in @tipo/@campo/@equivalencia/@pack (esquema/esquema.go, internal/lnd/packs.go); en is a proposal"
+  },
+  {
+   "en": "moved_to",
+   "es": [
+    "movido_a"
+   ],
+   "zh": [
+    {
+     "name": "移至",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "name",
+   "es": [
+    "nombre"
+   ],
+   "zh": [
+    {
+     "name": "名称",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "new_path",
+   "es": [
+    "ruta_nueva"
+   ],
+   "zh": [
+    {
+     "name": "新路径",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "note",
+   "es": [
+    "nota"
+   ],
+   "zh": [
+    {
+     "name": "说明",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "keys the Go engine reads in @tipo/@campo/@equivalencia/@pack (esquema/esquema.go, internal/lnd/packs.go); en is a proposal"
+  },
+  {
+   "en": "options",
+   "es": [
+    "opciones"
+   ],
+   "zh": [
+    {
+     "name": "选项",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "order",
+   "es": [
+    "orden"
+   ],
+   "zh": [
+    {
+     "name": "顺序",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "origin",
+   "es": [
+    "origen"
+   ],
+   "zh": [
+    {
+     "name": "出处",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "owner",
+   "es": [
+    "responsable"
+   ],
+   "zh": [
+    {
+     "name": "负责人",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "package",
+   "es": [
+    "paquete"
+   ],
+   "zh": [
+    {
+     "name": "包",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "parent",
+   "es": [
+    "padre"
+   ],
+   "zh": [
+    {
+     "name": "父级",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "phase",
+   "es": [
+    "fase"
+   ],
+   "zh": [
+    {
+     "name": "阶段",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "pos",
+   "es": [],
+   "zh": [
+    {
+     "name": "位置",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "precedence",
+   "es": [
+    "precedencia"
+   ],
+   "zh": [
+    {
+     "name": "优先顺序",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "keys the Go engine reads in @tipo/@campo/@equivalencia/@pack (esquema/esquema.go, internal/lnd/packs.go); en is a proposal"
+  },
+  {
+   "en": "priority",
+   "es": [
+    "prioridad"
+   ],
+   "zh": [
+    {
+     "name": "优先级",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "process",
+   "es": [
+    "proceso"
+   ],
+   "zh": [
+    {
+     "name": "流程",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "product",
+   "es": [
+    "producto"
+   ],
+   "zh": [
+    {
+     "name": "产品",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "profile",
+   "es": [
+    "perfil"
+   ],
+   "zh": [
+    {
+     "name": "规范版本",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "规范",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "progress",
+   "es": [
+    "progreso"
+   ],
+   "zh": [
+    {
+     "name": "进度",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "question",
+   "es": [
+    "pregunta"
+   ],
+   "zh": [
+    {
+     "name": "问题",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "rel",
+   "es": [],
+   "zh": [
+    {
+     "name": "关系",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "relation",
+   "es": [
+    "relacion"
+   ],
+   "zh": [
+    {
+     "name": "关联",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "keys the Go engine reads in @tipo/@campo/@equivalencia/@pack (esquema/esquema.go, internal/lnd/packs.go); en is a proposal"
+  },
+  {
+   "en": "reopen_if",
+   "es": [
+    "reabrir_si"
+   ],
+   "zh": [
+    {
+     "name": "重开条件",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "replaces",
+   "es": [
+    "reemplaza"
+   ],
+   "zh": [
+    {
+     "name": "取代",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "rollback",
+   "es": [],
+   "zh": [
+    {
+     "name": "回滚",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "score",
+   "es": [
+    "puntaje"
+   ],
+   "zh": [
+    {
+     "name": "得分",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "series",
+   "es": [
+    "serie"
+   ],
+   "zh": [
+    {
+     "name": "系列",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "sku",
+   "es": [],
+   "zh": [],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "source",
+   "es": [
+    "fuente"
+   ],
+   "zh": [
+    {
+     "name": "来源",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "spec",
+   "es": [],
+   "zh": [
+    {
+     "name": "规范来源",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "keys the Go engine reads in @tipo/@campo/@equivalencia/@pack (esquema/esquema.go, internal/lnd/packs.go); en is a proposal"
+  },
+  {
+   "en": "src",
+   "es": [],
+   "zh": [],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "status",
+   "es": [
+    "estado"
+   ],
+   "zh": [
+    {
+     "name": "状态",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "sub",
+   "es": [],
+   "zh": [
+    {
+     "name": "副项",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "target",
+   "es": [
+    "objetivo"
+   ],
+   "zh": [
+    {
+     "name": "目标",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "keys the Go engine reads in @tipo/@campo/@equivalencia/@pack (esquema/esquema.go, internal/lnd/packs.go); en is a proposal"
+  },
+  {
+   "en": "text",
+   "es": [
+    "texto"
+   ],
+   "zh": [
+    {
+     "name": "文本",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "title",
+   "es": [
+    "titulo"
+   ],
+   "zh": [
+    {
+     "name": "标题",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "type",
+   "es": [
+    "tipo"
+   ],
+   "zh": [
+    {
+     "name": "类型",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "uri",
+   "es": [],
+   "zh": [],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "url",
+   "es": [],
+   "zh": [
+    {
+     "name": "网址",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "uses",
+   "es": [
+    "usos"
+   ],
+   "zh": [
+    {
+     "name": "使用次数",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "value",
+   "es": [
+    "valor"
+   ],
+   "zh": [
+    {
+     "name": "值",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "verification",
+   "es": [
+    "verificacion"
+   ],
+   "zh": [
+    {
+     "name": "验证",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "verify",
+   "es": [
+    "verificar"
+   ],
+   "zh": [
+    {
+     "name": "待核实",
+     "review": "pending-eval",
+     "kind": "candidate"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "version",
+   "es": [],
+   "zh": [
+    {
+     "name": "版本",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "view",
+   "es": [
+    "vista"
+   ],
+   "zh": [
+    {
+     "name": "视图",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "weight",
+   "es": [
+    "peso"
+   ],
+   "zh": [
+    {
+     "name": "权重",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "registry lnd-esquema.lnd @campo (1.3 §14: en column)"
+  },
+  {
+   "en": "op",
+   "es": [],
+   "zh": [],
+   "origin": "paquidermus @schema-change (docs/schema_change.lnd); Spanish keys only inside @schema-change (esquema.ClavesCambioES)"
+  },
+  {
+   "en": "kind",
+   "es": [],
+   "zh": [],
+   "origin": "paquidermus @schema-change (docs/schema_change.lnd); Spanish keys only inside @schema-change (esquema.ClavesCambioES)"
+  },
+  {
+   "en": "new",
+   "es": [],
+   "zh": [],
+   "origin": "paquidermus @schema-change (docs/schema_change.lnd); Spanish keys only inside @schema-change (esquema.ClavesCambioES)"
+  },
+  {
+   "en": "replaced_by",
+   "es": [],
+   "zh": [],
+   "origin": "paquidermus @schema-change (docs/schema_change.lnd); Spanish keys only inside @schema-change (esquema.ClavesCambioES)"
+  },
+  {
+   "en": "reason",
+   "es": [],
+   "zh": [],
+   "origin": "paquidermus @schema-change (docs/schema_change.lnd); Spanish keys only inside @schema-change (esquema.ClavesCambioES)"
+  },
+  {
+   "en": "baseline",
+   "es": [],
+   "zh": [],
+   "origin": "paquidermus @retire tombstones written by schema apply: anchor hashes of the uses that existed at retire time (schema check --strict; docs/schema_change.lnd)"
+  },
+  {
+   "en": "pack",
+   "es": [],
+   "zh": [],
+   "origin": "paquidermus @schema-change (docs/schema_change.lnd); Spanish keys only inside @schema-change (esquema.ClavesCambioES)"
+  },
+  {
+   "en": "deprecated",
+   "es": [],
+   "zh": [],
+   "origin": "paquidermus @schema-change (docs/schema_change.lnd); Spanish keys only inside @schema-change (esquema.ClavesCambioES)"
+  },
+  {
+   "en": "applied",
+   "es": [],
+   "zh": [],
+   "origin": "paquidermus @schema-change (docs/schema_change.lnd); Spanish keys only inside @schema-change (esquema.ClavesCambioES)"
+  }
+ ],
+ "header": [
+  {
+   "en": "profile",
+   "es": [
+    "perfil"
+   ],
+   "zh": [
+    {
+     "name": "规范版本",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "规范",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  },
+  {
+   "en": "keys",
+   "es": [
+    "claves"
+   ],
+   "zh": [
+    {
+     "name": "键名语言",
+     "review": "pending-eval",
+     "kind": "inherited"
+    },
+    {
+     "name": "键语言",
+     "review": "pending-eval",
+     "kind": "former"
+    }
+   ],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  },
+  {
+   "en": "scope",
+   "es": [
+    "ámbito",
+    "ambito"
+   ],
+   "zh": [
+    {
+     "name": "范围",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  },
+  {
+   "en": "suggested_views",
+   "es": [
+    "vistas sugeridas"
+   ],
+   "zh": [
+    {
+     "name": "建议视图",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  },
+  {
+   "en": "theme",
+   "es": [
+    "tema"
+   ],
+   "zh": [
+    {
+     "name": "主题",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  },
+  {
+   "en": "locale",
+   "es": [
+    "idioma"
+   ],
+   "zh": [
+    {
+     "name": "语种",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  },
+  {
+   "en": "related",
+   "es": [
+    "relacionado"
+   ],
+   "zh": [
+    {
+     "name": "相关",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  },
+  {
+   "en": "version",
+   "es": [
+    "versión"
+   ],
+   "zh": [
+    {
+     "name": "版本",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  },
+  {
+   "en": "translation",
+   "es": [
+    "traducción"
+   ],
+   "zh": [
+    {
+     "name": "翻译",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  },
+  {
+   "en": "id",
+   "es": [],
+   "zh": [],
+   "origin": "keywords.json cabecera (lnd_check v12)"
+  }
+ ],
+ "views": [
+  {
+   "en": "web",
+   "es": [],
+   "zh": [
+    {
+     "name": "网页",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json vistas (lnd_check v12)"
+  },
+  {
+   "en": "slides",
+   "es": [],
+   "zh": [
+    {
+     "name": "幻灯片",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json vistas (lnd_check v12)"
+  },
+  {
+   "en": "board",
+   "es": [
+    "tablero"
+   ],
+   "zh": [
+    {
+     "name": "看板",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json vistas (lnd_check v12)"
+  },
+  {
+   "en": "tv",
+   "es": [],
+   "zh": [
+    {
+     "name": "电视",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json vistas (lnd_check v12)"
+  },
+  {
+   "en": "map",
+   "es": [
+    "carta"
+   ],
+   "zh": [
+    {
+     "name": "路线图",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json vistas (lnd_check v12)"
+  },
+  {
+   "en": "mission",
+   "es": [
+    "misión"
+   ],
+   "zh": [
+    {
+     "name": "使命",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json vistas (lnd_check v12)"
+  },
+  {
+   "en": "source",
+   "es": [
+    "fuente"
+   ],
+   "zh": [
+    {
+     "name": "源码",
+     "review": "pending-eval",
+     "kind": "inherited"
+    }
+   ],
+   "origin": "keywords.json vistas (lnd_check v12)"
+  }
+ ],
+ "kit_proposed": {
+  "note": "Types only the kit renderer knows. NOT applied (not in the registry, 1.3 §10 rule 1): an @receta stays «receta», an unknown type. They apply once they enter the registry.",
+  "types": [
+   {
+    "en": "article",
+    "es": "articulo",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "contact",
+    "es": "contacto",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "episode",
+    "es": "episodio",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "event",
+    "es": "evento",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "expense",
+    "es": "gasto",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "habit",
+    "es": "habito",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "story",
+    "es": "historia",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "schedule",
+    "es": "horario",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "menu",
+    "es": "menu",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "payment",
+    "es": "pago",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "play",
+    "es": "play",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "progress",
+    "es": "progreso",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "recipe",
+    "es": "receta",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "review-session",
+    "es": "repaso",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "routine",
+    "es": "rutina",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "rate",
+    "es": "tarifa",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "transcript",
+    "es": "transcripcion",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "trip",
+    "es": "viaje",
+    "family": "otro",
+    "origin": "kit 3.2 (renderizador; fuera del registro)"
+   }
+  ]
+ }
+}

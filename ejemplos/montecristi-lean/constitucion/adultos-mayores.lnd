@@ -1,0 +1,134 @@
+# Personas adultas mayores (Constitución, Arts. 36 a 38)
+Módulo Lean «AdultosMayores» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-adultos-mayores · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-adultos-mayores
+titulo: Personas adultas mayores (Constitución, Arts. 36 a 38)
+norma: CRE
+modulo: AdultosMayores
+declaraciones: 10
+fuente_lean: LeyesEcuador/Constitucion/AdultosMayores.lean
+
+Desde qué edad una persona es adulta mayor para la atención prioritaria, qué servicios
+tienen rebaja, y dónde cumple una medida privativa de libertad.
+@@
+
+@nota cre-adultos-mayores-edad-adulto-mayor
+titulo: CRE Art. 36 · edadAdultoMayor
+norma: CRE
+articulo: 36
+declaracion: definicion
+modulo: AdultosMayores
+firma: def edadAdultoMayor : Nat
+
+Art. 36: "Se considerarán personas adultas mayores aquellas personas que hayan cumplido
+los sesenta y cinco años de edad".
+@@
+
+@nota cre-adultos-mayores-cumple-65-es-adulto
+titulo: CRE · cumple_65_es_adulto
+norma: CRE
+declaracion: teorema
+modulo: AdultosMayores
+firma: theorem cumple_65_es_adulto : esAdultoMayor 65 = true
+
+Quien cumple 65 años entra en la categoría.
+@@
+
+@nota cre-adultos-mayores-la-condicion-no-se-pierde
+titulo: CRE · la_condicion_no_se_pierde
+norma: CRE
+declaracion: teorema
+modulo: AdultosMayores
+firma: theorem la_condicion_no_se_pierde (e f : Nat) (h : e ≤ f) (hm : esAdultoMayor e = true) : esAdultoMayor f = true
+
+Nadie deja de ser adulto mayor al envejecer.
+@@
+
+@nota cre-adultos-mayores-costo-de-salud-para-adulto-mayor
+titulo: CRE Art. 37 · costoDeSaludParaAdultoMayor
+norma: CRE
+articulo: 37
+declaracion: definicion
+seccion: Art. 37: derechos de las personas adultas mayores
+modulo: AdultosMayores
+firma: def costoDeSaludParaAdultoMayor (edad precio : Nat) : Nat
+
+Art. 37, numeral 1: "La atención gratuita y especializada de salud, así como el acceso
+gratuito a medicinas." Lo que paga una persona adulta mayor por la salud y las medicinas que
+garantiza el Estado.
+@@
+
+@nota cre-adultos-mayores-servicio
+titulo: CRE · Servicio
+norma: CRE
+declaracion: tipo
+seccion: Art. 37: derechos de las personas adultas mayores
+modulo: AdultosMayores
+firma: inductive Servicio
+
+Qué clase de servicio se paga.
+@@
+
+@nota cre-adultos-mayores-tiene-rebaja
+titulo: CRE Art. 37 · tieneRebaja
+norma: CRE
+articulo: 37
+declaracion: definicion
+seccion: Art. 37: derechos de las personas adultas mayores
+modulo: AdultosMayores
+firma: def tieneRebaja : Servicio → Bool | .otroPrivado => false | _ => true
+
+Art. 37, numeral 4: "Rebajas en los servicios públicos y en servicios privados de
+transporte y espectáculos." El texto no fija el porcentaje: lo fija la ley.
+@@
+
+@nota cre-adultos-mayores-medida-privativa
+titulo: CRE · MedidaPrivativa
+norma: CRE
+declaracion: tipo
+seccion: Art. 38, numeral 7: medidas privativas de libertad
+modulo: AdultosMayores
+firma: inductive MedidaPrivativa
+
+La medida que ordena un juez.
+@@
+
+@nota cre-adultos-mayores-lugar-de-cumplimiento
+titulo: CRE · LugarDeCumplimiento
+norma: CRE
+declaracion: tipo
+seccion: Art. 38, numeral 7: medidas privativas de libertad
+modulo: AdultosMayores
+firma: inductive LugarDeCumplimiento
+
+Dónde se cumple la medida.
+@@
+
+@nota cre-adultos-mayores-lugar-de-cumplimiento-2
+titulo: CRE Art. 38 · lugarDeCumplimiento
+norma: CRE
+articulo: 38
+declaracion: definicion
+seccion: Art. 38, numeral 7: medidas privativas de libertad
+modulo: AdultosMayores
+firma: def lugarDeCumplimiento (edad : Nat) (otrasMedidasAlternativas : Bool) : MedidaPrivativa → LugarDeCumplimiento | .prisionPreventiva => if esAdultoMayor edad th…
+
+Art. 38, numeral 7: "En caso de condena a pena privativa de libertad, siempre que no se
+apliquen otras medidas alternativas, cumplirán su sentencia en centros adecuados para el efecto,
+y en caso de prisión preventiva se someterán a arresto domiciliario."
+@@
+
+@nota cre-adultos-mayores-adulto-mayor-fuera-de-la-carcel
+titulo: CRE · adulto_mayor_fuera_de_la_carcel
+norma: CRE
+declaracion: teorema
+seccion: Art. 38, numeral 7: medidas privativas de libertad
+modulo: AdultosMayores
+firma: theorem adulto_mayor_fuera_de_la_carcel (edad : Nat) (m : MedidaPrivativa) (otras : Bool) (h : esAdultoMayor edad = true) : lugarDeCumplimiento edad otras m ≠…
+
+Ninguna persona adulta mayor cumple una medida en una cárcel ordinaria.
+@@

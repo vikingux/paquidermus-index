@@ -1,0 +1,16 @@
+# Minimal schema change
+One approved rename on the logistics pack. Check it with `paquidermus schema check --impact docs/examples/schema_change_min.lnd`, preview with `paquidermus schema apply docs/examples/schema_change_min.lnd --dry-run`, then apply without `--dry-run`.
+
+// profile: lnd-1.1 · scope: docs/examples · id: schema-change-min
+
+---
+
+@schema-change chg-min-1
+op: rename
+kind: type
+pack: logistics
+target: shipment
+new: consignment
+reason: the commercial team says consignment
+status: approved
+@@

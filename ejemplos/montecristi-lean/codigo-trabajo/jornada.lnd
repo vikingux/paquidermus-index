@@ -1,0 +1,131 @@
+# Jornada y horas suplementarias (Código del Trabajo, Arts. 47 y 55)
+Módulo Lean «Jornada» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-ct-jornada · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota ct-jornada
+titulo: Jornada y horas suplementarias (Código del Trabajo, Arts. 47 y 55)
+norma: CT
+modulo: Jornada
+declaraciones: 10
+fuente_lean: LeyesEcuador/CodigoTrabajo/Jornada.lean
+
+Una semana se representa como la lista de horas trabajadas cada día.
+@@
+
+@nota ct-jornada-jornada-ordinaria-valida
+titulo: CT Art. 47 · jornadaOrdinariaValida
+norma: CT
+articulo: 47
+declaracion: definicion
+modulo: Jornada
+firma: def jornadaOrdinariaValida (semana : List Nat) : Bool
+
+Art. 47: "La jornada máxima de trabajo será de ocho horas diarias, de
+manera que no exceda de cuarenta horas semanales, salvo disposición de la ley
+en contrario." El segundo inciso (seis horas en el subsuelo) no está
+formalizado todavía.
+@@
+
+@nota ct-jornada-suplementarias-validas
+titulo: CT Art. 55 · suplementariasValidas
+norma: CT
+articulo: 55
+declaracion: definicion
+modulo: Jornada
+firma: def suplementariasValidas (semana : List Nat) : Bool
+
+Art. 55, numeral 1: "Las horas suplementarias no podrán exceder de
+cuatro en un día, ni de doce en la semana".
+@@
+
+@nota ct-jornada-semana-maxima
+titulo: CT · semana_maxima
+norma: CT
+declaracion: teorema
+modulo: Jornada
+firma: theorem semana_maxima (ordinarias suplementarias : List Nat) (ho : jornadaOrdinariaValida ordinarias = true) (hs : suplementariasValidas suplementarias = true)…
+
+Con jornada ordinaria y horas suplementarias dentro de la ley, nadie
+trabaja más de 52 horas a la semana en días ordinarios.
+@@
+
+@nota ct-jornada-franja
+titulo: CT Art. 55 · Franja
+norma: CT
+articulo: 55
+declaracion: tipo
+modulo: Jornada
+firma: inductive Franja
+
+Cuándo se trabajó una hora suplementaria, para el recargo del Art. 55.
+@@
+
+@nota ct-jornada-recargo-suplementaria
+titulo: CT Art. 55 · recargoSuplementaria
+norma: CT
+articulo: 55
+declaracion: definicion
+modulo: Jornada
+firma: def recargoSuplementaria : Franja → Nat | .hasta24 => 50 | .madrugada => 100
+
+Art. 55, numeral 2: recargo de 50 % hasta las 24H00 y de 100 % entre las
+24H00 y las 06H00.
+@@
+
+@nota ct-jornada-recargo-fin-de-semana
+titulo: CT Art. 55 · recargoFinDeSemana
+norma: CT
+articulo: 55
+declaracion: definicion
+modulo: Jornada
+firma: def recargoFinDeSemana : Nat
+
+Art. 55, numeral 4: "El trabajo que se ejecutare el sábado o el domingo
+deberá ser pagado con el ciento por ciento de recargo."
+@@
+
+@nota ct-jornada-valor-hora-diurna
+titulo: CT · valorHoraDiurna
+norma: CT
+declaracion: definicion
+modulo: Jornada
+firma: def valorHoraDiurna (remuneracionMensual : Centavos) : Centavos
+rel: interpretada_por @(i-09)
+
+Valor hora de trabajo diurno a partir de la remuneración mensual: 30 días
+de 8 horas (I-09). La ley solo dice que la base es "la remuneración que
+corresponda a la hora de trabajo diurno".
+@@
+
+@nota ct-jornada-pago-hora-suplementaria
+titulo: CT · pagoHoraSuplementaria
+norma: CT
+declaracion: definicion
+modulo: Jornada
+firma: def pagoHoraSuplementaria (valorHora : Centavos) (f : Franja) : Centavos
+
+Pago de una hora suplementaria.
+@@
+
+@nota ct-jornada-madrugada-doble
+titulo: CT · madrugada_doble
+norma: CT
+declaracion: teorema
+modulo: Jornada
+firma: theorem madrugada_doble (valorHora : Centavos) : pagoHoraSuplementaria valorHora .madrugada = 2 * valorHora
+
+Una hora de madrugada vale exactamente el doble.
+@@
+
+@nota ct-jornada-suplementaria-ge
+titulo: CT · suplementaria_ge
+norma: CT
+declaracion: teorema
+modulo: Jornada
+firma: theorem suplementaria_ge (valorHora : Centavos) (f : Franja) : valorHora ≤ pagoHoraSuplementaria valorHora f
+
+Una hora suplementaria nunca vale menos que una hora ordinaria.
+@@

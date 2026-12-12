@@ -1,0 +1,10 @@
+.git
+dist
+.paquidermus
+**/.paquidermus
+*.test
+*.out
+deploy/copyparty/accounts.conf
+*.key
+vendor.pub
+license.json

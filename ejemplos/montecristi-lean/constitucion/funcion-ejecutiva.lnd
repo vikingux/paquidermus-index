@@ -1,0 +1,330 @@
+# Presidencia, ministros y consejos de igualdad (Constitución, Arts. 142, 144, 146, 149, 151 a 153 y 157, 147 y 154)
+Módulo Lean «FuncionEjecutiva» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-funcion-ejecutiva · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-funcion-ejecutiva
+titulo: Presidencia, ministros y consejos de igualdad (Constitución, Arts. 142, 144, 146, 149, 151 a 153 y 157, 147 y 154)
+norma: CRE
+modulo: FuncionEjecutiva
+declaraciones: 24
+fuente_lean: LeyesEcuador/Constitucion/FuncionEjecutiva.lean
+
+Requisitos para la candidatura, límite de reelección, y quién reemplaza a la
+Presidencia y a la Vicepresidencia en las ausencias. El texto del Art. 144
+es el vigente desde el referéndum del 4-II-2018 (R.O.-S. 180, 14-II-2018),
+que volvió a limitar la reelección a una sola vez.
+@@
+
+@nota cre-funcion-ejecutiva-candidatura
+titulo: CRE Art. 142 · Candidatura
+norma: CRE
+articulo: 142
+declaracion: tipo
+modulo: FuncionEjecutiva
+firma: structure Candidatura
+rel: interpretada_por @(i-06)
+
+Lo que los Arts. 142 y 144 necesitan saber de una candidatura.
+`vecesElecto` cuenta las veces que la persona ya fue elegida Presidenta o
+Presidente (I-06).
+@@
+
+@nota cre-funcion-ejecutiva-cumple-art142
+titulo: CRE Art. 142 · cumpleArt142
+norma: CRE
+articulo: 142
+declaracion: definicion
+modulo: FuncionEjecutiva
+firma: def cumpleArt142 (c : Candidatura) : Bool
+
+Art. 142:
+
+> La Presidenta o Presidente de la República debe ser ecuatoriano por
+> nacimiento, haber cumplido treinta y cinco años de edad a la fecha de
+> inscripción de su candidatura, estar en goce de los derechos políticos y no
+> encontrarse incurso en ninguna de las inhabilidades o prohibiciones
+> establecidas en la Constitución.
+@@
+
+@nota cre-funcion-ejecutiva-anios-periodo
+titulo: CRE Art. 144 · aniosPeriodo
+norma: CRE
+articulo: 144
+declaracion: definicion
+modulo: FuncionEjecutiva
+firma: def aniosPeriodo : Nat
+
+Art. 144, inciso segundo: "La Presidenta o Presidente de la República
+permanecerá cuatro años en sus funciones y podrá ser reelecto por una sola
+vez."
+@@
+
+@nota cre-funcion-ejecutiva-puede-reelegirse
+titulo: CRE Art. 144 · puedeReelegirse
+norma: CRE
+articulo: 144
+declaracion: definicion
+modulo: FuncionEjecutiva
+firma: def puedeReelegirse (c : Candidatura) : Bool
+
+Art. 144: se puede postular quien no ha sido elegido o lo fue una vez.
+@@
+
+@nota cre-funcion-ejecutiva-admisible
+titulo: CRE Art. 142 · admisible
+norma: CRE
+articulo: 142
+declaracion: definicion
+modulo: FuncionEjecutiva
+firma: def admisible (c : Candidatura) : Bool
+
+Una candidatura es admisible si cumple los Arts. 142 y 144.
+@@
+
+@nota cre-funcion-ejecutiva-sin-tercer-periodo
+titulo: CRE · sin_tercer_periodo
+norma: CRE
+declaracion: teorema
+modulo: FuncionEjecutiva
+firma: theorem sin_tercer_periodo (c : Candidatura) (h : 2 ≤ c.vecesElecto) : admisible c = false
+
+Nadie puede ser elegido una tercera vez.
+@@
+
+@nota cre-funcion-ejecutiva-edad-minima
+titulo: CRE · edad_minima
+norma: CRE
+declaracion: teorema
+modulo: FuncionEjecutiva
+firma: theorem edad_minima (c : Candidatura) (h : admisible c = true) : 35 ≤ c.edadAlInscribirse
+
+Nadie llega a la Presidencia antes de los 35 años.
+@@
+
+@nota cre-funcion-ejecutiva-ausencia-temporal
+titulo: CRE Art. 146 · ausenciaTemporal
+norma: CRE
+articulo: 146
+declaracion: definicion
+seccion: Arts. 146 y 149: ausencias y reemplazos
+modulo: FuncionEjecutiva
+firma: def ausenciaTemporal (fuerzaMayor : Bool) (diasImpedido : Nat) (licencia : Bool) : Bool
+rel: interpretada_por @(i-29)
+
+Art. 146: "Se considerará ausencia temporal la enfermedad u otra circunstancia
+de fuerza mayor que le impida ejercer su función durante un período máximo de tres
+meses, o la licencia concedida por la Asamblea Nacional." Tres meses son 90 días
+(I-29).
+@@
+
+@nota cre-funcion-ejecutiva-sucesor
+titulo: CRE · Sucesor
+norma: CRE
+declaracion: tipo
+seccion: Arts. 146 y 149: ausencias y reemplazos
+modulo: FuncionEjecutiva
+firma: inductive Sucesor
+
+Quién asume la Presidencia cuando faltan a la vez la Presidencia y la
+Vicepresidencia.
+@@
+
+@nota cre-funcion-ejecutiva-sucesor-vacante-doble
+titulo: CRE Art. 146 · sucesorVacanteDoble
+norma: CRE
+articulo: 146
+declaracion: definicion
+seccion: Arts. 146 y 149: ausencias y reemplazos
+modulo: FuncionEjecutiva
+firma: def sucesorVacanteDoble (diasQueFaltan : Nat) : Sucesor
+
+Art. 146: "En el caso de que faltare un año o menos, la Presidenta o
+Presidente de la Asamblea Nacional asumirá la Presidencia de la República por el
+resto del período." Si faltan más de 365 días, el Consejo convoca elección "en el
+término de cuarenta y ocho horas".
+@@
+
+@nota cre-funcion-ejecutiva-eleccion-solo-con-mas-de-un-anio
+titulo: CRE · eleccion_solo_con_mas_de_un_anio
+norma: CRE
+declaracion: teorema
+seccion: Arts. 146 y 149: ausencias y reemplazos
+modulo: FuncionEjecutiva
+firma: theorem eleccion_solo_con_mas_de_un_anio (dias : Nat) (h : sucesorVacanteDoble dias = .eleccion) : 365 < dias
+
+Solo con más de un año por delante hay elección.
+@@
+
+@nota cre-funcion-ejecutiva-cumple-art149
+titulo: CRE Art. 149 · cumpleArt149
+norma: CRE
+articulo: 149
+declaracion: definicion
+seccion: Arts. 146 y 149: ausencias y reemplazos
+modulo: FuncionEjecutiva
+firma: def cumpleArt149 (c : Candidatura) : Bool
+rel: interpretada_por @(i-30)
+
+Art. 149: quien ejerza la Vicepresidencia "cumplirá los mismos requisitos,
+estará sujeto a las mismas inhabilidades y prohibiciones establecidas para la
+Presidenta o Presidente de la República, y desempeñará sus funciones por igual
+período". Las prohibiciones incluyen el límite de reelección del Art. 144
+(I-30); aquí `vecesElecto` cuenta las veces que la persona fue elegida para la
+Vicepresidencia.
+@@
+
+@nota cre-funcion-ejecutiva-vicepresidencia-sin-tercer-periodo
+titulo: CRE · vicepresidencia_sin_tercer_periodo
+norma: CRE
+declaracion: teorema
+seccion: Arts. 146 y 149: ausencias y reemplazos
+modulo: FuncionEjecutiva
+firma: theorem vicepresidencia_sin_tercer_periodo (c : Candidatura) (h : 2 ≤ c.vecesElecto) : cumpleArt149 c = false
+
+Nadie puede ser elegido una tercera vez para la Vicepresidencia.
+@@
+
+@nota cre-funcion-ejecutiva-candidato-ministro
+titulo: CRE Art. 151 · CandidatoMinistro
+norma: CRE
+articulo: 151
+declaracion: tipo
+seccion: Arts. 151 a 153: ministras y ministros de Estado
+modulo: FuncionEjecutiva
+firma: structure CandidatoMinistro
+
+Lo que los Arts. 151 y 152 necesitan saber de quien aspira a un ministerio.
+Los grados de parentesco con quien ejerce la Presidencia o la Vicepresidencia
+son `none` cuando no hay parentesco.
+@@
+
+@nota cre-funcion-ejecutiva-pariente-prohibido
+titulo: CRE Art. 152 · parienteProhibido
+norma: CRE
+articulo: 152
+declaracion: definicion
+seccion: Arts. 151 a 153: ministras y ministros de Estado
+modulo: FuncionEjecutiva
+firma: def parienteProhibido (c : CandidatoMinistro) : Bool
+
+Art. 152, numeral 1: no pueden ser ministras o ministros "los parientes hasta
+el cuarto grado de consanguinidad y segundo de afinidad de quienes ejerzan la
+Presidencia o la Vicepresidencia de la República".
+@@
+
+@nota cre-funcion-ejecutiva-puede-ser-ministro
+titulo: CRE Art. 151 · puedeSerMinistro
+norma: CRE
+articulo: 151
+declaracion: definicion
+seccion: Arts. 151 a 153: ministras y ministros de Estado
+modulo: FuncionEjecutiva
+firma: def puedeSerMinistro (c : CandidatoMinistro) : Bool
+rel: interpretada_por @(i-34)
+
+Art. 151 exige "ninguno de los casos de inhabilidad o incompatibilidad
+previstos en la Constitución"; el modelo toma esas inhabilidades del Art. 152
+(I-34). Los contratistas del Estado (numeral 2) y los militares y
+policías en servicio activo (numeral 3) tampoco pueden ser ministros.
+@@
+
+@nota cre-funcion-ejecutiva-ministro-sin-parientes-prohibidos
+titulo: CRE · ministro_sin_parientes_prohibidos
+norma: CRE
+declaracion: teorema
+seccion: Arts. 151 a 153: ministras y ministros de Estado
+modulo: FuncionEjecutiva
+firma: theorem ministro_sin_parientes_prohibidos (c : CandidatoMinistro) (h : puedeSerMinistro c = true) : parienteProhibido c = false
+
+Un ministro no es pariente prohibido de quien ejerce la Presidencia.
+@@
+
+@nota cre-funcion-ejecutiva-anios-restriccion-tras-cese
+titulo: CRE Art. 153 · aniosRestriccionTrasCese
+norma: CRE
+articulo: 153
+declaracion: definicion
+seccion: Arts. 151 a 153: ministras y ministros de Estado
+modulo: FuncionEjecutiva
+firma: def aniosRestriccionTrasCese : Nat
+
+Art. 153: quienes "hayan ejercido la titularidad de los ministerios de Estado"
+y "una vez hayan cesado en su cargo y durante los siguientes dos años" no pueden
+formar parte del directorio de empresas con contratos con el Estado.
+@@
+
+@nota cre-funcion-ejecutiva-restriccion-termina-a-los-dos-anios
+titulo: CRE · restriccion_termina_a_los_dos_anios
+norma: CRE
+declaracion: teorema
+seccion: Arts. 151 a 153: ministras y ministros de Estado
+modulo: FuncionEjecutiva
+firma: theorem restriccion_termina_a_los_dos_anios (aniosDesdeCese : Nat) (h : 2 ≤ aniosDesdeCese) : restringidoTrasCese true true aniosDesdeCese = false
+
+Pasados dos años desde el cese, la restricción termina.
+@@
+
+@nota cre-funcion-ejecutiva-integracion-paritaria
+titulo: CRE Art. 157 · integracionParitaria
+norma: CRE
+articulo: 157
+declaracion: definicion
+seccion: Art. 157: consejos nacionales para la igualdad
+modulo: FuncionEjecutiva
+firma: def integracionParitaria (civil estado : Nat) : Bool
+
+Art. 157: los consejos "se integrarán de forma paritaria, por representantes
+de la sociedad civil y del Estado". Paritaria es igual número de cada lado.
+@@
+
+@nota cre-funcion-ejecutiva-estado-no-es-mayoria
+titulo: CRE · estado_no_es_mayoria
+norma: CRE
+declaracion: teorema
+seccion: Art. 157: consejos nacionales para la igualdad
+modulo: FuncionEjecutiva
+firma: theorem estado_no_es_mayoria (civil estado : Nat) (h : integracionParitaria civil estado = true) : estado * 2 ≤ civil + estado
+
+En un consejo paritario el Estado nunca tiene más de la mitad de los
+asientos.
+@@
+
+@nota cre-funcion-ejecutiva-atribucion-presidencial
+titulo: CRE Art. 147 · AtribucionPresidencial
+norma: CRE
+articulo: 147
+declaracion: tipo
+seccion: Arts. 147 y 154: atribuciones del Presidente y de las ministras y ministros
+modulo: FuncionEjecutiva
+firma: inductive AtribucionPresidencial
+
+Art. 147: atribuciones del Presidente que el modelo usa, con quién recibe el acto.
+@@
+
+@nota cre-funcion-ejecutiva-informe-y-proforma-a-la-asamblea
+titulo: CRE · informe_y_proforma_a_la_asamblea
+norma: CRE
+declaracion: teorema
+seccion: Arts. 147 y 154: atribuciones del Presidente y de las ministras y ministros
+modulo: FuncionEjecutiva
+firma: theorem informe_y_proforma_a_la_asamblea : receptorDelActo .informeAnualALaAsamblea = true ∧ receptorDelActo .proformaALaAsamblea = true
+
+Los informes y la proforma van a la Asamblea.
+@@
+
+@nota cre-funcion-ejecutiva-puede-expedir-acuerdo
+titulo: CRE Art. 154 · puedeExpedirAcuerdo
+norma: CRE
+articulo: 154
+declaracion: definicion
+seccion: Arts. 147 y 154: atribuciones del Presidente y de las ministras y ministros
+modulo: FuncionEjecutiva
+firma: def puedeExpedirAcuerdo (materiaDeSuArea : Bool) : Bool
+
+Art. 154: las ministras y los ministros tienen, entre otras, "Ejercer la rectoría de las
+políticas públicas del área a su cargo y expedir los acuerdos y resoluciones administrativas que
+requiera su gestión", y "comparecer cuando sean convocados o sometidos a enjuiciamiento político".
+@@

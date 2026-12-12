@@ -1,0 +1,364 @@
+# Seguridad social (Constitución, Arts. 369 a 374)
+Módulo Lean «SeguridadSocial» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-seguridad-social · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-seguridad-social
+titulo: Seguridad social (Constitución, Arts. 369 a 374)
+norma: CRE
+modulo: SeguridadSocial
+declaraciones: 26
+fuente_lean: LeyesEcuador/Constitucion/SeguridadSocial.lean
+
+Qué contingencias cubre el seguro universal obligatorio, a quién cubre, quién lo
+financia, cuándo se puede embargar una prestación en dinero, quién dispone de los
+fondos, y el seguro social campesino.
+
+Las enmiendas de 2015 a los Arts. 370 y 372 fueron declaradas inconstitucionales por la
+forma en 2019 (Registro Oficial Suplemento 79, 30 de abril de 2019). Rige el texto de
+2008, que es el que se cita aquí.
+@@
+
+@nota cre-seguridad-social-contingencia
+titulo: CRE Art. 369 · Contingencia
+norma: CRE
+articulo: 369
+declaracion: tipo
+seccion: Art. 369: contingencias y población cubierta
+modulo: SeguridadSocial
+firma: inductive Contingencia
+
+Art. 369: las contingencias que nombra el texto, más las que defina la ley.
+@@
+
+@nota cre-seguridad-social-seguro-universal-cubre
+titulo: CRE Art. 369 · seguroUniversalCubre
+norma: CRE
+articulo: 369
+declaracion: definicion
+seccion: Art. 369: contingencias y población cubierta
+modulo: SeguridadSocial
+firma: def seguroUniversalCubre (c : Contingencia) (definidaPorLey : Bool) : Bool
+
+Art. 369: "El seguro universal obligatorio cubrirá las contingencias de enfermedad,
+maternidad, paternidad, riesgos de trabajo, cesantía, desempleo, vejez, invalidez,
+discapacidad, muerte y aquellas que defina la ley". Una contingencia que no está en la
+lista se cubre solo si la ley la define.
+@@
+
+@nota cre-seguridad-social-lista-cubierta-sin-ley
+titulo: CRE · lista_cubierta_sin_ley
+norma: CRE
+declaracion: teorema
+seccion: Art. 369: contingencias y población cubierta
+modulo: SeguridadSocial
+firma: theorem lista_cubierta_sin_ley (c : Contingencia) (h : c ≠ .otra) : seguroUniversalCubre c false = true
+
+Las contingencias de la lista no dependen de la ley: la ley puede añadir, no quitar.
+@@
+
+@nota cre-seguridad-social-salud-por-red-publica
+titulo: CRE Art. 369 · saludPorRedPublica
+norma: CRE
+articulo: 369
+declaracion: definicion
+seccion: Art. 369: contingencias y población cubierta
+modulo: SeguridadSocial
+firma: def saludPorRedPublica : Contingencia → Bool | .enfermedad => true | .maternidad => true | _ => false
+
+Art. 369: "Las prestaciones de salud de las contingencias de enfermedad y maternidad
+se brindarán a través de la red pública integral de salud".
+@@
+
+@nota cre-seguridad-social-situacion-laboral
+titulo: CRE · SituacionLaboral
+norma: CRE
+declaracion: tipo
+seccion: Art. 369: contingencias y población cubierta
+modulo: SeguridadSocial
+firma: inductive SituacionLaboral
+
+La situación laboral de una persona, a efectos de quién aporta.
+@@
+
+@nota cre-seguridad-social-afiliacion-obligatoria
+titulo: CRE Art. 369 · afiliacionObligatoria
+norma: CRE
+articulo: 369
+declaracion: definicion
+seccion: Art. 369: contingencias y población cubierta
+modulo: SeguridadSocial
+firma: def afiliacionObligatoria : SituacionLaboral → Bool | .domiciliadoEnElExterior => false | _ => true
+
+Art. 369: "El seguro universal obligatorio se extenderá a toda la población urbana y
+rural, con independencia de su situación laboral". El Art. 374 trata aparte a quien
+vive en el exterior: su afiliación es voluntaria.
+@@
+
+@nota cre-seguridad-social-puede-crear-prestacion
+titulo: CRE Art. 369 · puedeCrearPrestacion
+norma: CRE
+articulo: 369
+declaracion: definicion
+seccion: Art. 369: contingencias y población cubierta
+modulo: SeguridadSocial
+firma: def puedeCrearPrestacion (financiada : Bool) : Bool
+
+Art. 369: "La creación de nuevas prestaciones estará debidamente financiada".
+@@
+
+@nota cre-seguridad-social-aportante
+titulo: CRE · Aportante
+norma: CRE
+declaracion: tipo
+seccion: Arts. 369, 371 y 374: quién financia
+modulo: SeguridadSocial
+firma: inductive Aportante
+
+Quién aporta a la seguridad social.
+@@
+
+@nota cre-seguridad-social-aportantes
+titulo: CRE Art. 371 · aportantes
+norma: CRE
+articulo: 371
+declaracion: definicion
+seccion: Arts. 369, 371 y 374: quién financia
+modulo: SeguridadSocial
+firma: def aportantes : SituacionLaboral → List Aportante | .dependiente => [.asegurado, .empleador] | .independiente => [.asegurado] | .domiciliadoEnElExterior => [.…
+rel: interpretada_por @(i-48)
+
+Art. 371: "Las prestaciones de la seguridad social se financiarán con el aporte de
+las personas aseguradas en relación de dependencia y de sus empleadoras o empleadores;
+con los aportes de las personas independientes aseguradas; con los aportes voluntarios
+de las ecuatorianas y ecuatorianos domiciliados en el exterior; y con los aportes y
+contribuciones del Estado".
+
+Art. 369: "Las prestaciones para las personas que realizan trabajo doméstico no
+remunerado y tareas de cuidado se financiarán con aportes y contribuciones del Estado".
+
+Art. 374: "El financiamiento de estas prestaciones contará con el aporte de las personas
+afiliadas voluntarias domiciliadas en el exterior".
+
+El Estado aporta al sistema en todos los casos; la lista dice quién aporta por cada
+persona. Para quien no tiene trabajo, el texto no nombra un aportante (I-48).
+@@
+
+@nota cre-seguridad-social-empleador-solo-en-dependencia
+titulo: CRE · empleador_solo_en_dependencia
+norma: CRE
+declaracion: teorema
+seccion: Arts. 369, 371 y 374: quién financia
+modulo: SeguridadSocial
+firma: theorem empleador_solo_en_dependencia (s : SituacionLaboral) : Aportante.empleador ∈ aportantes s ↔ s = .dependiente
+
+Solo quien trabaja en relación de dependencia tiene un empleador que aporte.
+@@
+
+@nota cre-seguridad-social-domestico-no-aporta
+titulo: CRE · domestico_no_aporta
+norma: CRE
+declaracion: teorema
+seccion: Arts. 369, 371 y 374: quién financia
+modulo: SeguridadSocial
+firma: theorem domestico_no_aporta : Aportante.asegurado ∉ aportantes .trabajoDomesticoNoRemunerado
+
+Quien hace trabajo doméstico no remunerado no paga su seguro: lo paga el Estado.
+@@
+
+@nota cre-seguridad-social-presupuesto-cumple
+titulo: CRE Art. 371 · presupuestoCumple
+norma: CRE
+articulo: 371
+declaracion: definicion
+seccion: Arts. 369, 371 y 374: quién financia
+modulo: SeguridadSocial
+firma: def presupuestoCumple (incluyeRecursosDelSeguro : Bool) : Bool
+
+Art. 371: "Los recursos del Estado destinados para el seguro universal obligatorio
+constarán cada año en el Presupuesto General del Estado".
+@@
+
+@nota cre-seguridad-social-acreedor-de-prestacion
+titulo: CRE · AcreedorDePrestacion
+norma: CRE
+declaracion: tipo
+seccion: Art. 371: inembargabilidad y exención de impuestos
+modulo: SeguridadSocial
+firma: inductive AcreedorDePrestacion
+
+Quién pretende embargar o retener una prestación en dinero.
+@@
+
+@nota cre-seguridad-social-prestacion-embargable
+titulo: CRE Art. 371 · prestacionEmbargable
+norma: CRE
+articulo: 371
+declaracion: definicion
+seccion: Art. 371: inembargabilidad y exención de impuestos
+modulo: SeguridadSocial
+firma: def prestacionEmbargable : AcreedorDePrestacion → Bool | .alimentos => true | .institucionAseguradora => true | .otro => false
+
+Art. 371: "Las prestaciones en dinero del seguro social no serán susceptibles de
+cesión, embargo o retención, salvo los casos de alimentos debidos por ley o de
+obligaciones contraídas a favor de la institución aseguradora".
+@@
+
+@nota cre-seguridad-social-monto-retenible
+titulo: CRE · montoRetenible
+norma: CRE
+declaracion: definicion
+seccion: Art. 371: inembargabilidad y exención de impuestos
+modulo: SeguridadSocial
+firma: def montoRetenible (acreedor : AcreedorDePrestacion) (monto reclamado : Nat) : Nat
+rel: interpretada_por @(i-60)
+
+Lo que se puede retener de una prestación de `monto` centavos cuando el acreedor
+reclama `reclamado`. El texto no fija un tope; el modelo no retiene más de lo reclamado
+ni más de la prestación (I-60).
+@@
+
+@nota cre-seguridad-social-alimentos-embargan-sueldo-y-prestacion
+titulo: CRE Art. 328 · alimentos_embargan_sueldo_y_prestacion
+norma: CRE
+articulo: 328
+declaracion: teorema
+seccion: Art. 371: inembargabilidad y exención de impuestos
+modulo: SeguridadSocial
+firma: theorem alimentos_embargan_sueldo_y_prestacion : remuneracionEmbargable .pensionAlimenticia = true ∧ prestacionEmbargable .alimentos = true
+
+Las pensiones alimenticias pueden embargar tanto la remuneración (Art. 328) como la
+prestación (Art. 371). La prestación admite además a la institución aseguradora.
+@@
+
+@nota cre-seguridad-social-impuesto-sobre-prestacion
+titulo: CRE Art. 371 · impuestoSobrePrestacion
+norma: CRE
+articulo: 371
+declaracion: definicion
+seccion: Art. 371: inembargabilidad y exención de impuestos
+modulo: SeguridadSocial
+firma: def impuestoSobrePrestacion (_monto : Nat) : Nat
+
+Art. 371: las prestaciones en dinero "estarán exentas del pago de impuestos".
+@@
+
+@nota cre-seguridad-social-prestacion-neta-igual-bruta
+titulo: CRE · prestacion_neta_igual_bruta
+norma: CRE
+declaracion: teorema
+seccion: Art. 371: inembargabilidad y exención de impuestos
+modulo: SeguridadSocial
+firma: theorem prestacion_neta_igual_bruta (monto : Nat) : monto - impuestoSobrePrestacion monto = monto
+
+La prestación llega completa: no se le descuenta impuesto alguno.
+@@
+
+@nota cre-seguridad-social-institucion
+titulo: CRE · Institucion
+norma: CRE
+declaracion: tipo
+seccion: Arts. 370 y 372: quién presta y quién dispone de los fondos
+modulo: SeguridadSocial
+firma: inductive Institucion
+
+Las instituciones que el texto nombra, más cualquier otra del Estado.
+@@
+
+@nota cre-seguridad-social-puede-tener-regimen-especial
+titulo: CRE Art. 370 · puedeTenerRegimenEspecial
+norma: CRE
+articulo: 370
+declaracion: definicion
+seccion: Arts. 370 y 372: quién presta y quién dispone de los fondos
+modulo: SeguridadSocial
+firma: def puedeTenerRegimenEspecial : Institucion → Bool | .policiaNacional => true | .fuerzasArmadas => true | _ => false
+
+Art. 370: "La Policía Nacional y las Fuerzas Armadas podrán contar con un régimen
+especial de seguridad social, de acuerdo con la ley".
+@@
+
+@nota cre-seguridad-social-puede-disponer-de-fondos
+titulo: CRE Art. 372 · puedeDisponerDeFondos
+norma: CRE
+articulo: 372
+declaracion: definicion
+seccion: Arts. 370 y 372: quién presta y quién dispone de los fondos
+modulo: SeguridadSocial
+firma: def puedeDisponerDeFondos : Institucion → Bool | .iess => true | _ => false
+rel: interpretada_por @(i-49)
+
+Art. 372: "Ninguna institución del Estado podrá intervenir o disponer de sus fondos y
+reservas, ni menoscabar su patrimonio". El modelo deja fuera de la prohibición al IESS,
+que administra esos fondos según el Art. 370 (I-49).
+@@
+
+@nota cre-seguridad-social-canal-de-inversion-valido
+titulo: CRE Art. 372 · canalDeInversionValido
+norma: CRE
+articulo: 372
+declaracion: definicion
+seccion: Arts. 370 y 372: quién presta y quién dispone de los fondos
+modulo: SeguridadSocial
+firma: def canalDeInversionValido (propiedadDelIess : Bool) : Bool
+
+Art. 372: "Los fondos provisionales públicos y sus inversiones se canalizarán a través
+de una institución financiera de propiedad del Instituto Ecuatoriano de Seguridad
+Social".
+@@
+
+@nota cre-seguridad-social-cubierto-por-campesino
+titulo: CRE Art. 373 · cubiertoPorCampesino
+norma: CRE
+articulo: 373
+declaracion: definicion
+seccion: Art. 373: seguro social campesino
+modulo: SeguridadSocial
+firma: def cubiertoPorCampesino (rural pescaArtesanal : Bool) : Bool
+
+Art. 373: el seguro social campesino es un régimen especial "para proteger a la
+población rural y a las personas dedicadas a la pesca artesanal".
+@@
+
+@nota cre-seguridad-social-campesino-cubre
+titulo: CRE Art. 373 · campesinoCubre
+norma: CRE
+articulo: 373
+declaracion: definicion
+seccion: Art. 373: seguro social campesino
+modulo: SeguridadSocial
+firma: def campesinoCubre : Contingencia → Bool | .enfermedad => true | .maternidad => true | .invalidez => true
+rel: interpretada_por @(i-50)
+
+Art. 373: "El seguro ofrecerá prestaciones de salud y protección contra las
+contingencias de invalidez, discapacidad, vejez y muerte". Las prestaciones de salud se
+cuentan aquí como enfermedad y maternidad, las dos que el Art. 369 atiende por la red
+pública (I-50).
+@@
+
+@nota cre-seguridad-social-campesino-dentro-del-universal
+titulo: CRE · campesino_dentro_del_universal
+norma: CRE
+declaracion: teorema
+seccion: Art. 373: seguro social campesino
+modulo: SeguridadSocial
+firma: theorem campesino_dentro_del_universal (c : Contingencia) (h : campesinoCubre c = true) : seguroUniversalCubre c false = true
+
+El seguro campesino es un régimen del seguro universal: no cubre nada que el
+universal no cubra.
+@@
+
+@nota cre-seguridad-social-contribuye-al-campesino
+titulo: CRE Art. 373 · contribuyeAlCampesino
+norma: CRE
+articulo: 373
+declaracion: definicion
+seccion: Art. 373: seguro social campesino
+modulo: SeguridadSocial
+firma: def contribuyeAlCampesino (esEmpresaDeSeguros : Bool) : Bool
+
+Art. 373: "Los seguros públicos y privados, sin excepción, contribuirán al
+financiamiento del seguro social campesino".
+@@

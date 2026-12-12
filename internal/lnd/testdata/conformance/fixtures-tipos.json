@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "profile": "lnd-1.3",
+ "nota": "Tipos con nombre canónico inglés y alias español (decisión 2026-11-11). types = tipo canónico por id. Los tipos fuera del registro (x-…, receta) quedan tal cual.",
+ "cases": [
+  {
+   "id": "T-01-ingles",
+   "level": "L0",
+   "source": "# Canónico inglés\n// perfil: lnd-1.3\n\n@note n-1\ntitulo: Uno\n@@\n@task t-1\ntitulo: Hacer\nestado: pendiente\n@@\n@decision d-1\npregunta: ¿Sí?\nopciones: sí · no\nelegida: sí\nestado: decidida\nfecha: 2026-11-11\n@@\n@claim c-1\ntexto: El cielo es azul\nfuente: s-1\n@@\n@source s-1\ntitulo: Atlas de prueba\n@@\n@process p-1\ntitulo: Alta\n@@\n@step st-1\ntitulo: Paso uno\n@@\n@action a-1\ntitulo: Llamar\n@@\n@experience e-1\nleccion: medir antes\norigen: @(t-1)\n@@\n",
+   "expect": {
+    "blocks": 9,
+    "ids": [
+     "n-1",
+     "t-1",
+     "d-1",
+     "c-1",
+     "s-1",
+     "p-1",
+     "st-1",
+     "a-1",
+     "e-1"
+    ],
+    "diagnostics": [],
+    "types": {
+     "n-1": "note",
+     "t-1": "task",
+     "d-1": "decision",
+     "c-1": "claim",
+     "s-1": "source",
+     "p-1": "process",
+     "st-1": "step",
+     "a-1": "action",
+     "e-1": "experience"
+    }
+   }
+  },
+  {
+   "id": "T-02-espanol",
+   "level": "L0",
+   "source": "# Alias español\n// perfil: lnd-1.3\n\n@nota n-1\ntitulo: Uno\n@@\n@tarea t-1\ntitulo: Hacer\nestado: pendiente\n@@\n@afirmacion c-1\ntexto: El cielo es azul\nfuente: s-1\n@@\n@fuente s-1\ntitulo: Atlas de prueba\n@@\n@proceso p-1\ntitulo: Alta\n@@\n@paso st-1\ntitulo: Paso uno\n@@\n@accion a-1\ntitulo: Llamar\n@@\n@experiencia e-1\nleccion: medir antes\norigen: @(t-1)\n@@\n",
+   "expect": {
+    "blocks": 8,
+    "ids": [
+     "n-1",
+     "t-1",
+     "c-1",
+     "s-1",
+     "p-1",
+     "st-1",
+     "a-1",
+     "e-1"
+    ],
+    "diagnostics": [],
+    "types": {
+     "n-1": "note",
+     "t-1": "task",
+     "c-1": "claim",
+     "s-1": "source",
+     "p-1": "process",
+     "st-1": "step",
+     "a-1": "action",
+     "e-1": "experience"
+    }
+   }
+  },
+  {
+   "id": "T-03-mixto",
+   "level": "L0",
+   "source": "# Mixto es/en\n// perfil: lnd-1.3\n\n@tablero b-1\ntitulo: Trabajo\n@@\n@task t-1\ntitulo: Uno\nestado: pendiente\n@@\n@tarea t-2\ntitulo: Dos\nestado: hecho\n@@\n@note n-2\ntitulo: Inglés\n@@\n@x-org-fantasma f-1\ncampo_raro: valor\n@@\n@receta r-1\ntitulo: Fuera del registro\n@@\n",
+   "expect": {
+    "blocks": 6,
+    "ids": [
+     "b-1",
+     "t-1",
+     "t-2",
+     "n-2",
+     "f-1",
+     "r-1"
+    ],
+    "diagnostics": [],
+    "types": {
+     "b-1": "board",
+     "t-1": "task",
+     "t-2": "task",
+     "n-2": "note",
+     "f-1": "x-org-fantasma",
+     "r-1": "receta"
+    }
+   }
+  }
+ ]
+}

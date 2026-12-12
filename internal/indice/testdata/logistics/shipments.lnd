@@ -1,0 +1,63 @@
+# Shipments (synthetic)
+Synthetic demo data for the logistics pack: generic ports, carriers and container numbers.
+
+// profile: lnd-1.1 · scope: demo/logistics · id: shipments
+
+---
+
+@shipment shp-001
+title: Machine parts, Port A to Port B
+origin: Port A
+destination: Port B
+carrier: Carrier X
+transport: sea
+incoterm: FOB Port A
+etd: 2026-11-02
+eta: 2026-12-04
+containers: cnt-001, cnt-002
+status: in_progress
+@@
+
+@shipment shp-002
+title: Textile rolls, Port A to Port B
+origin: Port A
+destination: Port B
+carrier: Carrier Y
+transport: sea
+incoterm: CIF Port B
+etd: 2026-11-06
+eta: 2026-12-09
+containers: cnt-003
+status: pending
+@@
+
+@container cnt-001
+title: Container 1 of shp-001
+number: XXXU0000001
+size: 40HC
+seal: S-1001
+shipment: shp-001
+@@
+
+@container cnt-002
+title: Container 2 of shp-001
+number: XXXU0000002
+size: 20GP
+seal: S-1002
+shipment: shp-001
+@@
+
+@container cnt-003
+title: Container of shp-002
+number: XXXU0000003
+size: 40HC
+seal: S-1003
+shipment: shp-002
+@@
+
+@incoterm inc-001
+title: Terms of shp-001
+code: FOB
+place: Port A
+shipment: shp-001
+@@

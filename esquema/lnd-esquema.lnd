@@ -1,0 +1,945 @@
+# Esquema LND de Paquidermus
+Datos, no código: tipos de bloque conocidos, familias, alias es/en/zh, facetas y campos que crean relaciones. El parser es genérico; un tipo que no está aquí se indexa igual como familia «otro». Generado por `tools/gen_esquema.py` desde keywords.json de lnd-format. Los nombres de tipo (canónico en inglés, español como alias) salen de `internal/lnd/tipos-es-en.json` con `go run ./esquema/gentipos`.
+
+// perfil: lnd-1.1 · ámbito: paquidermus/esquema · id: lnd-esquema
+
+---
+
+@esquema esquema
+version: 2026.11.11-2
+spec: lnd-1.1 + keywords 1.2 + propuesta 1.3
+canon: en
+
+Para actualizar: `paquidermus esquema actualizar RUTA|URL`. El índice guarda la versión y el hash; si cambian, re-deriva facetas y relaciones sin volver a parsear.
+@@
+
+---
+
+@tipo b-accion
+nombre: action
+familia: productividad
+alias: accion
+alias: 操作
+@@
+
+@tipo b-afirmacion
+nombre: claim
+familia: conocimiento
+alias: afirmacion
+alias: 断言
+@@
+
+@tipo b-archivos
+nombre: files
+familia: archivos
+alias: archivos
+alias: 文件列表
+@@
+
+@tipo b-ascii
+nombre: ascii
+familia: texto
+alias: 字符画
+alias: 字符图
+@@
+
+@tipo b-audio
+nombre: audio
+familia: medios
+@@
+
+@tipo b-blogpost
+nombre: blogpost
+familia: blog
+alias: post
+@@
+
+@tipo b-callout
+nombre: callout
+familia: texto
+alias: aviso
+@@
+
+@tipo b-campo
+nombre: field
+familia: sistema
+alias: campo
+@@
+
+@tipo b-carril
+nombre: lane
+familia: bpm
+alias: carril
+spec: 1.3-propuesta
+@@
+
+@tipo b-carrito
+nombre: cart
+familia: ecommerce
+alias: carrito
+faceta: moneda
+spec: 1.3-propuesta
+@@
+
+@tipo b-code
+nombre: code
+familia: texto
+alias: codigo
+alias: 代码
+faceta: lenguaje
+@@
+
+@tipo b-columnas
+nombre: columns
+familia: web
+alias: columnas
+@@
+
+@tipo b-comentario
+nombre: comment
+familia: texto
+alias: comentario
+@@
+
+@tipo b-compuerta
+nombre: gateway
+familia: bpm
+alias: compuerta
+faceta: tipo
+spec: 1.3-propuesta
+@@
+
+@tipo b-config
+nombre: config
+familia: sistema
+@@
+
+@tipo b-cta
+nombre: cta
+familia: web
+@@
+
+@tipo b-decision
+nombre: decision
+familia: conocimiento
+alias: 决策
+faceta: elegida
+@@
+
+@tipo b-descarga
+nombre: download
+familia: web
+alias: descarga
+@@
+
+@tipo b-diseno
+nombre: design
+familia: diseno
+alias: diseno
+@@
+
+@tipo b-divisor
+nombre: divider
+familia: texto
+alias: divisor
+@@
+
+@tipo b-ejemplo
+nombre: example
+familia: texto
+alias: ejemplo
+@@
+
+@tipo b-embed
+nombre: embed
+familia: medios
+@@
+
+@tipo b-enlace
+nombre: link
+familia: web
+alias: enlace
+@@
+
+@tipo b-entidad
+nombre: entity
+familia: conocimiento
+alias: entidad
+@@
+
+@tipo b-esquema
+nombre: schema
+familia: sistema
+alias: esquema
+@@
+
+@tipo b-experiencia
+nombre: experience
+familia: conocimiento
+alias: experiencia
+alias: 经验
+@@
+
+@tipo b-faq
+nombre: faq
+familia: web
+@@
+
+@tipo b-fase
+nombre: phase
+familia: productividad
+alias: fase
+@@
+
+@tipo b-features
+nombre: features
+familia: texto
+alias: caracteristicas
+alias: 功能
+alias: 特性
+@@
+
+@tipo b-feed
+nombre: feed
+familia: fuentes-externas
+faceta: formato
+spec: 1.3-propuesta
+@@
+
+@tipo b-form
+nombre: form
+familia: web
+alias: formulario
+@@
+
+@tipo b-fuente
+nombre: source
+familia: conocimiento
+alias: fuente
+alias: 来源
+@@
+
+@tipo b-gallery
+nombre: gallery
+familia: medios
+alias: galeria
+@@
+
+@tipo b-grafico
+nombre: chart
+familia: dataviz
+alias: grafico
+faceta: tipo
+spec: 1.3-propuesta
+@@
+
+@tipo b-heading
+nombre: heading
+familia: texto
+alias: encabezado
+alias: 章节
+faceta: nivel
+@@
+
+@tipo b-hero
+nombre: hero
+familia: web
+@@
+
+@tipo b-hito
+nombre: milestone
+familia: productividad
+alias: hito
+@@
+
+@tipo b-iframe
+nombre: iframe
+familia: medios
+alias: incrustado
+alias: 嵌入
+@@
+
+@tipo b-image
+nombre: image
+familia: medios
+alias: imagen
+alias: 图片
+@@
+
+@tipo b-issue
+nombre: issue
+familia: fuentes-externas
+alias: incidencia
+alias: 议题
+@@
+
+@tipo b-kpi
+nombre: kpi
+familia: dataviz
+@@
+
+@tipo b-linkset
+nombre: linkset
+familia: web
+alias: enlaces
+@@
+
+@tipo b-mermaid
+nombre: mermaid
+familia: dataviz
+@@
+
+@tipo b-meta
+nombre: goal
+familia: productividad
+alias: meta
+alias: okr
+faceta: progreso
+spec: 1.3-propuesta
+@@
+
+@tipo b-movido
+nombre: moved
+familia: archivos
+alias: movido
+alias: 已移动
+@@
+
+@tipo b-nota
+nombre: note
+familia: texto
+alias: nota
+alias: 备注
+alias: 注释
+@@
+
+@tipo b-paquete
+nombre: package
+familia: productividad
+alias: paquete
+@@
+
+@tipo b-paso
+nombre: step
+familia: bpm
+alias: paso
+@@
+
+@tipo b-paylink
+nombre: paylink
+familia: ecommerce
+@@
+
+@tipo b-pedido
+nombre: order
+familia: ecommerce
+alias: pedido
+faceta: moneda
+spec: 1.3-propuesta
+@@
+
+@tipo b-playlist
+nombre: playlist
+familia: medios
+alias: lista_reproduccion
+alias: 播放列表
+@@
+
+@tipo b-proceso
+nombre: process
+familia: bpm
+alias: proceso
+@@
+
+@tipo b-product
+nombre: product
+familia: ecommerce
+alias: producto-tienda
+@@
+
+@tipo b-producto
+nombre: producto
+familia: producto
+@@
+
+@tipo b-profile
+nombre: persona
+familia: web
+alias: perfil-persona
+alias: profile
+@@
+
+@tipo b-prompt
+nombre: prompt
+familia: ia
+@@
+
+@tipo b-quote
+nombre: quote
+familia: texto
+@@
+
+@tipo b-repo
+nombre: repo
+familia: fuentes-externas
+alias: 仓库
+@@
+
+@tipo b-runbook
+nombre: runbook
+familia: productividad
+@@
+
+@tipo b-secret
+nombre: secret
+familia: seguridad
+alias: secreto
+@@
+
+@tipo b-serie
+nombre: series
+familia: blog
+alias: serie
+spec: 1.3-propuesta
+@@
+
+@tipo b-stat
+nombre: stat
+familia: dataviz
+alias: dato
+alias: 指标
+alias: 统计
+@@
+
+@tipo b-stream
+nombre: stream
+familia: medios
+alias: 直播流
+faceta: tipo
+@@
+
+@tipo b-table
+nombre: table
+familia: datos
+alias: tabla
+alias: 表格
+@@
+
+@tipo b-tablero
+nombre: board
+familia: productividad
+alias: tablero
+alias: 看板
+@@
+
+@tipo b-tarea
+nombre: task
+familia: productividad
+alias: tarea
+alias: 任务
+@@
+
+@tipo b-tasklist
+nombre: tasklist
+familia: productividad
+alias: checklist
+@@
+
+@tipo b-timeline
+nombre: timeline
+familia: productividad
+@@
+
+@tipo b-tipo
+nombre: type
+familia: sistema
+alias: tipo
+@@
+
+@tipo b-variante
+nombre: variant
+familia: ecommerce
+alias: variante
+faceta: sku
+spec: 1.3-propuesta
+@@
+
+@tipo b-video
+nombre: video
+familia: medios
+@@
+
+@tipo b-wireframe
+nombre: wireframe
+familia: diseno
+alias: 线框图
+alias: wiref
+alias: 线框
+@@
+
+---
+
+@campo c-alt
+nombre: alt
+alias: 替代文本
+titulo: si
+@@
+
+@campo c-aplica_a
+nombre: aplica_a
+alias: applies_to
+alias: 适用于
+relacion: aplica_a
+modo: lista
+@@
+
+@campo c-archivo
+nombre: archivo
+alias: file
+alias: 文件
+@@
+
+@campo c-cache
+nombre: cache
+alias: 缓存
+@@
+
+@campo c-candidatas
+nombre: candidatas
+alias: candidates
+alias: 候选集
+@@
+
+@campo c-carril
+nombre: carril
+alias: lane
+relacion: en_carril
+modo: id
+@@
+
+@campo c-carrito
+nombre: carrito
+alias: cart
+relacion: del_carrito
+modo: id
+@@
+
+@campo c-certeza
+nombre: certeza
+alias: certainty
+alias: 确定性
+faceta: si
+valor: Verificado | Verified | 已验证
+valor: Supuesto | Assumed | 假设
+valor: Cerrada | Closed | 已结案
+@@
+
+@campo c-claves
+nombre: claves
+alias: keys
+alias: 键名语言
+alias: 键语言
+@@
+
+@campo c-columna
+nombre: columna
+alias: column
+alias: 列
+@@
+
+@campo c-confianza
+nombre: confianza
+alias: confidence
+alias: 置信度
+faceta: si
+valor: alta | high | 高
+valor: media | medium | 中
+valor: baja | low | 低
+@@
+
+@campo c-criterio
+nombre: criterio
+alias: criterion
+alias: 标准
+alias: 准则
+@@
+
+@campo c-datos
+nombre: datos
+alias: data
+relacion: datos_de
+modo: id
+@@
+
+@campo c-depende
+nombre: depende
+alias: depends_on
+alias: 依赖
+alias: depende_de
+relacion: depende_de
+modo: lista
+@@
+
+@campo c-duracion
+nombre: duracion
+alias: duration
+alias: 时长
+@@
+
+@campo c-elegida
+nombre: elegida
+alias: chosen
+alias: 选定
+@@
+
+@campo c-estado
+nombre: estado
+alias: status
+alias: 状态
+faceta: si
+valor: abierta | open | 待定
+valor: decidida | decided | 已定
+valor: cerrada | closed | 已关闭
+valor: abstenida | abstained | 弃权
+valor: pendiente | pending | 待办
+valor: en_curso | in_progress | 进行中
+valor: hecho | done | 完成
+valor: revision | review | 审核
+@@
+
+@campo c-etiqueta
+nombre: etiqueta
+alias: label
+alias: 标签
+@@
+
+@campo c-fase
+nombre: fase
+alias: phase
+alias: 阶段
+faceta: si
+@@
+
+@campo c-fecha
+nombre: fecha
+alias: date
+alias: 日期
+@@
+
+@campo c-formato
+nombre: formato
+alias: format
+@@
+
+@campo c-fuente
+nombre: fuente
+alias: source
+alias: 来源
+relacion: fuente
+modo: ref
+@@
+
+@campo c-generado_por
+nombre: generado_por
+alias: generated_by
+alias: 生成者
+faceta: si
+@@
+
+@campo c-hash
+nombre: hash
+alias: 哈希
+@@
+
+@campo c-hecho
+nombre: hecho
+alias: done
+alias: 完成
+@@
+
+@campo c-icono
+nombre: icono
+alias: icon
+alias: 图标
+@@
+
+@campo c-id
+nombre: id
+@@
+
+@campo c-idioma
+nombre: idioma
+alias: locale
+alias: 语种
+faceta: si
+@@
+
+@campo c-item
+nombre: item
+alias: 条目
+@@
+
+@campo c-leccion
+nombre: leccion
+alias: lesson
+alias: 教训
+alias: 经验教训
+@@
+
+@campo c-lenguaje
+nombre: lenguaje
+alias: code_lang
+alias: 编程语言
+@@
+
+@campo c-licencia
+nombre: licencia
+alias: license
+alias: 许可证
+@@
+
+@campo c-moneda
+nombre: moneda
+alias: currency
+@@
+
+@campo c-movido_a
+nombre: movido_a
+alias: moved_to
+alias: 移至
+relacion: movido_a
+modo: lista
+@@
+
+@campo c-nivel
+nombre: nivel
+alias: level
+alias: 层级
+@@
+
+@campo c-nombre
+nombre: nombre
+alias: name
+alias: 名称
+titulo: si
+@@
+
+@campo c-opciones
+nombre: opciones
+alias: options
+alias: 选项
+@@
+
+@campo c-orden
+nombre: orden
+alias: order
+alias: 顺序
+@@
+
+@campo c-origen
+nombre: origen
+alias: origin
+alias: 出处
+@@
+
+@campo c-padre
+nombre: padre
+alias: parent
+relacion: parte_de
+modo: id
+@@
+
+@campo c-paquete
+nombre: paquete
+alias: package
+faceta: si
+@@
+
+@campo c-perfil
+nombre: perfil
+alias: profile
+alias: 规范版本
+alias: 规范
+@@
+
+@campo c-peso
+nombre: peso
+alias: weight
+alias: 权重
+@@
+
+@campo c-pos
+nombre: pos
+alias: 位置
+@@
+
+@campo c-pregunta
+nombre: pregunta
+alias: question
+alias: 问题
+titulo: si
+@@
+
+@campo c-prioridad
+nombre: prioridad
+alias: priority
+alias: 优先级
+faceta: si
+valor: alta | high | 高
+valor: media | medium | 中
+valor: baja | low | 低
+@@
+
+@campo c-proceso
+nombre: proceso
+alias: process
+relacion: del_proceso
+modo: id
+@@
+
+@campo c-producto
+nombre: producto
+alias: product
+relacion: variante_de
+modo: id
+@@
+
+@campo c-progreso
+nombre: progreso
+alias: progress
+@@
+
+@campo c-puntaje
+nombre: puntaje
+alias: score
+alias: 得分
+@@
+
+@campo c-reabrir_si
+nombre: reabrir_si
+alias: reopen_if
+alias: 重开条件
+@@
+
+@campo c-reemplaza
+nombre: reemplaza
+alias: replaces
+alias: 取代
+relacion: reemplaza
+modo: lista
+@@
+
+@campo c-rel
+nombre: rel
+alias: 关系
+relacion: *
+modo: rel
+@@
+
+@campo c-responsable
+nombre: responsable
+alias: owner
+alias: 负责人
+faceta: si
+@@
+
+@campo c-rollback
+nombre: rollback
+alias: 回滚
+@@
+
+@campo c-ruta_nueva
+nombre: ruta_nueva
+alias: new_path
+alias: 新路径
+@@
+
+@campo c-serie
+nombre: serie
+alias: series
+relacion: en_serie
+modo: id
+@@
+
+@campo c-sku
+nombre: sku
+@@
+
+@campo c-src
+nombre: src
+@@
+
+@campo c-sub
+nombre: sub
+alias: 副项
+@@
+
+@campo c-supuesto
+nombre: supuesto
+alias: assumed
+faceta: si
+@@
+
+@campo c-texto
+nombre: texto
+alias: text
+alias: 文本
+titulo: si
+@@
+
+@campo c-tipo
+nombre: tipo
+alias: type
+alias: 类型
+@@
+
+@campo c-titulo
+nombre: titulo
+alias: title
+alias: 标题
+titulo: si
+@@
+
+@campo c-uri
+nombre: uri
+@@
+
+@campo c-url
+nombre: url
+alias: 网址
+@@
+
+@campo c-usos
+nombre: usos
+alias: uses
+alias: 使用次数
+@@
+
+@campo c-valor
+nombre: valor
+alias: value
+alias: 值
+@@
+
+@campo c-verificacion
+nombre: verificacion
+alias: verification
+alias: 验证
+@@
+
+@campo c-verificar
+nombre: verificar
+alias: verify
+faceta: si
+@@
+
+@campo c-version
+nombre: version
+alias: 版本
+@@
+
+@campo c-vista
+nombre: vista
+alias: view
+alias: 视图
+@@

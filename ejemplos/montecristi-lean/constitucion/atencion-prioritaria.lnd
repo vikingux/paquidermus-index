@@ -1,0 +1,197 @@
+# Atención prioritaria y personas con discapacidad (Constitución, Arts. 35, 47 y 330)
+Módulo Lean «AtencionPrioritaria» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-atencion-prioritaria · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-atencion-prioritaria
+titulo: Atención prioritaria y personas con discapacidad (Constitución, Arts. 35, 47 y 330)
+norma: CRE
+modulo: AtencionPrioritaria
+declaraciones: 14
+fuente_lean: LeyesEcuador/Constitucion/AtencionPrioritaria.lean
+
+Quién recibe atención prioritaria, cuándo hay doble vulnerabilidad, los derechos de las
+personas con discapacidad que se pueden comprobar, y la prohibición de bajarles la
+remuneración por su condición.
+@@
+
+@nota cre-atencion-prioritaria-grupo-prioritario
+titulo: CRE Art. 35 · GrupoPrioritario
+norma: CRE
+articulo: 35
+declaracion: tipo
+seccion: Art. 35: grupos de atención prioritaria
+modulo: AtencionPrioritaria
+firma: inductive GrupoPrioritario
+
+Los grupos que nombra el Art. 35.
+@@
+
+@nota cre-atencion-prioritaria-recibe-atencion-prioritaria
+titulo: CRE Art. 35 · recibeAtencionPrioritaria
+norma: CRE
+articulo: 35
+declaracion: definicion
+seccion: Art. 35: grupos de atención prioritaria
+modulo: AtencionPrioritaria
+firma: def recibeAtencionPrioritaria (grupos : List GrupoPrioritario) (_ambitoPrivado : Bool) : Bool
+
+Art. 35: estos grupos "recibirán atención prioritaria y especializada en los ámbitos
+público y privado". Basta pertenecer a un grupo, en cualquiera de los dos ámbitos.
+@@
+
+@nota cre-atencion-prioritaria-doble-vulnerabilidad
+titulo: CRE Art. 35 · dobleVulnerabilidad
+norma: CRE
+articulo: 35
+declaracion: definicion
+seccion: Art. 35: grupos de atención prioritaria
+modulo: AtencionPrioritaria
+firma: def dobleVulnerabilidad (grupos : List GrupoPrioritario) : Bool
+rel: interpretada_por @(i-53)
+
+Art. 35: "El Estado prestará especial protección a las personas en condición de doble
+vulnerabilidad." Se cuenta como doble vulnerabilidad pertenecer a dos grupos distintos o más
+(I-53).
+@@
+
+@nota cre-atencion-prioritaria-doble-implica-prioritaria
+titulo: CRE · doble_implica_prioritaria
+norma: CRE
+declaracion: teorema
+seccion: Art. 35: grupos de atención prioritaria
+modulo: AtencionPrioritaria
+firma: theorem doble_implica_prioritaria (gs : List GrupoPrioritario) (p : Bool) (h : dobleVulnerabilidad gs = true) : recibeAtencionPrioritaria gs p = true
+
+Quien está en doble vulnerabilidad también recibe atención prioritaria.
+@@
+
+@nota cre-atencion-prioritaria-grupos-por-edad
+titulo: CRE Art. 36 · gruposPorEdad
+norma: CRE
+articulo: 36
+declaracion: definicion
+seccion: Art. 35: grupos de atención prioritaria
+modulo: AtencionPrioritaria
+firma: def gruposPorEdad (edad : Nat) : List GrupoPrioritario
+
+El Art. 36 fija quién entra en el primer grupo.
+@@
+
+@nota cre-atencion-prioritaria-costo-de-medicamentos
+titulo: CRE Art. 47 · costoDeMedicamentos
+norma: CRE
+articulo: 47
+declaracion: definicion
+seccion: Art. 47: derechos de las personas con discapacidad
+modulo: AtencionPrioritaria
+firma: def costoDeMedicamentos (conDiscapacidad : Bool) (precio : Nat) : Nat
+
+Art. 47, numeral 1: la atención de salud "incluirá la provisión de medicamentos de forma
+gratuita, en particular para aquellas personas que requieran tratamiento de por vida".
+@@
+
+@nota cre-atencion-prioritaria-tiene-rebaja-por-discapacidad
+titulo: CRE Art. 47 · tieneRebajaPorDiscapacidad
+norma: CRE
+articulo: 47
+declaracion: definicion
+seccion: Art. 47: derechos de las personas con discapacidad
+modulo: AtencionPrioritaria
+firma: def tieneRebajaPorDiscapacidad (s : Servicio) : Bool
+
+Art. 47, numeral 3: "Rebajas en los servicios públicos y en servicios privados de
+transporte y espectáculos."
+@@
+
+@nota cre-atencion-prioritaria-mismas-rebajas-que-adultos-mayores
+titulo: CRE Art. 47.3 · mismas_rebajas_que_adultos_mayores
+norma: CRE
+articulo: 47
+numeral: 3
+declaracion: teorema
+seccion: Art. 47: derechos de las personas con discapacidad
+modulo: AtencionPrioritaria
+firma: theorem mismas_rebajas_que_adultos_mayores (s : Servicio) : tieneRebajaPorDiscapacidad s = tieneRebaja s
+
+Las rebajas de las personas con discapacidad (Art. 47.3) son las mismas que las de las
+personas adultas mayores (Art. 37.4): el texto es idéntico.
+@@
+
+@nota cre-atencion-prioritaria-derecho-acentro-de-acogida
+titulo: CRE Art. 47 · derechoACentroDeAcogida
+norma: CRE
+articulo: 47
+declaracion: definicion
+seccion: Art. 47: derechos de las personas con discapacidad
+modulo: AtencionPrioritaria
+firma: def derechoACentroDeAcogida (atendidaPorSuFamilia tieneDondeResidir : Bool) : Bool
+
+Art. 47, numeral 6: "Las personas con discapacidad que no puedan ser atendidas por sus
+familiares durante el día, o que no tengan donde residir de forma permanente, dispondrán de
+centros de acogida para su albergue."
+@@
+
+@nota cre-atencion-prioritaria-plantel
+titulo: CRE · Plantel
+norma: CRE
+declaracion: tipo
+seccion: Art. 47: derechos de las personas con discapacidad
+modulo: AtencionPrioritaria
+firma: inductive Plantel
+
+Dónde estudia una persona con discapacidad.
+@@
+
+@nota cre-atencion-prioritaria-puede-estudiar-en
+titulo: CRE Art. 47 · puedeEstudiarEn
+norma: CRE
+articulo: 47
+declaracion: definicion
+seccion: Art. 47: derechos de las personas con discapacidad
+modulo: AtencionPrioritaria
+firma: def puedeEstudiarEn (discapacidadIntelectual : Bool) : Plantel → Bool | .regular => true | .especial => discapacidadIntelectual
+rel: interpretada_por @(i-54)
+
+Art. 47, numeral 7: "Se garantizará su educación dentro de la educación regular." La
+educación especializada del numeral 8 es para la discapacidad intelectual. El modelo no
+excluye a nadie del plantel regular (I-54).
+@@
+
+@nota cre-atencion-prioritaria-remuneracion-resultante
+titulo: CRE Art. 330 · remuneracionResultante
+norma: CRE
+articulo: 330
+declaracion: definicion
+seccion: Art. 330: remuneración de la persona con discapacidad
+modulo: AtencionPrioritaria
+firma: def remuneracionResultante (actual propuesta : Nat) (motivoEsLaDiscapacidad : Bool) : Nat
+
+Art. 330: "Se prohíbe disminuir la remuneración del trabajador con discapacidad por
+cualquier circunstancia relativa a su condición." Si el empleador propone `propuesta` y la
+razón es la discapacidad, rige la remuneración `actual` cuando la propuesta es menor.
+@@
+
+@nota cre-atencion-prioritaria-no-baja-por-discapacidad
+titulo: CRE · no_baja_por_discapacidad
+norma: CRE
+declaracion: teorema
+seccion: Art. 330: remuneración de la persona con discapacidad
+modulo: AtencionPrioritaria
+firma: theorem no_baja_por_discapacidad (actual propuesta : Nat) : actual ≤ remuneracionResultante actual propuesta true
+
+Por la discapacidad, la remuneración nunca baja.
+@@
+
+@nota cre-atencion-prioritaria-aumento-se-aplica
+titulo: CRE · aumento_se_aplica
+norma: CRE
+declaracion: teorema
+seccion: Art. 330: remuneración de la persona con discapacidad
+modulo: AtencionPrioritaria
+firma: theorem aumento_se_aplica (actual propuesta : Nat) (h : actual ≤ propuesta) (m : Bool) : remuneracionResultante actual propuesta m = propuesta
+
+Los aumentos sí se aplican.
+@@

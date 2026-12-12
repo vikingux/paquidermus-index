@@ -1,0 +1,109 @@
+# Nacionalidad (Constitución, Arts. 6, 7 y 8)
+Módulo Lean «Nacionalidad» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-nacionalidad · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-nacionalidad
+titulo: Nacionalidad (Constitución, Arts. 6, 7 y 8)
+norma: CRE
+modulo: Nacionalidad
+declaraciones: 7
+fuente_lean: LeyesEcuador/Constitucion/Nacionalidad.lean
+
+Quién es ecuatoriano por nacimiento y quién por naturalización, y qué hace
+perder la nacionalidad.
+@@
+
+@nota cre-nacionalidad-persona
+titulo: CRE Art. 6 · Persona
+norma: CRE
+articulo: 6
+declaracion: tipo
+modulo: Nacionalidad
+firma: structure Persona
+
+Lo que los Arts. 6 a 8 necesitan saber de una persona.
+@@
+
+@nota cre-nacionalidad-grado-maximo-art7
+titulo: CRE Art. 7 · gradoMaximoArt7
+norma: CRE
+articulo: 7
+declaracion: definicion
+modulo: Nacionalidad
+firma: def gradoMaximoArt7 : Nat
+rel: interpretada_por @(i-21)
+
+Art. 7, numeral 2: "Las personas nacidas en el extranjero de madre o padre
+nacidos en el Ecuador; y sus descendientes hasta el tercer grado de
+consanguinidad." Los descendientes se cuentan desde la persona nacida en el
+extranjero, así que el ascendiente nacido en el Ecuador puede estar hasta en
+el cuarto grado (I-21).
+@@
+
+@nota cre-nacionalidad-por-nacimiento
+titulo: CRE Art. 7 · porNacimiento
+norma: CRE
+articulo: 7
+declaracion: definicion
+modulo: Nacionalidad
+firma: def porNacimiento (p : Persona) : Bool
+
+Art. 7: "Son ecuatorianas y ecuatorianos por nacimiento: 1. Las personas
+nacidas en el Ecuador." más el numeral 2 y "3. Las personas pertenecientes a
+comunidades, pueblos o nacionalidades reconocidos por el Ecuador con presencia
+en las zonas de frontera."
+@@
+
+@nota cre-nacionalidad-por-naturalizacion
+titulo: CRE Art. 8 · porNaturalizacion
+norma: CRE
+articulo: 8
+declaracion: definicion
+modulo: Nacionalidad
+firma: def porNaturalizacion (p : Persona) : Bool
+
+Art. 8. Las adoptadas conservan la nacionalidad "mientras no expresen
+voluntad contraria"; las hijas de naturalizados la tienen "mientras aquéllas
+sean menores de edad" y la conservan "si no expresan voluntad contraria". La
+mayoría de edad es a los 18 años. Al final: "La nacionalidad ecuatoriana
+adquirida por naturalización se perderá por renuncia expresa."
+@@
+
+@nota cre-nacionalidad-otra-nacionalidad-no-cuenta
+titulo: CRE Art. 6 · otra_nacionalidad_no_cuenta
+norma: CRE
+articulo: 6
+declaracion: teorema
+modulo: Nacionalidad
+firma: theorem otra_nacionalidad_no_cuenta (p : Persona) (b c : Bool) : ecuatoriano { p with otraNacionalidad
+
+Art. 6: la nacionalidad "no se perderá por el matrimonio o su disolución,
+ni por la adquisición de otra nacionalidad". Art. 8: quienes se naturalizan
+"no estarán obligados a renunciar a su nacionalidad de origen". Ninguno de
+los dos datos cambia el resultado.
+@@
+
+@nota cre-nacionalidad-nacimiento-no-se-renuncia
+titulo: CRE Art. 8 · nacimiento_no_se_renuncia
+norma: CRE
+articulo: 8
+declaracion: teorema
+modulo: Nacionalidad
+firma: theorem nacimiento_no_se_renuncia (p : Persona) (h : porNacimiento p = true) : ecuatoriano { p with renuncioExpresamente
+
+El Art. 8 hace perder por renuncia la nacionalidad por naturalización;
+ningún artículo hace perder la nacionalidad por nacimiento.
+@@
+
+@nota cre-nacionalidad-renuncia-naturalizado
+titulo: CRE · renuncia_naturalizado
+norma: CRE
+declaracion: teorema
+modulo: Nacionalidad
+firma: theorem renuncia_naturalizado (p : Persona) (h : porNacimiento p = false) : ecuatoriano { p with renuncioExpresamente
+
+Quien es ecuatoriano solo por naturalización deja de serlo al renunciar.
+@@

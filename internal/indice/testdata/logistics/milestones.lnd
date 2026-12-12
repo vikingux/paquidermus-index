@@ -1,0 +1,56 @@
+# Milestones (synthetic)
+Shipment events in no particular order; `paquidermus timeline` sorts them by date.
+
+// profile: lnd-1.1 · scope: demo/logistics · id: milestones
+
+---
+
+@milestone ms-003
+title: Loaded on vessel
+shipment: shp-001
+event: loaded
+date: 2026-11-02
+location: Port A
+evidence: @(cnt-001)
+@@
+
+@milestone ms-001
+title: Booking confirmed
+shipment: shp-001
+event: booked
+date: 2026-10-25
+location: Warehouse C
+@@
+
+@milestone ms-002
+title: Gate in at origin
+shipment: shp-001
+event: gate_in
+date: 2026-10-30
+location: Port A
+@@
+
+@milestone ms-004
+title: Booking confirmed
+shipment: shp-002
+event: booked
+date: 2026-10-28
+location: Warehouse C
+@@
+
+@customs cus-001
+title: Export declaration for shp-001
+shipment: shp-001
+regime: export
+declaration: DECL-0001
+broker: Broker Z
+date: 2026-10-31
+status: done
+@@
+
+@timeline tl-002
+title: Events of shp-002
+event: 2026-11-06 — Departed Port A
+event: 2026-10-30 — Gate in at Port A
+rel: traces @(shp-002)
+@@

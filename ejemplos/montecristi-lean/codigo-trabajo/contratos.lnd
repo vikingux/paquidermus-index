@@ -1,0 +1,89 @@
+# Período de prueba (Código del Trabajo, Art. 15)
+Módulo Lean «Contratos» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-ct-contratos · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota ct-contratos
+titulo: Período de prueba (Código del Trabajo, Art. 15)
+norma: CT
+modulo: Contratos
+declaraciones: 5
+fuente_lean: LeyesEcuador/CodigoTrabajo/Contratos.lean
+
+Texto sustituido por el Art. 3 de la Ley Orgánica para la Justicia Laboral,
+R.O.-3S. 483, 20-IV-2015.
+
+> En todo contrato de plazo indefinido, cuando se celebre por primera vez,
+> podrá señalarse un tiempo de prueba, de duración máxima de noventa días.
+> Únicamente para el caso de los contratos de servicio doméstico o trabajo
+> remunerado del hogar, el período de prueba será de hasta quince días.
+> No podrá establecerse más de un período de prueba entre el mismo trabajador
+> y empleador, sea cual sea la modalidad de contratación.
+> [...]
+> El empleador no podrá mantener simultáneamente trabajadores con período a
+> prueba por un número que exceda al quince por ciento del total de sus
+> trabajadores. Sin embargo, los empleadores que inicien sus operaciones en el
+> país, o los existentes que amplíen o diversifiquen su industria, actividad o
+> negocio, no se sujetarán al porcentaje del quince por ciento durante los
+> seis meses posteriores [...]
+@@
+
+@nota ct-contratos-prueba-maxima
+titulo: CT · pruebaMaxima
+norma: CT
+declaracion: definicion
+modulo: Contratos
+firma: def pruebaMaxima (trabajoDelHogar : Bool) : Nat
+
+Duración máxima del período de prueba, en días.
+@@
+
+@nota ct-contratos-periodo-prueba
+titulo: CT Art. 15 · PeriodoPrueba
+norma: CT
+articulo: 15
+declaracion: tipo
+modulo: Contratos
+firma: structure PeriodoPrueba
+
+Lo que el Art. 15 necesita saber de un período de prueba pactado.
+@@
+
+@nota ct-contratos-prueba-valida
+titulo: CT · pruebaValida
+norma: CT
+declaracion: definicion
+modulo: Contratos
+firma: def pruebaValida (p : PeriodoPrueba) : Bool
+
+Un período de prueba es válido si es el primero entre las partes y no
+excede el máximo.
+@@
+
+@nota ct-contratos-cupo-prueba-respetado
+titulo: CT Art. 15 · cupoPruebaRespetado
+norma: CT
+articulo: 15
+declaracion: definicion
+modulo: Contratos
+firma: def cupoPruebaRespetado (totalTrabajadores enPrueba : Nat) (exonerado : Bool
+
+Cupo del Art. 15: quienes están a prueba no pueden exceder el 15 % del
+total de trabajadores, salvo durante los seis meses de exoneración por inicio,
+ampliación o diversificación de operaciones.
+@@
+
+@nota ct-contratos-sin-prueba-bajo-siete
+titulo: CT · sin_prueba_bajo_siete
+norma: CT
+declaracion: teorema
+modulo: Contratos
+firma: theorem sin_prueba_bajo_siete (n : Nat) (h : n < 7) : cupoPruebaRespetado n 1 = false
+rel: interpretada_por @(i-08)
+
+Consecuencia literal del cupo: un empleador sin exoneración que tiene
+menos de siete trabajadores no puede tener a nadie a prueba, porque el 15 %
+de seis es 0,9 personas. Es una pregunta abierta (I-08).
+@@

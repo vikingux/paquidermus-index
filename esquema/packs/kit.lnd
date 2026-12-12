@@ -1,0 +1,121 @@
+# Kit types pack
+Types the kit renderer knows that are not in the registry (lexico.json «kit_proposed»; 1.3 §10 rule 1 keeps them out of it). Installing this pack makes them known types with their Spanish alias, opt-in per workspace: `paquidermus schema install kit`, then `paquidermus schema lock`. Generated from lexico.json by esquema/kit_pack_test.go (PQ_GEN_KIT=1); do not edit by hand.
+
+// profile: lnd-1.4 · scope: paquidermus/packs · id: pack-kit
+
+---
+
+@pack kit
+id: kit
+version: 0.1.0
+precedence: 10
+status: experimental
+spec: lnd-1.4-draft
+hash: 54c74e8b43c87c4d6cf320c7afd6547a1cb881a8dfa51f370ff638a1aca2a59e
+@@
+
+@type article
+name: article
+family: otro
+alias: articulo
+@@
+
+@type contact
+name: contact
+family: otro
+alias: contacto
+@@
+
+@type episode
+name: episode
+family: otro
+alias: episodio
+@@
+
+@type event
+name: event
+family: otro
+alias: evento
+@@
+
+@type expense
+name: expense
+family: otro
+alias: gasto
+@@
+
+@type habit
+name: habit
+family: otro
+alias: habito
+@@
+
+@type story
+name: story
+family: otro
+alias: historia
+@@
+
+@type schedule
+name: schedule
+family: otro
+alias: horario
+@@
+
+@type menu
+name: menu
+family: otro
+@@
+
+@type payment
+name: payment
+family: otro
+alias: pago
+@@
+
+@type play
+name: play
+family: otro
+@@
+
+@type progress
+name: progress
+family: otro
+alias: progreso
+@@
+
+@type recipe
+name: recipe
+family: otro
+alias: receta
+@@
+
+@type review-session
+name: review-session
+family: otro
+alias: repaso
+@@
+
+@type routine
+name: routine
+family: otro
+alias: rutina
+@@
+
+@type rate
+name: rate
+family: otro
+alias: tarifa
+@@
+
+@type transcript
+name: transcript
+family: otro
+alias: transcripcion
+@@
+
+@type trip
+name: trip
+family: otro
+alias: viaje
+@@

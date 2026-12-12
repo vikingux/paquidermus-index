@@ -1,0 +1,90 @@
+# Competencias exclusivas por nivel de gobierno (Constitución, Arts. 261 a 264 y 267)
+Módulo Lean «Competencias» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-competencias · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-competencias
+titulo: Competencias exclusivas por nivel de gobierno (Constitución, Arts. 261 a 264 y 267)
+norma: CRE
+modulo: Competencias
+declaraciones: 6
+fuente_lean: LeyesEcuador/Constitucion/Competencias.lean
+
+Qué competencias son exclusivas de cada nivel, y las reglas que cruzan dos niveles: el tránsito
+regional cede ante el municipal, la vialidad urbana es municipal y no provincial, y la
+cooperación internacional aparece en todos los gobiernos descentralizados. Se codifican solo
+las competencias que el modelo usa; el resto de cada lista queda citado.
+@@
+
+@nota cre-competencias-tiene-defensa-nacional
+titulo: CRE Art. 261 · tieneDefensaNacional
+norma: CRE
+articulo: 261
+declaracion: definicion
+modulo: Competencias
+firma: def tieneDefensaNacional : NivelGobierno → Bool | .central => true | _ => false
+
+Art. 261, numeral 1: el Estado central tiene competencias exclusivas sobre "La defensa
+nacional, protección interna y orden público".
+@@
+
+@nota cre-competencias-tiene-politica-tributaria
+titulo: CRE Art. 261 · tienePoliticaTributaria
+norma: CRE
+articulo: 261
+declaracion: definicion
+modulo: Competencias
+firma: def tienePoliticaTributaria : NivelGobierno → Bool | .central => true | _ => false
+
+Art. 261, numeral 5: las "políticas económica, tributaria, aduanera, arancelaria; fiscal y
+monetaria" son del Estado central.
+@@
+
+@nota cre-competencias-gestiona-cooperacion
+titulo: CRE Art. 262 · gestionaCooperacion
+norma: CRE
+articulo: 262
+declaracion: definicion
+modulo: Competencias
+firma: def gestionaCooperacion : NivelGobierno → Bool | .central => false | _ => true
+
+Art. 262, numeral 9; 263, numeral 8; 264, numeral 14; 267, numeral 7: "Gestionar la
+cooperación internacional para el cumplimiento de sus competencias" aparece en cada gobierno
+descentralizado. El Estado central tiene relaciones internacionales, no esa competencia.
+@@
+
+@nota cre-competencias-transito-regional-vigente
+titulo: CRE Art. 262 · transitoRegionalVigente
+norma: CRE
+articulo: 262
+declaracion: definicion
+modulo: Competencias
+firma: def transitoRegionalVigente (municipalidadLoAsume : Bool) : Bool
+
+Art. 262, numeral 3: el gobierno regional planifica el tránsito "en tanto no lo asuman las
+municipalidades".
+@@
+
+@nota cre-competencias-vial-provincial
+titulo: CRE Art. 263 · vialProvincial
+norma: CRE
+articulo: 263
+declaracion: definicion
+modulo: Competencias
+firma: def vialProvincial (zonaUrbana : Bool) : Bool
+
+Art. 263, numeral 2: la vialidad provincial es la que "no incluya las zonas urbanas".
+Art. 264, numeral 3: "Planificar, construir y mantener la vialidad urbana" es municipal.
+@@
+
+@nota cre-competencias-sin-doble-competencia-vial
+titulo: CRE · sin_doble_competencia_vial
+norma: CRE
+declaracion: teorema
+modulo: Competencias
+firma: theorem sin_doble_competencia_vial (u : Bool) : (vialProvincial u && vialMunicipalUrbana u) = false
+
+Ninguna vía es a la vez provincial y municipal urbana.
+@@

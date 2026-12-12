@@ -1,0 +1,4 @@
+# Copy to accounts.conf on the server (never commit it). Format: user: password
+[accounts]
+  kleber: CHANGE_ME
+  dropper: CHANGE_ME

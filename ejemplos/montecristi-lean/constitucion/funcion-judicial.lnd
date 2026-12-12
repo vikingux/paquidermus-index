@@ -1,0 +1,832 @@
+# Función Judicial (Constitución, Arts. 77, 171, 172, 176, 179 a 187, 189, 190, 193, 195, 196, 200, 215 y 216)
+Módulo Lean «FuncionJudicial» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-funcion-judicial · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-funcion-judicial
+titulo: Función Judicial (Constitución, Arts. 77, 171, 172, 176, 179 a 187, 189, 190, 193, 195, 196, 200, 215 y 216)
+norma: CRE
+modulo: FuncionJudicial
+declaraciones: 61
+fuente_lean: LeyesEcuador/Constitucion/FuncionJudicial.lean
+
+Los plazos de la detención en flagrancia y de la prisión preventiva, la
+integración de la Corte Nacional de Justicia y del Consejo de la Judicatura,
+y los requisitos y períodos de jueces nacionales, Fiscal General y notarios.
+
+El Art. 179 rige con el texto aprobado en el referéndum del 7-V-2011
+(R.O.-S. 490, 13-VII-2011). En 2008 el Consejo tenía nueve vocales, que no
+podían ser reelegidos; el texto de 2011 tiene cinco delegados y ya no
+prohíbe la reelección. El mismo referéndum sustituyó el Art. 77.1 (el plazo
+de veinticuatro horas no cambió) y agregó al Art. 77.9 la suspensión del
+plazo cuando la persona procesada demora el juicio.
+@@
+
+@nota cre-funcion-judicial-detencion-flagrante-valida
+titulo: CRE Art. 77 · detencionFlagranteValida
+norma: CRE
+articulo: 77
+declaracion: definicion
+seccion: Art. 77: detención y prisión preventiva
+modulo: FuncionJudicial
+firma: def detencionFlagranteValida (horas : Nat) : Bool
+
+Art. 77, numeral 1: en los delitos flagrantes "no podrá mantenerse a la
+persona detenida sin formula de juicio por más de veinticuatro horas".
+@@
+
+@nota cre-funcion-judicial-clase-delito
+titulo: CRE Art. 77.9 · ClaseDelito
+norma: CRE
+articulo: 77
+numeral: 9
+declaracion: tipo
+seccion: Art. 77: detención y prisión preventiva
+modulo: FuncionJudicial
+firma: inductive ClaseDelito
+
+Las dos clases de delito del Art. 77.9. El Código Orgánico Integral
+Penal ya no usa esta división; su Art. 541, numeral 4 (texto de 2014), la
+traduce: son de reclusión los delitos con pena privativa de libertad de más
+de cinco años, y de prisión los demás.
+@@
+
+@nota cre-funcion-judicial-clase-segun-pena
+titulo: CRE · claseSegunPena
+norma: CRE
+declaracion: definicion
+seccion: Art. 77: detención y prisión preventiva
+modulo: FuncionJudicial
+firma: def claseSegunPena (penaMaximaMeses : Nat) : ClaseDelito
+rel: interpretada_por @(i-24)
+
+La clase según la pena máxima en meses, con la regla del COIP. Se usa el
+máximo de la pena del delito (I-24).
+@@
+
+@nota cre-funcion-judicial-limite-prision-preventiva
+titulo: CRE Art. 77 · limitePrisionPreventiva
+norma: CRE
+articulo: 77
+declaracion: definicion
+seccion: Art. 77: detención y prisión preventiva
+modulo: FuncionJudicial
+firma: def limitePrisionPreventiva : ClaseDelito → Nat | .prision => 180 | .reclusion => 365
+rel: interpretada_por @(i-23)
+
+Art. 77, numeral 9: "la prisión preventiva no podrá exceder de seis meses
+en las causas por delitos sancionados con prisión, ni de un año en los casos
+de delitos sancionados con reclusión". Seis meses se cuentan como 180 días y
+un año como 365 (I-23).
+@@
+
+@nota cre-funcion-judicial-prision-caducada
+titulo: CRE Art. 77 · prisionCaducada
+norma: CRE
+articulo: 77
+declaracion: definicion
+seccion: Art. 77: detención y prisión preventiva
+modulo: FuncionJudicial
+firma: def prisionCaducada (c : ClaseDelito) (diasPreso diasDemoraProcesado : Nat) : Bool
+
+Art. 77, numeral 9: "Si se exceden estos plazos, la orden de prisión
+preventiva quedará sin efecto." El plazo "se suspenderá ipso jure" mientras
+la persona procesada demora su juzgamiento: esos días no cuentan.
+`diasPreso` cuenta desde que se hizo efectiva la orden.
+@@
+
+@nota cre-funcion-judicial-a-lo-sumo-un-anio
+titulo: CRE · a_lo_sumo_un_anio
+norma: CRE
+declaracion: teorema
+seccion: Art. 77: detención y prisión preventiva
+modulo: FuncionJudicial
+firma: theorem a_lo_sumo_un_anio (c : ClaseDelito) (dias : Nat) (h : 365 < dias) : prisionCaducada c dias 0 = true
+
+Sin demoras del procesado, nadie pasa más de un año en prisión
+preventiva: al día 366 la orden caducó, sea cual sea el delito.
+@@
+
+@nota cre-funcion-judicial-demora-alarga-lo-justo
+titulo: CRE · demora_alarga_lo_justo
+norma: CRE
+declaracion: teorema
+seccion: Art. 77: detención y prisión preventiva
+modulo: FuncionJudicial
+firma: theorem demora_alarga_lo_justo (c : ClaseDelito) (dias demora : Nat) : prisionCaducada c (dias + demora) demora = prisionCaducada c dias 0
+
+La demora del procesado alarga el plazo exactamente en los días que
+duró, ni uno más.
+@@
+
+@nota cre-funcion-judicial-proponente-consejo
+titulo: CRE Art. 179 · ProponenteConsejo
+norma: CRE
+articulo: 179
+declaracion: tipo
+seccion: Arts. 179 y 182: Consejo de la Judicatura y Corte Nacional de Justicia
+modulo: FuncionJudicial
+firma: inductive ProponenteConsejo
+
+Art. 179: "El Consejo de la Judicatura se integrará por 5 delegados y sus
+respectivos suplentes", elegidos de ternas enviadas por cinco autoridades.
+@@
+
+@nota cre-funcion-judicial-un-delegado-por-proponente
+titulo: CRE · un_delegado_por_proponente
+norma: CRE
+declaracion: teorema
+seccion: Arts. 179 y 182: Consejo de la Judicatura y Corte Nacional de Justicia
+modulo: FuncionJudicial
+firma: theorem un_delegado_por_proponente : proponentesConsejo.length = delegadosConsejo
+
+Un delegado por cada autoridad que envía terna.
+@@
+
+@nota cre-funcion-judicial-anios-consejo
+titulo: CRE Art. 179 · aniosConsejo
+norma: CRE
+articulo: 179
+declaracion: definicion
+seccion: Arts. 179 y 182: Consejo de la Judicatura y Corte Nacional de Justicia
+modulo: FuncionJudicial
+firma: def aniosConsejo : Nat
+
+Art. 179: los miembros "durarán en el ejercicio de sus funciones 6
+años".
+@@
+
+@nota cre-funcion-judicial-jueces-corte-nacional
+titulo: CRE Art. 182 · juecesCorteNacional
+norma: CRE
+articulo: 182
+declaracion: definicion
+seccion: Arts. 179 y 182: Consejo de la Judicatura y Corte Nacional de Justicia
+modulo: FuncionJudicial
+firma: def juecesCorteNacional : Nat
+
+Art. 182: "La Corte Nacional de Justicia estará integrada por juezas y
+jueces en el número de veinte y uno", designados "para un periodo de nueve
+años; no podrán ser reelectos y se renovarán por tercios cada tres años".
+@@
+
+@nota cre-funcion-judicial-siete-por-renovacion
+titulo: CRE · siete_por_renovacion
+norma: CRE
+declaracion: teorema
+seccion: Arts. 179 y 182: Consejo de la Judicatura y Corte Nacional de Justicia
+modulo: FuncionJudicial
+firma: theorem siete_por_renovacion : juecesCorteNacional / 3 = 7
+
+Siete jueces nacionales cambian en cada renovación.
+@@
+
+@nota cre-funcion-judicial-mismo-esquema-que-corte-constitucional
+titulo: CRE Art. 432 · mismo_esquema_que_corte_constitucional
+norma: CRE
+articulo: 432
+declaracion: teorema
+seccion: Arts. 179 y 182: Consejo de la Judicatura y Corte Nacional de Justicia
+modulo: FuncionJudicial
+firma: theorem mismo_esquema_que_corte_constitucional : aniosCorteNacional = aniosPeriodoCorte ∧ juecesCorteNacional % 3 = miembrosCorte % 3
+
+La Corte Nacional y la Corte Constitucional (Art. 432) se renuevan con el
+mismo esquema: períodos de nueve años y un tercio cada tres años.
+@@
+
+@nota cre-funcion-judicial-anios-presidencia-corte-nacional
+titulo: CRE Art. 182 · aniosPresidenciaCorteNacional
+norma: CRE
+articulo: 182
+declaracion: definicion
+seccion: Arts. 179 y 182: Consejo de la Judicatura y Corte Nacional de Justicia
+modulo: FuncionJudicial
+firma: def aniosPresidenciaCorteNacional : Nat
+
+Art. 182: la presidencia de la Corte Nacional "durará en sus funciones
+tres años", lo mismo que separa dos renovaciones.
+@@
+
+@nota cre-funcion-judicial-abogado
+titulo: CRE Art. 183 · Abogado
+norma: CRE
+articulo: 183
+declaracion: tipo
+seccion: Arts. 183, 196 y 200: requisitos y períodos
+modulo: FuncionJudicial
+firma: structure Abogado
+
+Lo que los Arts. 183, 196 y 200 necesitan saber de una abogada o un
+abogado. Los años de ejercicio cuentan la abogacía, la judicatura y la
+docencia universitaria en ciencias jurídicas; los de materia penal y los de
+abogacía son parte de ellos.
+@@
+
+@nota cre-funcion-judicial-cumple-art183
+titulo: CRE Art. 183 · cumpleArt183
+norma: CRE
+articulo: 183
+declaracion: definicion
+seccion: Arts. 183, 196 y 200: requisitos y períodos
+modulo: FuncionJudicial
+firma: def cumpleArt183 (a : Abogado) : Bool
+
+Art. 183: ser ecuatoriano "y hallarse en goce de los derechos políticos",
+título en Derecho y haber ejercido "con probidad notoria la profesión de
+abogada o abogado, la judicatura o la docencia universitaria en ciencias
+jurídicas, por un lapso mínimo de diez años".
+@@
+
+@nota cre-funcion-judicial-cumple-art196
+titulo: CRE Art. 196 · cumpleArt196
+norma: CRE
+articulo: 196
+declaracion: definicion
+seccion: Arts. 183, 196 y 200: requisitos y períodos
+modulo: FuncionJudicial
+firma: def cumpleArt196 (a : Abogado) : Bool
+
+Art. 196: lo mismo, más "conocimientos en gestión administrativa", con
+los diez años "en materia penal".
+@@
+
+@nota cre-funcion-judicial-cumple-art200
+titulo: CRE Art. 200 · cumpleArt200
+norma: CRE
+articulo: 200
+declaracion: definicion
+seccion: Arts. 183, 196 y 200: requisitos y períodos
+modulo: FuncionJudicial
+firma: def cumpleArt200 (a : Abogado) : Bool
+
+Art. 200: "Para ser notaria o notario se requerirá tener título de tercer
+nivel en Derecho legalmente reconocido en el país, y haber ejercido con
+probidad notoria la profesión de abogada o abogado por un lapso no menor de
+tres años."
+@@
+
+@nota cre-funcion-judicial-fiscal-puede-ser-juez
+titulo: CRE · fiscal_puede_ser_juez
+norma: CRE
+declaracion: teorema
+seccion: Arts. 183, 196 y 200: requisitos y períodos
+modulo: FuncionJudicial
+firma: theorem fiscal_puede_ser_juez (a : Abogado) (hp : a.aniosEjercicioPenal ≤ a.aniosEjercicio) (h : cumpleArt196 a = true) : cumpleArt183 a = true
+
+Quien puede ser Fiscal General puede ser juez nacional: los diez años en
+materia penal son diez años de ejercicio.
+@@
+
+@nota cre-funcion-judicial-anios-fiscal-general
+titulo: CRE Art. 196 · aniosFiscalGeneral
+norma: CRE
+articulo: 196
+declaracion: definicion
+seccion: Arts. 183, 196 y 200: requisitos y períodos
+modulo: FuncionJudicial
+firma: def aniosFiscalGeneral : Nat
+
+Art. 196: el Fiscal General "desempeñará sus funciones durante seis años
+y no podrá ser reelegido". Art. 200: los notarios "permanecerán en sus
+funciones seis años y podrán ser reelegidos por una sola vez".
+@@
+
+@nota cre-funcion-judicial-notario-mas-que-juez
+titulo: CRE · notario_mas_que_juez
+norma: CRE
+declaracion: teorema
+seccion: Arts. 183, 196 y 200: requisitos y períodos
+modulo: FuncionJudicial
+firma: theorem notario_mas_que_juez : aniosCorteNacional < aniosMaximosNotario ∧ aniosFiscalGeneral < aniosMaximosNotario
+
+Un notario puede estar más tiempo en el cargo que un juez de la Corte
+Nacional (nueve años, sin reelección) o el Fiscal General.
+@@
+
+@nota cre-funcion-judicial-cumple-art180
+titulo: CRE Art. 180 · cumpleArt180
+norma: CRE
+articulo: 180
+declaracion: definicion
+seccion: Arts. 180, 181, 184 y 185: Consejo de la Judicatura y Corte Nacional
+modulo: FuncionJudicial
+firma: def cumpleArt180 (a : Abogado) : Bool
+rel: interpretada_por @(i-37)
+rel: interpretada_por @(i-58)
+
+Art. 180: las vocales y los vocales cumplen "ser ecuatoriana o ecuatoriano y
+estar en goce de los derechos políticos", tener "título de tercer nivel en Derecho"
+y haber ejercido "con probidad e idoneidad notorias" por "un lapso mínimo de diez
+años". Son los mismos requisitos del Art. 183 (judicatura nacional); las ramas
+afines se leen como título en Derecho (I-37). La idoneidad notoria se recibe junto con la probidad
+notoria, en el mismo campo (I-58).
+@@
+
+@nota cre-funcion-judicial-vocal-como-juez-nacional
+titulo: CRE · vocal_como_juez_nacional
+norma: CRE
+declaracion: teorema
+seccion: Arts. 180, 181, 184 y 185: Consejo de la Judicatura y Corte Nacional
+modulo: FuncionJudicial
+firma: theorem vocal_como_juez_nacional (a : Abogado) : cumpleArt180 a = cumpleArt183 a
+
+Los requisitos de vocal del Consejo son los mismos que los del juez nacional.
+@@
+
+@nota cre-funcion-judicial-mayoria-simple
+titulo: CRE Art. 181 · mayoriaSimple
+norma: CRE
+articulo: 181
+declaracion: definicion
+seccion: Arts. 180, 181, 184 y 185: Consejo de la Judicatura y Corte Nacional
+modulo: FuncionJudicial
+firma: def mayoriaSimple (afirmativos contrarios : Nat) : Bool
+
+Art. 181: "Las decisiones del Consejo de la Judicatura se tomarán por mayoría
+simple." Hay mayoría simple si los votos a favor superan a los contrarios; un
+empate no basta.
+@@
+
+@nota cre-funcion-judicial-remite-pleno
+titulo: CRE Art. 184 · remitePleno
+norma: CRE
+articulo: 184
+declaracion: definicion
+seccion: Arts. 180, 181, 184 y 185: Consejo de la Judicatura y Corte Nacional
+modulo: FuncionJudicial
+firma: def remitePleno (sentenciasIguales : Nat) : Bool
+rel: interpretada_por @(i-38)
+
+Art. 184, numeral 2: el precedente se funda "en los fallos de triple
+reiteración". Art. 185: las salas remiten al pleno cuando "reiteren por tres
+ocasiones la misma opinión sobre un mismo punto". Se cuentan las sentencias:
+con la tercera que repite la opinión se remite al pleno (I-38).
+@@
+
+@nota cre-funcion-judicial-jurisprudencia-obligatoria
+titulo: CRE Art. 185 · jurisprudenciaObligatoria
+norma: CRE
+articulo: 185
+declaracion: definicion
+seccion: Arts. 180, 181, 184 y 185: Consejo de la Judicatura y Corte Nacional
+modulo: FuncionJudicial
+firma: def jurisprudenciaObligatoria (pronunciadoEnSesentaDias ratifica : Bool) : Bool
+
+Art. 185: "Si en dicho plazo no se pronuncia, o sí ratifica el criterio, esta
+opinión constituirá jurisprudencia obligatoria." El plazo es de hasta sesenta
+días.
+@@
+
+@nota cre-funcion-judicial-pleno-que-se-aparta-evita-jurisprudencia
+titulo: CRE · pleno_que_se_aparta_evita_jurisprudencia
+norma: CRE
+declaracion: teorema
+seccion: Arts. 180, 181, 184 y 185: Consejo de la Judicatura y Corte Nacional
+modulo: FuncionJudicial
+firma: theorem pleno_que_se_aparta_evita_jurisprudencia : jurisprudenciaObligatoria true false = false
+
+Si el pleno decide dentro del plazo y no ratifica, la opinión de la sala no
+se vuelve obligatoria.
+@@
+
+@nota cre-funcion-judicial-puede-cambiar-jurisprudencia
+titulo: CRE Art. 185 · puedeCambiarJurisprudencia
+norma: CRE
+articulo: 185
+declaracion: definicion
+seccion: Arts. 180, 181, 184 y 185: Consejo de la Judicatura y Corte Nacional
+modulo: FuncionJudicial
+firma: def puedeCambiarJurisprudencia (razonesMotivadas unanimeDeSala : Bool) : Bool
+
+Art. 185: el cambio de criterio exige razones motivadas y "su fallo deberá ser
+aprobado de forma unánime por la sala".
+@@
+
+@nota cre-funcion-judicial-cambio-exige-unanimidad
+titulo: CRE · cambio_exige_unanimidad
+norma: CRE
+declaracion: teorema
+seccion: Arts. 180, 181, 184 y 185: Consejo de la Judicatura y Corte Nacional
+modulo: FuncionJudicial
+firma: theorem cambio_exige_unanimidad (razones : Bool) : puedeCambiarJurisprudencia razones false = false
+
+Sin unanimidad de la sala no hay cambio de un criterio obligatorio.
+@@
+
+@nota cre-funcion-judicial-juzgados-especializados-minimos
+titulo: CRE Art. 186 · juzgadosEspecializadosMinimos
+norma: CRE
+articulo: 186
+declaracion: definicion
+seccion: Arts. 186, 187 y 189: cortes provinciales, permanencia y jueces de paz
+modulo: FuncionJudicial
+firma: def juzgadosEspecializadosMinimos (cantones localidadesConCentroDeRehabilitacion : Nat) : Nat
+
+Art. 186: "En cada cantón existirá al menos una jueza o juez especializado en
+familia, niñez y adolescencia y una jueza o juez especializado en adolescentes
+infractores". "En las localidades donde exista un centro de rehabilitación social
+existirá, al menos, un juzgado de garantías penitenciarias." Son mínimos, no
+topes.
+@@
+
+@nota cre-funcion-judicial-permanece-en-cargo
+titulo: CRE Art. 187 · permaneceEnCargo
+norma: CRE
+articulo: 187
+declaracion: definicion
+seccion: Arts. 186, 187 y 189: cortes provinciales, permanencia y jueces de paz
+modulo: FuncionJudicial
+firma: def permaneceEnCargo (causaLegalDeSeparacion cumpleMinimos : Bool) : Bool
+
+Art. 187: los servidores judiciales "tienen derecho a permanecer en el
+desempeño de sus cargos mientras no exista una causa legal para separarlos", y
+"Aquellos que no alcancen los mínimos requeridos, serán removidos."
+@@
+
+@nota cre-funcion-judicial-sin-minimos-no-permanece
+titulo: CRE · sin_minimos_no_permanece
+norma: CRE
+declaracion: teorema
+seccion: Arts. 186, 187 y 189: cortes provinciales, permanencia y jueces de paz
+modulo: FuncionJudicial
+firma: theorem sin_minimos_no_permanece (causa : Bool) : permaneceEnCargo causa false = false
+
+Quien no alcanza los mínimos de evaluación deja el cargo, aunque no haya otra
+causa legal.
+@@
+
+@nota cre-funcion-judicial-puede-disponer-privacion-libertad
+titulo: CRE Art. 189 · puedeDisponerPrivacionLibertad
+norma: CRE
+articulo: 189
+declaracion: definicion
+seccion: Arts. 186, 187 y 189: cortes provinciales, permanencia y jueces de paz
+modulo: FuncionJudicial
+firma: def puedeDisponerPrivacionLibertad : Bool
+
+Art. 189: las juezas y jueces de paz "En ningún caso podrá disponer la
+privación de la libertad ni prevalecerá sobre la justicia indígena".
+@@
+
+@nota cre-funcion-judicial-puede-ser-juez-de-paz
+titulo: CRE Art. 189 · puedeSerJuezDePaz
+norma: CRE
+articulo: 189
+declaracion: definicion
+seccion: Arts. 186, 187 y 189: cortes provinciales, permanencia y jueces de paz
+modulo: FuncionJudicial
+firma: def puedeSerJuezDePaz (domicilioEnLaComunidad eleccionComunitaria : Bool) : Bool
+
+Art. 189: "Para ser jueza o juez de paz no se requerirá ser profesional en
+Derecho." Basta el domicilio en la comunidad y la elección por ella.
+@@
+
+@nota cre-funcion-judicial-puede-tener-otro-empleo
+titulo: CRE Art. 174 · puedeTenerOtroEmpleo
+norma: CRE
+articulo: 174
+declaracion: definicion
+seccion: Arts. 174, 192 y 203: servidores judiciales, Defensoría Pública y rehabilitación
+modulo: FuncionJudicial
+firma: def puedeTenerOtroEmpleo (docenciaFueraDeHorario : Bool) : Bool
+
+Art. 174: los servidores judiciales "no podrán ejercer la abogacía ni desempeñar otro
+empleo público o privado, excepto la docencia universitaria fuera de horario de trabajo".
+@@
+
+@nota cre-funcion-judicial-puede-ser-candidato-juez
+titulo: CRE Art. 174 · puedeSerCandidatoJuez
+norma: CRE
+articulo: 174
+declaracion: definicion
+seccion: Arts. 174, 192 y 203: servidores judiciales, Defensoría Pública y rehabilitación
+modulo: FuncionJudicial
+firma: def puedeSerCandidatoJuez : Bool
+
+Art. 174: "Las juezas y jueces no podrán ejercer funciones de dirección en los partidos y
+movimientos políticos, ni participar como candidatos en procesos de elección popular".
+@@
+
+@nota cre-funcion-judicial-cumple-art192
+titulo: CRE Art. 192 · cumpleArt192
+norma: CRE
+articulo: 192
+declaracion: definicion
+seccion: Arts. 174, 192 y 203: servidores judiciales, Defensoría Pública y rehabilitación
+modulo: FuncionJudicial
+firma: def cumpleArt192 (a : Abogado) : Bool
+
+Art. 192: la Defensora o el Defensor Público General reúnen título de tercer nivel en
+Derecho, "conocimientos en gestión administrativa" y diez años de ejercicio. Son los
+requisitos del Art. 196 sin el ejercicio penal.
+@@
+
+@nota cre-funcion-judicial-anios-defensor-publico
+titulo: CRE Art. 192 · aniosDefensorPublico
+norma: CRE
+articulo: 192
+declaracion: definicion
+seccion: Arts. 174, 192 y 203: servidores judiciales, Defensoría Pública y rehabilitación
+modulo: FuncionJudicial
+firma: def aniosDefensorPublico : Nat
+
+Art. 192: "desempeñará sus funciones durante seis años y no podrá ser reelegido".
+@@
+
+@nota cre-funcion-judicial-lugar-privacion
+titulo: CRE Art. 203 · LugarPrivacion
+norma: CRE
+articulo: 203
+declaracion: tipo
+seccion: Arts. 174, 192 y 203: servidores judiciales, Defensoría Pública y rehabilitación
+modulo: FuncionJudicial
+firma: inductive LugarPrivacion
+rel: interpretada_por @(i-44)
+
+Art. 203, numeral 1: "Únicamente las personas sancionadas con penas de privación de
+libertad, mediante sentencia condenatoria ejecutoriada, permanecerán internas en los
+centros de rehabilitación social". Los cuarteles no son lugares autorizados. Se modelan
+los centros de detención provisional como los de quienes no tienen condena firme (I-44).
+@@
+
+@nota cre-funcion-judicial-condenado-no-en-detencion-provisional
+titulo: CRE · condenado_no_en_detencion_provisional
+norma: CRE
+declaracion: teorema
+seccion: Arts. 174, 192 y 203: servidores judiciales, Defensoría Pública y rehabilitación
+modulo: FuncionJudicial
+firma: theorem condenado_no_en_detencion_provisional : puedeEstarPrivadoEn .centroDetencionProvisional true = false
+
+Un condenado con sentencia firme no puede estar en un centro de detención provisional.
+@@
+
+@nota cre-funcion-judicial-cuartel-nunca-autorizado
+titulo: CRE · cuartel_nunca_autorizado
+norma: CRE
+declaracion: teorema
+seccion: Arts. 174, 192 y 203: servidores judiciales, Defensoría Pública y rehabilitación
+modulo: FuncionJudicial
+firma: theorem cuartel_nunca_autorizado (c : Bool) : puedeEstarPrivadoEn .cuartelOTro c = false
+
+Ningún cuartel es lugar para privar de libertad a la población civil.
+@@
+
+@nota cre-funcion-judicial-preside-por-ministro
+titulo: CRE Art. 202 · presidePorMinistro
+norma: CRE
+articulo: 202
+declaracion: definicion
+seccion: Art. 202: organismo de rehabilitación social
+modulo: FuncionJudicial
+firma: def presidePorMinistro (esMinistroDesignadoPorLaPresidencia : Bool) : Bool
+
+Art. 202: "La Presidenta o Presidente de la República designará a la ministra o ministro de
+Estado que presidirá el organismo."
+@@
+
+@nota cre-funcion-judicial-cumple-art216
+titulo: CRE Art. 216 · cumpleArt216
+norma: CRE
+articulo: 216
+declaracion: definicion
+seccion: Art. 216: Defensoría del Pueblo
+modulo: FuncionJudicial
+firma: def cumpleArt216 (a : Abogado) (trayectoriaDerechosHumanos : Bool) : Bool
+rel: interpretada_por @(i-40)
+
+Art. 216: para ser Defensora o Defensor del Pueblo "será necesario cumplir con los
+mismos requisitos exigidos para las juezas y jueces de la Corte Nacional de Justicia y
+acreditar amplia trayectoria en la defensa de los derechos humanos". La trayectoria se
+recibe como dato (I-40).
+@@
+
+@nota cre-funcion-judicial-sin-trayectoria-no-basta
+titulo: CRE · sin_trayectoria_no_basta
+norma: CRE
+declaracion: teorema
+seccion: Art. 216: Defensoría del Pueblo
+modulo: FuncionJudicial
+firma: theorem sin_trayectoria_no_basta (a : Abogado) : cumpleArt216 a false = false
+
+Sin trayectoria en derechos humanos no hay candidatura, aunque cumpla los
+requisitos de juez nacional.
+@@
+
+@nota cre-funcion-judicial-defensor-cumple-requisitos-de-juez
+titulo: CRE · defensor_cumple_requisitos_de_juez
+norma: CRE
+declaracion: teorema
+seccion: Art. 216: Defensoría del Pueblo
+modulo: FuncionJudicial
+firma: theorem defensor_cumple_requisitos_de_juez (a : Abogado) (h : cumpleArt216 a true = true) : cumpleArt183 a = true
+
+La Defensoría exige lo mismo que la Corte Nacional, más la trayectoria.
+@@
+
+@nota cre-funcion-judicial-decision-indigena-valida
+titulo: CRE Art. 171 · decisionIndigenaValida
+norma: CRE
+articulo: 171
+declaracion: definicion
+seccion: Art. 171: justicia indígena
+modulo: FuncionJudicial
+firma: def decisionIndigenaValida (dentroDeSuAmbitoTerritorial contrariaALaConstitucionODerechosHumanos : Bool) : Bool
+
+Art. 171: las autoridades indígenas aplicarán "normas y procedimientos propios para la
+solución de sus conflictos internos, y que no sean contrarios a la Constitución y a los derechos
+humanos reconocidos en instrumentos internacionales". Una decisión que los contraría no vale.
+@@
+
+@nota cre-funcion-judicial-sujeta-acontrol-de-constitucionalidad
+titulo: CRE Art. 171 · sujetaAControlDeConstitucionalidad
+norma: CRE
+articulo: 171
+declaracion: definicion
+seccion: Art. 171: justicia indígena
+modulo: FuncionJudicial
+firma: def sujetaAControlDeConstitucionalidad : Bool
+
+Art. 171: "El Estado garantizará que las decisiones de la jurisdicción indígena sean
+respetadas por las instituciones y autoridades públicas. Dichas decisiones estarán sujetas al
+control de constitucionalidad."
+@@
+
+@nota cre-funcion-judicial-juez-responde-por-perjuicio
+titulo: CRE Art. 172 · juezRespondePorPerjuicio
+norma: CRE
+articulo: 172
+declaracion: definicion
+seccion: Arts. 172 y 176: responsabilidad e ingreso de los jueces
+modulo: FuncionJudicial
+firma: def juezRespondePorPerjuicio (retardo negligencia denegacion quebrantamiento perjuicioCausado : Bool) : Bool
+
+Art. 172: "Las juezas y jueces serán responsables por el perjuicio que se cause a las partes
+por retardo, negligencia, denegación de justicia o quebrantamiento de la ley." Basta una de las
+cuatro causas.
+@@
+
+@nota cre-funcion-judicial-debe-aprobar-curso-ypruebas
+titulo: CRE Art. 176 · debeAprobarCursoYPruebas
+norma: CRE
+articulo: 176
+declaracion: definicion
+seccion: Arts. 172 y 176: responsabilidad e ingreso de los jueces
+modulo: FuncionJudicial
+firma: def debeAprobarCursoYPruebas (juezDeLaCorteNacional : Bool) : Bool
+
+Art. 176: "Con excepción de las juezas y jueces de la Corte Nacional de Justicia, las
+servidoras y servidores judiciales deberán aprobar un curso de formación general y especial, y
+pasar pruebas teóricas, prácticas y psicológicas para su ingreso al servicio judicial."
+@@
+
+@nota cre-funcion-judicial-designacion-judicial-valida
+titulo: CRE Art. 176 · designacionJudicialValida
+norma: CRE
+articulo: 176
+declaracion: definicion
+seccion: Arts. 172 y 176: responsabilidad e ingreso de los jueces
+modulo: FuncionJudicial
+firma: def designacionJudicialValida (concurso impugnacion controlSocial : Bool) : Bool
+
+Art. 176: los procedimientos de designación "deberán contemplar un concurso de oposición y
+méritos, impugnación y control social". Los tres a la vez.
+@@
+
+@nota cre-funcion-judicial-clase-de-arbitraje
+titulo: CRE · ClaseDeArbitraje
+norma: CRE
+declaracion: tipo
+seccion: Art. 190: arbitraje y mediación
+modulo: FuncionJudicial
+firma: inductive ClaseDeArbitraje
+
+Clase de arbitraje.
+@@
+
+@nota cre-funcion-judicial-arbitraje-procede
+titulo: CRE Art. 190 · arbitrajeProcede
+norma: CRE
+articulo: 190
+declaracion: definicion
+seccion: Art. 190: arbitraje y mediación
+modulo: FuncionJudicial
+firma: def arbitrajeProcede (materiaTransigible contratacionPublica : Bool) (clase : ClaseDeArbitraje) (pronunciamientoFavorableDeLaProcuraduria : Bool) : Bool
+
+Art. 190: los procedimientos alternativos se aplicarán "en materias en las que por su
+naturaleza se pueda transigir". Y: "En la contratación pública procederá el arbitraje en
+derecho, previo pronunciamiento favorable de la Procuraduría General del Estado".
+@@
+
+@nota cre-funcion-judicial-contratacion-publica-sin-equidad
+titulo: CRE · contratacion_publica_sin_equidad
+norma: CRE
+declaracion: teorema
+seccion: Art. 190: arbitraje y mediación
+modulo: FuncionJudicial
+firma: theorem contratacion_publica_sin_equidad (p : Bool) : arbitrajeProcede true true .enEquidad p = false
+
+En la contratación pública no cabe el arbitraje en equidad.
+@@
+
+@nota cre-funcion-judicial-materia-no-transigible
+titulo: CRE · materia_no_transigible
+norma: CRE
+declaracion: teorema
+seccion: Art. 190: arbitraje y mediación
+modulo: FuncionJudicial
+firma: theorem materia_no_transigible (c : Bool) (k : ClaseDeArbitraje) (p : Bool) : arbitrajeProcede false c k p = false
+
+Lo que no se puede transigir no va a arbitraje.
+@@
+
+@nota cre-funcion-judicial-puede-brindar-defensa-gratuita
+titulo: CRE Art. 193 · puedeBrindarDefensaGratuita
+norma: CRE
+articulo: 193
+declaracion: definicion
+seccion: Arts. 193 y 195: defensa gratuita y Fiscalía
+modulo: FuncionJudicial
+firma: def puedeBrindarDefensaGratuita (facultadDeDerecho acreditadaYEvaluada : Bool) : Bool
+
+Art. 193: las facultades de Derecho mantendrán servicios de defensa gratuita, y "Para que
+otras organizaciones puedan brindar dicho servicio deberán acreditarse y ser evaluadas por parte
+de la Defensoría Pública."
+@@
+
+@nota cre-funcion-judicial-fiscalia-acusa
+titulo: CRE Art. 195 · fiscaliaAcusa
+norma: CRE
+articulo: 195
+declaracion: definicion
+seccion: Arts. 193 y 195: defensa gratuita y Fiscalía
+modulo: FuncionJudicial
+firma: def fiscaliaAcusa (hallaMerito juezCompetente : Bool) : Bool
+
+Art. 195: "De hallar mérito acusará a los presuntos infractores ante el juez competente".
+@@
+
+@nota cre-funcion-judicial-competencia-de-la-defensoria
+titulo: CRE Art. 215 · competenciaDeLaDefensoria
+norma: CRE
+articulo: 215
+declaracion: definicion
+seccion: Art. 215: Defensoría del Pueblo
+modulo: FuncionJudicial
+firma: def competenciaDeLaDefensoria (habitaElEcuador ecuatoriano : Bool) : Bool
+
+Art. 215: la Defensoría tiene como funciones "la protección y tutela de los derechos de los
+habitantes del Ecuador y la defensa de los derechos de las ecuatorianas y ecuatorianos que estén
+fuera del país".
+@@
+
+@nota cre-funcion-judicial-extranjero-residente-protegido
+titulo: CRE · extranjero_residente_protegido
+norma: CRE
+declaracion: teorema
+seccion: Art. 215: Defensoría del Pueblo
+modulo: FuncionJudicial
+firma: theorem extranjero_residente_protegido : competenciaDeLaDefensoria true false = true
+
+Una persona extranjera que vive en el Ecuador está protegida; una que vive fuera, no.
+@@
+
+@nota cre-funcion-judicial-accion-patrocinable
+titulo: CRE Art. 215 · AccionPatrocinable
+norma: CRE
+articulo: 215
+declaracion: tipo
+seccion: Art. 215: Defensoría del Pueblo
+modulo: FuncionJudicial
+firma: inductive AccionPatrocinable
+
+Las acciones que la Defensoría puede patrocinar según el Art. 215, numeral 1.
+@@
+
+@nota cre-funcion-judicial-puede-patrocinar
+titulo: CRE Art. 215 · puedePatrocinar
+norma: CRE
+articulo: 215
+declaracion: definicion
+seccion: Art. 215: Defensoría del Pueblo
+modulo: FuncionJudicial
+firma: def puedePatrocinar : AccionPatrocinable → Bool | .otra => false | _ => true
+
+Art. 215, numeral 1: "El patrocinio, de oficio o a petición de parte, de las acciones de
+protección, hábeas corpus, acceso a la información pública, hábeas data, incumplimiento, acción
+ciudadana y los reclamos por mala calidad o indebida prestación de los servicios públicos o
+privados."
+@@
+
+@nota cre-funcion-judicial-extraordinaria-no-listada
+titulo: CRE Art. 94 · extraordinaria_no_listada
+norma: CRE
+articulo: 94
+declaracion: teorema
+seccion: Art. 215: Defensoría del Pueblo
+modulo: FuncionJudicial
+firma: theorem extraordinaria_no_listada : puedePatrocinar .otra = false
+
+La acción extraordinaria de protección (Art. 94) no está en la lista.
+@@

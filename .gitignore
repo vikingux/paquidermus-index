@@ -1,0 +1,13 @@
+dist/
+/paquidermus
+/paquidermus-vec
+.paquidermus/index.db*
+*.test
+*.out
+deploy/copyparty/accounts.conf
+
+# vendor license keys and customer licenses never go in git
+*.key
+vendor.pub
+license.json
+!internal/**/testdata/*.json

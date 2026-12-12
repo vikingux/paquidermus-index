@@ -1,0 +1,45 @@
+# memoria-server: licensed Paquidermus server (distroless, non-root, read-only root fs).
+#   cp deploy/memoria-server/docker-compose.example.yml docker-compose.yml
+#   mkdir -p license && cp /secure/place/license.json license/   # license.json is never in git
+#   docker compose up -d
+# First tokens (shown once; only their sha256 is stored in the volume):
+#   docker compose run --rm memoria-server token new agent-a --ns alpha --access write
+#   docker compose run --rm memoria-server token new agent-b --ns beta --access write
+# Each token only sees its namespace (/data/alpha, /data/beta). Customer pulls use a
+# read-only registry token (docs/registry.md): docker login ghcr.io -u USER --password-stdin
+services:
+  memoria-server:
+    image: ghcr.io/vikingux/memoria-server:v0.5.1   # or build locally with deploy/memoria-server/Dockerfile
+    restart: unless-stopped
+    environment:
+      PAQUIDERMUS_ROOT: /data
+      PAQUIDERMUS_LICENSE_FILE: /run/paquidermus/license.json
+      # or pass the JSON itself: PAQUIDERMUS_LICENSE: ${PAQUIDERMUS_LICENSE}
+    volumes:
+      - pq-data:/data
+      - ./license:/run/paquidermus:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  # Optional local multilingual tier (MIT open weights, CPU). Text Embeddings Inference is
+  # Apache-2.0 and runs offline after the first model download. Point the namespace
+  # config.lnd (or /data/config.template.lnd) at it:
+  #   rerank: yes
+  #   rerank_url: http://rerank:80
+  #   rerank_model: hindsight-ai/hs-rerank-1
+  # rerank:
+  #   image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.3
+  #   command: ["--model-id", "hindsight-ai/hs-rerank-1", "--auto-truncate"]
+  #   volumes: ["tei-cache:/data"]
+  # hs-embed-1 (384d) needs the vec build (full ./Dockerfile image) to store vectors:
+  # embed:
+  #   image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.3
+  #   command: ["--model-id", "hindsight-ai/hs-embed-1"]
+  #   volumes: ["tei-cache:/data"]
+
+volumes:
+  pq-data:
+  # tei-cache:

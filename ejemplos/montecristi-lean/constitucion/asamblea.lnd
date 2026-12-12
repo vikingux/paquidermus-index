@@ -1,0 +1,750 @@
+# Asamblea Nacional (Constitución, Arts. 118, 119, 121 a 124, 126, 128, 129, 130, 131, 145, 148 y 150)
+Módulo Lean «Asamblea» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-asamblea · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-asamblea
+titulo: Asamblea Nacional (Constitución, Arts. 118, 119, 121 a 124, 126, 128, 129, 130, 131, 145, 148 y 150)
+norma: CRE
+modulo: Asamblea
+declaraciones: 57
+fuente_lean: LeyesEcuador/Constitucion/Asamblea.lean
+
+Cuántos asambleístas elige cada provincia, quién puede ser candidato, cuánto
+dura la directiva, cuántas bancadas pueden formarse, la mayoría para reformar
+el reglamento, el fuero de los asambleístas, y las mayorías y plazos del
+juicio político, la destitución del Presidente y la disolución de la Asamblea.
+@@
+
+@nota cre-asamblea-al-menos
+titulo: CRE · alMenos
+norma: CRE
+declaracion: definicion
+seccion: Mayorías
+modulo: Asamblea
+firma: def alMenos (num den votos miembros : Nat) : Bool
+
+`votos` son al menos la fracción `num / den` de `miembros`. Sin redondeo:
+con 151 miembros, las dos terceras partes son 101 votos, porque 100 no llegan
+a 100,67.
+@@
+
+@nota cre-asamblea-mayoria-absoluta
+titulo: CRE · mayoriaAbsoluta
+norma: CRE
+declaracion: definicion
+seccion: Mayorías
+modulo: Asamblea
+firma: def mayoriaAbsoluta (votos miembros : Nat) : Bool
+
+Mayoría de los integrantes: más de la mitad.
+@@
+
+@nota cre-asamblea-dos-tercios-incluye-tercio
+titulo: CRE · dos_tercios_incluye_tercio
+norma: CRE
+declaracion: teorema
+seccion: Mayorías
+modulo: Asamblea
+firma: theorem dos_tercios_incluye_tercio (votos miembros : Nat) (h : alMenos 2 3 votos miembros = true) : alMenos 1 3 votos miembros = true
+
+Quien reúne las dos terceras partes reúne también la tercera parte.
+@@
+
+@nota cre-asamblea-dos-tercios-es-mayoria
+titulo: CRE · dos_tercios_es_mayoria
+norma: CRE
+declaracion: teorema
+seccion: Mayorías
+modulo: Asamblea
+firma: theorem dos_tercios_es_mayoria (votos miembros : Nat) (hm : 0 < miembros) (h : alMenos 2 3 votos miembros = true) : mayoriaAbsoluta votos miembros = true
+
+Las dos terceras partes de una Asamblea con integrantes son mayoría.
+@@
+
+@nota cre-asamblea-anios-periodo-asamblea
+titulo: CRE Art. 118 · aniosPeriodoAsamblea
+norma: CRE
+articulo: 118
+declaracion: definicion
+seccion: Art. 118: integración de la Asamblea
+modulo: Asamblea
+firma: def aniosPeriodoAsamblea : Nat
+
+Art. 118: "La Función Legislativa se ejerce por la Asamblea Nacional, que
+se integrará por asambleístas elegidos para un periodo de cuatro años."
+@@
+
+@nota cre-asamblea-periodos-iguales
+titulo: CRE Art. 144 · periodos_iguales
+norma: CRE
+articulo: 144
+declaracion: teorema
+seccion: Art. 118: integración de la Asamblea
+modulo: Asamblea
+firma: theorem periodos_iguales : aniosPeriodoAsamblea = aniosPeriodo
+
+La Asamblea y la Presidencia (Art. 144) duran lo mismo.
+@@
+
+@nota cre-asamblea-asambleistas-nacionales
+titulo: CRE Art. 118 · asambleistasNacionales
+norma: CRE
+articulo: 118
+declaracion: definicion
+seccion: Art. 118: integración de la Asamblea
+modulo: Asamblea
+firma: def asambleistasNacionales : Nat
+
+Art. 118, numeral 1: "Quince asambleístas elegidos en circunscripción
+nacional."
+@@
+
+@nota cre-asamblea-asambleistas-provinciales
+titulo: CRE Art. 118 · asambleistasProvinciales
+norma: CRE
+articulo: 118
+declaracion: definicion
+seccion: Art. 118: integración de la Asamblea
+modulo: Asamblea
+firma: def asambleistasProvinciales (habitantes : Nat) : Nat
+rel: interpretada_por @(i-16)
+
+Art. 118, numeral 2:
+
+> Dos asambleístas elegidos por cada provincia, y uno más por cada doscientos
+> mil habitantes o fracción que supere los ciento cincuenta mil, de acuerdo al
+> último censo nacional de la población.
+
+La fracción es lo que sobra después de contar los grupos completos de
+doscientos mil (I-16).
+@@
+
+@nota cre-asamblea-al-menos-dos
+titulo: CRE · al_menos_dos
+norma: CRE
+declaracion: teorema
+seccion: Art. 118: integración de la Asamblea
+modulo: Asamblea
+firma: theorem al_menos_dos (habitantes : Nat) : 2 ≤ asambleistasProvinciales habitantes
+
+Toda provincia elige al menos dos asambleístas.
+@@
+
+@nota cre-asamblea-mas-habitantes-mas-escanos
+titulo: CRE · mas_habitantes_mas_escanos
+norma: CRE
+declaracion: teorema
+seccion: Art. 118: integración de la Asamblea
+modulo: Asamblea
+firma: theorem mas_habitantes_mas_escanos (a b : Nat) (h : a ≤ b) : asambleistasProvinciales a ≤ asambleistasProvinciales b
+
+Una provincia con más habitantes nunca elige menos asambleístas.
+@@
+
+@nota cre-asamblea-integrantes-art118
+titulo: CRE · integrantesArt118
+norma: CRE
+declaracion: definicion
+seccion: Art. 118: integración de la Asamblea
+modulo: Asamblea
+firma: def integrantesArt118 (poblaciones : List Nat) : Nat
+
+Asambleístas nacionales y provinciales, para una lista con la población
+de cada provincia. No incluye a los de regiones, distritos metropolitanos y
+el exterior, que el numeral 3 deja a la ley.
+@@
+
+@nota cre-asamblea-integrantes-minimos
+titulo: CRE · integrantes_minimos
+norma: CRE
+declaracion: teorema
+seccion: Art. 118: integración de la Asamblea
+modulo: Asamblea
+firma: theorem integrantes_minimos (poblaciones : List Nat) : asambleistasNacionales + 2 * poblaciones.length ≤ integrantesArt118 poblaciones
+
+Con `n` provincias hay al menos `15 + 2n` asambleístas.
+@@
+
+@nota cre-asamblea-candidatura-asamblea
+titulo: CRE Art. 119 · CandidaturaAsamblea
+norma: CRE
+articulo: 119
+declaracion: tipo
+seccion: Art. 119: candidaturas a la Asamblea
+modulo: Asamblea
+firma: structure CandidaturaAsamblea
+
+Lo que el Art. 119 necesita saber de una candidatura.
+@@
+
+@nota cre-asamblea-cumple-art119
+titulo: CRE Art. 119 · cumpleArt119
+norma: CRE
+articulo: 119
+declaracion: definicion
+seccion: Art. 119: candidaturas a la Asamblea
+modulo: Asamblea
+firma: def cumpleArt119 (c : CandidaturaAsamblea) : Bool
+
+Art. 119: "Para ser asambleísta se requerirá tener nacionalidad
+ecuatoriana, haber cumplido dieciocho años de edad al momento de la
+inscripción de la candidatura y estar en goce de los derechos políticos."
+@@
+
+@nota cre-asamblea-presidenciable-cumple-119
+titulo: CRE Art. 142 · presidenciable_cumple_119
+norma: CRE
+articulo: 142
+declaracion: teorema
+seccion: Art. 119: candidaturas a la Asamblea
+modulo: Asamblea
+firma: theorem presidenciable_cumple_119 (c : Candidatura) (h : cumpleArt142 c = true) : cumpleArt119 { nacionalidadEcuatoriana
+
+Quien cumple los requisitos para la Presidencia (Art. 142) cumple los de
+la Asamblea: ser ecuatoriano por nacimiento da la nacionalidad, y 35 años
+son más de 18.
+@@
+
+@nota cre-asamblea-anios-directiva-asamblea
+titulo: CRE Art. 121 · aniosDirectivaAsamblea
+norma: CRE
+articulo: 121
+declaracion: definicion
+seccion: Arts. 121 a 124: directiva, sesiones y bancadas
+modulo: Asamblea
+firma: def aniosDirectivaAsamblea : Nat
+
+Art. 121: la Asamblea elige a su directiva "para un período de dos años, y
+podrán ser reelegidos".
+@@
+
+@nota cre-asamblea-directiva-dos-veces-por-periodo
+titulo: CRE · directiva_dos_veces_por_periodo
+norma: CRE
+declaracion: teorema
+seccion: Arts. 121 a 124: directiva, sesiones y bancadas
+modulo: Asamblea
+firma: theorem directiva_dos_veces_por_periodo : aniosPeriodoAsamblea = 2 * aniosDirectivaAsamblea
+
+La directiva dura la mitad del período de la Asamblea: en cada período hay
+dos elecciones de directiva.
+@@
+
+@nota cre-asamblea-miembros-directiva
+titulo: CRE Art. 122 · miembrosDirectiva
+norma: CRE
+articulo: 122
+declaracion: definicion
+seccion: Arts. 121 a 124: directiva, sesiones y bancadas
+modulo: Asamblea
+firma: def miembrosDirectiva : Nat
+
+Art. 122: el órgano de administración legislativa se integra "por quienes
+ocupen la Presidencia y las dos Vicepresidencias, y por cuatro vocales elegidos
+por la Asamblea Nacional de entre asambleístas pertenecientes a diferentes
+bancadas legislativas".
+@@
+
+@nota cre-asamblea-puede-llenar-vocales
+titulo: CRE · puedeLlenarVocales
+norma: CRE
+declaracion: definicion
+seccion: Arts. 121 a 124: directiva, sesiones y bancadas
+modulo: Asamblea
+firma: def puedeLlenarVocales (bancadas : Nat) : Bool
+rel: interpretada_por @(i-25)
+
+Los cuatro vocales salen de bancadas distintas, así que hacen falta cuatro
+bancadas. El texto no dice qué pasa con menos (I-25).
+@@
+
+@nota cre-asamblea-dias-de-receso-anual
+titulo: CRE Art. 123 · diasDeRecesoAnual
+norma: CRE
+articulo: 123
+declaracion: definicion
+seccion: Arts. 121 a 124: directiva, sesiones y bancadas
+modulo: Asamblea
+firma: def diasDeRecesoAnual : Nat
+
+Art. 123: "dos recesos al año de quince días cada uno".
+@@
+
+@nota cre-asamblea-sesiones-ordinarias-minimas
+titulo: CRE · sesiones_ordinarias_minimas
+norma: CRE
+declaracion: teorema
+seccion: Arts. 121 a 124: directiva, sesiones y bancadas
+modulo: Asamblea
+firma: theorem sesiones_ordinarias_minimas : 365 - diasDeRecesoAnual = 335
+
+Lo que queda del año para sesiones ordinarias, sin contar años bisiestos.
+@@
+
+@nota cre-asamblea-peticion-convoca
+titulo: CRE Art. 123 · peticionConvoca
+norma: CRE
+articulo: 123
+declaracion: definicion
+seccion: Arts. 121 a 124: directiva, sesiones y bancadas
+modulo: Asamblea
+firma: def peticionConvoca (firmantes miembros : Nat) (presidenteRepublica : Bool) : Bool
+
+Art. 123: los periodos extraordinarios los convoca la Presidencia "a petición
+de la mayoría de los miembros de la Asamblea o de la Presidenta o Presidente de
+la República". La mayoría absoluta basta por sí sola.
+@@
+
+@nota cre-asamblea-puede-formar-bancada
+titulo: CRE Art. 124 · puedeFormarBancada
+norma: CRE
+articulo: 124
+declaracion: definicion
+seccion: Arts. 121 a 124: directiva, sesiones y bancadas
+modulo: Asamblea
+firma: def puedeFormarBancada (asambleistas miembros : Nat) : Bool
+
+Art. 124: "Los partidos o movimientos políticos que cuenten con un número de
+asambleístas que represente al menos el diez por ciento de los miembros de la
+Asamblea Nacional podrán formar una bancada legislativa."
+@@
+
+@nota cre-asamblea-bancadas-a-lo-sumo-diez
+titulo: CRE · bancadas_a_lo_sumo_diez
+norma: CRE
+declaracion: teorema
+seccion: Arts. 121 a 124: directiva, sesiones y bancadas
+modulo: Asamblea
+firma: theorem bancadas_a_lo_sumo_diez (miembros : Nat) (hm : 0 < miembros) (bancadas : List Nat) (hmin : ∀ s ∈ bancadas, puedeFormarBancada s miembros = true) (hsuma…
+
+Bancadas distintas, cada una con al menos el diez por ciento de los
+integrantes, no pueden ser más de diez: entre todas no pasan del total.
+@@
+
+@nota cre-asamblea-puede-solicitar-juicio
+titulo: CRE Art. 129 · puedeSolicitarJuicio
+norma: CRE
+articulo: 129
+declaracion: definicion
+seccion: Arts. 129, 130 y 148: juicio político, destitución y disolución
+modulo: Asamblea
+firma: def puedeSolicitarJuicio (firmantes miembros : Nat) : Bool
+
+Art. 129: el juicio político se pide "a solicitud de al menos una tercera
+parte de sus miembros".
+@@
+
+@nota cre-asamblea-censura
+titulo: CRE Art. 129 · censura
+norma: CRE
+articulo: 129
+declaracion: definicion
+seccion: Arts. 129, 130 y 148: juicio político, destitución y disolución
+modulo: Asamblea
+firma: def censura (votos miembros : Nat) : Bool
+
+Art. 129: "Para proceder a la censura y destitución se requerirá el voto
+favorable de las dos terceras partes de los miembros de la Asamblea
+Nacional."
+@@
+
+@nota cre-asamblea-censura-alcanza-solicitud
+titulo: CRE · censura_alcanza_solicitud
+norma: CRE
+declaracion: teorema
+seccion: Arts. 129, 130 y 148: juicio político, destitución y disolución
+modulo: Asamblea
+firma: theorem censura_alcanza_solicitud (votos miembros : Nat) (h : censura votos miembros = true) : puedeSolicitarJuicio votos miembros = true
+
+Los votos que alcanzan para censurar alcanzan para haber pedido el
+juicio.
+@@
+
+@nota cre-asamblea-dentro-de-plazo
+titulo: CRE Art. 130 · dentroDePlazo
+norma: CRE
+articulo: 130
+declaracion: definicion
+seccion: Arts. 129, 130 y 148: juicio político, destitución y disolución
+modulo: Asamblea
+firma: def dentroDePlazo (anio : Nat) (yaUsada : Bool) : Bool
+
+Arts. 130 y 148: la destitución del Presidente por la Asamblea y la
+disolución de la Asamblea por el Presidente se pueden usar "por una sola
+vez" y solo en los tres primeros años del período. `anio` es el año del
+período en curso, contado desde 1.
+@@
+
+@nota cre-asamblea-puede-destituir
+titulo: CRE Art. 130 · puedeDestituir
+norma: CRE
+articulo: 130
+declaracion: definicion
+seccion: Arts. 129, 130 y 148: juicio político, destitución y disolución
+modulo: Asamblea
+firma: def puedeDestituir (votos miembros anio : Nat) (yaUsada : Bool) : Bool
+
+Art. 130: destituir al Presidente requiere "el voto favorable de las dos
+terceras partes de los miembros" y que la facultad no se haya usado en el
+período, en sus tres primeros años.
+@@
+
+@nota cre-asamblea-puede-disolver
+titulo: CRE Art. 148 · puedeDisolver
+norma: CRE
+articulo: 148
+declaracion: definicion
+seccion: Arts. 129, 130 y 148: juicio político, destitución y disolución
+modulo: Asamblea
+firma: def puedeDisolver (anio : Nat) (yaUsada : Bool) : Bool
+
+Art. 148: "Esta facultad podrá ser ejercida por una sola vez en los tres
+primeros años de su mandato."
+@@
+
+@nota cre-asamblea-sin-muerte-cruzada-ultimo-anio
+titulo: CRE · sin_muerte_cruzada_ultimo_anio
+norma: CRE
+declaracion: teorema
+seccion: Arts. 129, 130 y 148: juicio político, destitución y disolución
+modulo: Asamblea
+firma: theorem sin_muerte_cruzada_ultimo_anio (votos miembros : Nat) (usada : Bool) : puedeDestituir votos miembros aniosPeriodoAsamblea usada = false ∧ puedeDisolver…
+
+En el último año del período nadie puede usar la "muerte cruzada".
+@@
+
+@nota cre-asamblea-una-sola-vez
+titulo: CRE · una_sola_vez
+norma: CRE
+declaracion: teorema
+seccion: Arts. 129, 130 y 148: juicio político, destitución y disolución
+modulo: Asamblea
+firma: theorem una_sola_vez (votos miembros anio : Nat) : puedeDestituir votos miembros anio true = false ∧ puedeDisolver anio true = false
+
+Ninguna de las dos facultades se usa dos veces en el mismo período.
+@@
+
+@nota cre-asamblea-reforma-reglamento
+titulo: CRE Art. 126 · reformaReglamento
+norma: CRE
+articulo: 126
+declaracion: definicion
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: def reformaReglamento (votos miembros : Nat) : Bool
+
+Art. 126: para reformar o codificar la ley que rige a la Asamblea "se
+requerirá la mayoría absoluta de los miembros de la Asamblea".
+@@
+
+@nota cre-asamblea-dos-tercios-reforman-reglamento
+titulo: CRE · dos_tercios_reforman_reglamento
+norma: CRE
+declaracion: teorema
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: theorem dos_tercios_reforman_reglamento (votos miembros : Nat) (hm : 0 < miembros) (h : alMenos 2 3 votos miembros = true) : reformaReglamento votos miembros =…
+
+Dos tercios son más que la mitad: con ellos también se reforma el
+reglamento.
+@@
+
+@nota cre-asamblea-plazo-autorizacion-fuero
+titulo: CRE Art. 128 · plazoAutorizacionFuero
+norma: CRE
+articulo: 128
+declaracion: definicion
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: def plazoAutorizacionFuero : Nat
+
+Art. 128: "Si la solicitud de la jueza o juez competente en la que pide la
+autorización para el enjuiciamiento no se contesta en el plazo de treinta días,
+se entenderá concedida."
+@@
+
+@nota cre-asamblea-autorizacion-tacita
+titulo: CRE Art. 128 · autorizacionTacita
+norma: CRE
+articulo: 128
+declaracion: definicion
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: def autorizacionTacita (diasTranscurridos diasDeReceso : Nat) : Bool
+
+Art. 128: "Durante los periodos de receso se suspenderá el decurso del plazo
+mencionado." `diasTranscurridos` cuenta desde la solicitud y `diasDeReceso` son
+los que cayeron en receso.
+@@
+
+@nota cre-asamblea-receso-no-cuenta
+titulo: CRE · receso_no_cuenta
+norma: CRE
+declaracion: teorema
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: theorem receso_no_cuenta (dias receso : Nat) : autorizacionTacita (dias + receso) receso = autorizacionTacita dias 0
+
+Un día de receso no cuenta para el plazo: sea cual sea la cantidad de días
+en receso, el resultado es el que daría el plazo sin ellos.
+@@
+
+@nota cre-asamblea-puede-privar-de-libertad
+titulo: CRE Art. 128 · puedePrivarDeLibertad
+norma: CRE
+articulo: 128
+declaracion: definicion
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: def puedePrivarDeLibertad (flagrante sentenciaEjecutoriada : Bool) : Bool
+
+Art. 128: "Solo se les podrá privar de libertad en caso de delito flagrante
+o sentencia ejecutoriada."
+@@
+
+@nota cre-asamblea-puede-iniciar-causa
+titulo: CRE Art. 128 · puedeIniciarCausa
+norma: CRE
+articulo: 128
+declaracion: definicion
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: def puedeIniciarCausa (relacionadaConElCargo autorizada : Bool) : Bool
+
+Art. 128: para iniciar causa penal se "requerirá autorización previa de la
+Asamblea Nacional, excepto en los casos que no se encuentren relacionados con el
+ejercicio de sus funciones".
+@@
+
+@nota cre-asamblea-cargo-juicio
+titulo: CRE Art. 131 · CargoJuicio
+norma: CRE
+articulo: 131
+declaracion: tipo
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: inductive CargoJuicio
+
+Art. 131: las autoridades que puede juzgar la Asamblea.
+@@
+
+@nota cre-asamblea-votos-para-censurar
+titulo: CRE Art. 131 · votosParaCensurar
+norma: CRE
+articulo: 131
+declaracion: definicion
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: def votosParaCensurar : CargoJuicio → Nat → Nat → Bool | .otro, votos, miembros => mayoriaAbsoluta votos miembros | _, votos, miembros => alMenos 2 3 votos mie…
+
+Art. 131: "Para proceder a su censura y destitución se requerirá el voto
+favorable de la mayoría absoluta de los miembros de la Asamblea Nacional, con
+excepción de las ministras o ministros de Estado y los miembros de la Función
+Electoral y del Consejo de la Judicatura, en cuyo caso se requerirá las dos
+terceras partes."
+@@
+
+@nota cre-asamblea-puede-solicitar-juicio-autoridad
+titulo: CRE Art. 131 · puedeSolicitarJuicioAutoridad
+norma: CRE
+articulo: 131
+declaracion: definicion
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: def puedeSolicitarJuicioAutoridad (firmantes miembros : Nat) : Bool
+
+Art. 131: el juicio se pide "a solicitud de al menos una cuarta parte de sus
+miembros".
+@@
+
+@nota cre-asamblea-juzgable-por-cese
+titulo: CRE Art. 131 · juzgablePorCese
+norma: CRE
+articulo: 131
+declaracion: definicion
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: def juzgablePorCese (enElCargo : Bool) (diasDesdeQueCesa : Nat) : Bool
+rel: interpretada_por @(i-02)
+
+Art. 131: el juicio cabe "durante el ejercicio de su cargo y hasta un año
+después de terminado". Un año son 365 días (I-02).
+@@
+
+@nota cre-asamblea-ministro-mas-exigente
+titulo: CRE · ministro_mas_exigente
+norma: CRE
+declaracion: teorema
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: theorem ministro_mas_exigente (votos miembros : Nat) (hm : 0 < miembros) (h : votosParaCensurar .ministro votos miembros = true) : votosParaCensurar .otro voto…
+
+Censurar a un ministro exige más que censurar a cualquier otra autoridad
+del artículo: lo que alcanza para el ministro alcanza también para el resto.
+@@
+
+@nota cre-asamblea-censura-alcanza-solicitud-autoridad
+titulo: CRE · censura_alcanza_solicitud_autoridad
+norma: CRE
+declaracion: teorema
+seccion: Arts. 126, 128 y 131: reglamento, fuero y juicio político de otras autoridades
+modulo: Asamblea
+firma: theorem censura_alcanza_solicitud_autoridad (c : CargoJuicio) (votos miembros : Nat) (h : votosParaCensurar c votos miembros = true) : puedeSolicitarJuicioAuto…
+
+Quien reúne los votos para censurar reúne también una cuarta parte para
+pedir el juicio, en cualquier caso del artículo.
+@@
+
+@nota cre-asamblea-causa-vacante
+titulo: CRE Art. 145 · CausaVacante
+norma: CRE
+articulo: 145
+declaracion: tipo
+seccion: Arts. 145 y 150: vacantes de la Presidencia y de la Vicepresidencia
+modulo: Asamblea
+firma: inductive CausaVacante
+
+Art. 145: las causas por las que la Presidencia queda vacante.
+@@
+
+@nota cre-asamblea-requiere-dos-tercios
+titulo: CRE Art. 145.4 · requiereDosTercios
+norma: CRE
+articulo: 145
+numeral: 4
+declaracion: definicion
+seccion: Arts. 145 y 150: vacantes de la Presidencia y de la Vicepresidencia
+modulo: Asamblea
+firma: def requiereDosTercios : CausaVacante → Bool | .incapacidad => true | .abandono => true | .destitucion => true
+
+Art. 145, numerales 4 y 5: la incapacidad y el abandono se declaran "con los
+votos de las dos terceras partes de sus integrantes". La destitución remite al
+Art. 130, que también exige dos tercios.
+@@
+
+@nota cre-asamblea-declaracion-valida
+titulo: CRE · declaracionValida
+norma: CRE
+declaracion: definicion
+seccion: Arts. 145 y 150: vacantes de la Presidencia y de la Vicepresidencia
+modulo: Asamblea
+firma: def declaracionValida (c : CausaVacante) (votos miembros : Nat) : Bool
+rel: interpretada_por @(i-28)
+
+Una declaración de vacante es válida si, cuando la causa lo exige, reúne dos
+tercios. La renuncia no fija mayoría (I-28).
+@@
+
+@nota cre-asamblea-dos-tercios-basta-para-vacante
+titulo: CRE · dos_tercios_basta_para_vacante
+norma: CRE
+declaracion: teorema
+seccion: Arts. 145 y 150: vacantes de la Presidencia y de la Vicepresidencia
+modulo: Asamblea
+firma: theorem dos_tercios_basta_para_vacante (c : CausaVacante) (votos miembros : Nat) (h : alMenos 2 3 votos miembros = true) : declaracionValida c votos miembros =…
+
+Dos tercios bastan para cualquier causa que exige dos tercios.
+@@
+
+@nota cre-asamblea-elige-vicepresidencia-por-voto
+titulo: CRE Art. 150 · eligeVicepresidenciaPorVoto
+norma: CRE
+articulo: 150
+declaracion: definicion
+seccion: Arts. 145 y 150: vacantes de la Presidencia y de la Vicepresidencia
+modulo: Asamblea
+firma: def eligeVicepresidenciaPorVoto (votos miembros : Nat) : Bool
+
+Art. 150: "En caso de falta definitiva de la Vicepresidenta o Vicepresidente de
+la República, la Asamblea Nacional, con el voto conforme de la mayoría de sus
+integrantes, elegirá su reemplazo de una terna presentada por la Presidencia".
+@@
+
+@nota cre-asamblea-plazo-terna
+titulo: CRE Art. 150 · plazoTerna
+norma: CRE
+articulo: 150
+declaracion: definicion
+seccion: Arts. 145 y 150: vacantes de la Presidencia y de la Vicepresidencia
+modulo: Asamblea
+firma: def plazoTerna : Nat
+
+Art. 150: "Si la Asamblea Nacional omite pronunciarse en el plazo de treinta
+días de notificada la petición, se entenderá elegida la primera persona que
+conforme la terna."
+@@
+
+@nota cre-asamblea-elegida-primera-por-silencio
+titulo: CRE · elegidaPrimeraPorSilencio
+norma: CRE
+declaracion: definicion
+seccion: Arts. 145 y 150: vacantes de la Presidencia y de la Vicepresidencia
+modulo: Asamblea
+firma: def elegidaPrimeraPorSilencio (dias : Nat) (huboVotacion : Bool) : Bool
+
+La primera persona de la terna queda elegida por silencio: no hubo votación
+y pasaron más de treinta días desde la notificación.
+@@
+
+@nota cre-asamblea-sin-silencio-antes-del-plazo
+titulo: CRE · sin_silencio_antes_del_plazo
+norma: CRE
+declaracion: teorema
+seccion: Arts. 145 y 150: vacantes de la Presidencia y de la Vicepresidencia
+modulo: Asamblea
+firma: theorem sin_silencio_antes_del_plazo (dias : Nat) (h : dias ≤ 30) (hv : Bool) : elegidaPrimeraPorSilencio dias hv = false
+
+Antes de treinta días el silencio no elige a nadie.
+@@
+
+@nota cre-asamblea-votacion-impide-silencio
+titulo: CRE · votacion_impide_silencio
+norma: CRE
+declaracion: teorema
+seccion: Arts. 145 y 150: vacantes de la Presidencia y de la Vicepresidencia
+modulo: Asamblea
+firma: theorem votacion_impide_silencio (dias : Nat) : elegidaPrimeraPorSilencio dias true = false
+
+Si la Asamblea votó, el silencio no cuenta: la elección es la de la votación.
+@@
+
+@nota cre-asamblea-perdio-calidad-asambleista
+titulo: CRE Art. 127 · perdioCalidadAsambleista
+norma: CRE
+articulo: 127
+declaracion: definicion
+seccion: Art. 127: prohibiciones a asambleístas
+modulo: Asamblea
+firma: def perdioCalidadAsambleista (otraFuncionNoDocente recursosPGE gestionaNombramientos dietasAjenas nombramientoRemunerado directorioEstatal contratoSectorPublic…
+
+Art. 127: los asambleístas "no podrán" desempeñar otra función pública o privada (salvo la
+docencia universitaria si el horario lo permite), ofrecer o administrar recursos del Presupuesto
+General del Estado, gestionar nombramientos, percibir dietas ajenas, aceptar nombramientos
+remunerados, integrar directorios estatales o celebrar contratos con el sector público. "Quien
+incumpla alguna de estas prohibiciones perderá la calidad de asambleísta".
+@@
+
+@nota cre-asamblea-sin-prohibicion-conserva-cargo
+titulo: CRE · sin_prohibicion_conserva_cargo
+norma: CRE
+declaracion: teorema
+seccion: Art. 127: prohibiciones a asambleístas
+modulo: Asamblea
+firma: theorem sin_prohibicion_conserva_cargo : perdioCalidadAsambleista false false false false false false false = false
+
+Sin ninguna de las siete prohibiciones el asambleísta conserva el cargo.
+@@
+
+@nota cre-asamblea-contrato-publico-pierde-cargo
+titulo: CRE · contrato_publico_pierde_cargo
+norma: CRE
+declaracion: teorema
+seccion: Art. 127: prohibiciones a asambleístas
+modulo: Asamblea
+firma: theorem contrato_publico_pierde_cargo : perdioCalidadAsambleista false false false false false false true = true
+
+Un contrato con el sector público basta para perder el cargo.
+@@

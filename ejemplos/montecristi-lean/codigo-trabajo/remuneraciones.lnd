@@ -1,0 +1,220 @@
+# Utilidades y remuneraciones adicionales (Código del Trabajo, Arts. 97, 111 y 113)
+Módulo Lean «Remuneraciones» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-ct-remuneraciones · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota ct-remuneraciones
+titulo: Utilidades y remuneraciones adicionales (Código del Trabajo, Arts. 97, 111 y 113)
+norma: CT
+modulo: Remuneraciones
+declaraciones: 16
+fuente_lean: LeyesEcuador/CodigoTrabajo/Remuneraciones.lean
+
+El Art. 97.1 (tope de utilidades en 24 salarios básicos) no se formaliza: la
+Corte Constitucional lo declaró inconstitucional en la sentencia
+002-18-SIN-CC (R.O. Edición Constitucional 40, 6-IV-2018).
+@@
+
+@nota ct-remuneraciones-participacion-total
+titulo: CT Art. 97 · participacionTotal
+norma: CT
+articulo: 97
+declaracion: definicion
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: def participacionTotal (utilidadLiquida : Centavos) : Centavos
+
+Art. 97: "El empleador o empresa reconocerá en beneficio de sus
+trabajadores el quince por ciento (15%) de las utilidades líquidas."
+@@
+
+@nota ct-remuneraciones-fondo-diez
+titulo: CT · fondoDiez
+norma: CT
+declaracion: definicion
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: def fondoDiez (utilidadLiquida : Centavos) : Centavos
+
+La parte del 10 %, que "se dividirá para los trabajadores de la empresa,
+sin consideración a las remuneraciones recibidas por cada uno de ellos".
+@@
+
+@nota ct-remuneraciones-fondo-cinco
+titulo: CT · fondoCinco
+norma: CT
+declaracion: definicion
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: def fondoCinco (utilidadLiquida : Centavos) : Centavos
+
+La parte del 5 %, que se entrega "en proporción a sus cargas
+familiares".
+@@
+
+@nota ct-remuneraciones-fondos-redondeo
+titulo: CT · fondos_redondeo
+norma: CT
+declaracion: teorema
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: theorem fondos_redondeo (u : Centavos) : fondoDiez u + fondoCinco u ≤ participacionTotal u ∧ participacionTotal u ≤ fondoDiez u + fondoCinco u + 1
+
+Al redondear al centavo, el 10 % y el 5 % pueden sumar un centavo menos
+que el 15 %, nunca más.
+@@
+
+@nota ct-remuneraciones-beneficiario
+titulo: CT Art. 97 · Beneficiario
+norma: CT
+articulo: 97
+declaracion: tipo
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: structure Beneficiario
+
+Lo que el Art. 97 necesita saber de cada trabajador.
+@@
+
+@nota ct-remuneraciones-reparto-diez
+titulo: CT · repartoDiez
+norma: CT
+declaracion: definicion
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: def repartoDiez (u : Centavos) (ts : List Beneficiario) : List Centavos
+rel: interpretada_por @(i-11)
+
+Reparto del 10 %, en proporción a los días trabajados (I-11).
+@@
+
+@nota ct-remuneraciones-reparto-cinco
+titulo: CT · repartoCinco
+norma: CT
+declaracion: definicion
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: def repartoCinco (u : Centavos) (ts : List Beneficiario) : List Centavos
+rel: interpretada_por @(i-12)
+
+Reparto del 5 %, en proporción a días trabajados por cargas. Si nadie
+tiene cargas, se reparte como el 10 % (I-12).
+@@
+
+@nota ct-remuneraciones-reparto-no-excede
+titulo: CT · reparto_no_excede
+norma: CT
+declaracion: teorema
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: theorem reparto_no_excede (u : Centavos) (ts : List Beneficiario) : (repartoDiez u ts).sum + (repartoCinco u ts).sum ≤ participacionTotal u
+
+Los dos repartos juntos nunca entregan más que el 15 %.
+@@
+
+@nota ct-remuneraciones-participacion-empresa
+titulo: CT Art. 328 · participacionEmpresa
+norma: CT
+articulo: 328
+declaracion: definicion
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: def participacionEmpresa (sectorPrivado estadoMayoritario : Bool) (utilidadLiquida : Centavos) : Centavos
+rel: conforme_a @(cre-trabajo-remuneracion-embargable)
+
+Participación que debe repartir una empresa, con el límite del Art. 328
+de la Constitución.
+@@
+
+@nota ct-remuneraciones-sin-utilidades-estado-mayoritario
+titulo: CT Art. 328 · sin_utilidades_estado_mayoritario
+norma: CT
+articulo: 328
+declaracion: teorema
+seccion: Art. 97: participación en utilidades
+modulo: Remuneraciones
+firma: theorem sin_utilidades_estado_mayoritario (sectorPrivado : Bool) (u : Centavos) : participacionEmpresa sectorPrivado true u = 0
+
+Art. 328: "En las empresas en las cuales el Estado tenga participación
+mayoritaria, no habrá pago de utilidades."
+@@
+
+@nota ct-remuneraciones-decimo-tercero-mensual
+titulo: CT Art. 111 · decimoTerceroMensual
+norma: CT
+articulo: 111
+declaracion: definicion
+seccion: Art. 111: décima tercera remuneración
+modulo: Remuneraciones
+firma: def decimoTerceroMensual (remuneracionMes : Centavos) : Centavos
+
+Art. 111: "Los trabajadores tienen derecho a que sus empleadores les
+paguen mensualmente, la parte proporcional a la doceava parte de las
+remuneraciones que perciban durante el año calendario."
+@@
+
+@nota ct-remuneraciones-decimo-tercero-acumulado
+titulo: CT Art. 111 · decimoTerceroAcumulado
+norma: CT
+articulo: 111
+declaracion: definicion
+seccion: Art. 111: décima tercera remuneración
+modulo: Remuneraciones
+firma: def decimoTerceroAcumulado (remuneraciones : List Centavos) : Centavos
+rel: interpretada_por @(i-13)
+
+Art. 111: "A pedido escrito de la trabajadora o el trabajador, este
+valor podrá recibirse de forma acumulada, hasta el veinte y cuatro de
+diciembre de cada año." `remuneraciones` son las del período de cálculo
+(I-13).
+@@
+
+@nota ct-remuneraciones-mensual-le-acumulado
+titulo: CT · mensual_le_acumulado
+norma: CT
+declaracion: teorema
+seccion: Art. 111: décima tercera remuneración
+modulo: Remuneraciones
+firma: theorem mensual_le_acumulado (remuneraciones : List Centavos) : (remuneraciones.map decimoTerceroMensual).sum ≤ decimoTerceroAcumulado remuneraciones
+
+Por redondeo, cobrar mes a mes nunca da más que cobrar acumulado.
+@@
+
+@nota ct-remuneraciones-decimo-cuarto
+titulo: CT Art. 113 · decimoCuarto
+norma: CT
+articulo: 113
+declaracion: definicion
+seccion: Art. 113: décima cuarta remuneración
+modulo: Remuneraciones
+firma: def decimoCuarto (salarioBasico : Centavos) (diasTrabajados : Nat) : Centavos
+rel: interpretada_por @(i-14)
+
+Art. 113: "una bonificación mensual equivalente a la doceava parte de la
+remuneración básica mínima unificada para los trabajadores en general",
+acumulada por los días trabajados en un año de 360 días (I-14).
+@@
+
+@nota ct-remuneraciones-decimo-cuarto-anio-completo
+titulo: CT · decimoCuarto_anio_completo
+norma: CT
+declaracion: teorema
+seccion: Art. 113: décima cuarta remuneración
+modulo: Remuneraciones
+firma: theorem decimoCuarto_anio_completo (sbu : Centavos) : decimoCuarto sbu 360 = sbu
+
+Un año completo de trabajo da exactamente un salario básico.
+@@
+
+@nota ct-remuneraciones-decimo-cuarto-le
+titulo: CT · decimoCuarto_le
+norma: CT
+declaracion: teorema
+seccion: Art. 113: décima cuarta remuneración
+modulo: Remuneraciones
+firma: theorem decimoCuarto_le (sbu : Centavos) {dias : Nat} (h : dias ≤ 360) : decimoCuarto sbu dias ≤ sbu
+
+Nunca se paga más de un salario básico por año.
+@@

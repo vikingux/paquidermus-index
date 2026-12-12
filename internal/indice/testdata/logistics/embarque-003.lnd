@@ -1,0 +1,59 @@
+# Embarque 003 (sintetico)
+Datos sinteticos en espanol: los alias del pack resuelven a los nombres canonicos en ingles.
+
+// perfil: lnd-1.1 · ámbito: demo/logistica · id: embarque-003
+
+---
+
+@embarque shp-003
+titulo: Repuestos, Puerto A a Puerto B
+origen: Puerto A
+destino: Puerto B
+naviera: Transportista X
+transporte: maritimo
+incoterm: DAP Bodega D
+etd: 2026-11-10
+eta: 2026-12-15
+contenedores: cnt-004
+estado: pendiente
+@@
+
+@contenedor cnt-004
+titulo: Contenedor de shp-003
+numero: XXXU0000004
+tamano: 20GP
+precinto: S-1004
+embarque: shp-003
+@@
+
+@aduana adu-003
+titulo: Importacion de shp-003
+embarque: shp-003
+regimen: importacion
+declaracion: DECL-0003
+agente: Agente Z
+fecha: 2026-12-16
+estado: pendiente
+@@
+
+@hito hit-002
+titulo: Salida del puerto
+embarque: shp-003
+evento: departed
+fecha: 2026-11-10
+ubicacion: Puerto A
+@@
+
+@hito hit-001
+titulo: Reserva confirmada
+embarque: shp-003
+evento: booked
+fecha: 2026-11-03
+ubicacion: Bodega D
+@@
+
+@timeline cro-003
+titulo: Cronologia de shp-003
+evento: 2026-11-12 — Transbordo en Puerto C
+rel: traces @(shp-003)
+@@

@@ -1,0 +1,768 @@
+# Interpretaciones del proyecto
+Decisiones I-xx que el texto de la ley deja abiertas (docs/interpretaciones.md).
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-interpretaciones · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@decision i-01
+titulo: I-01 · Todas
+norma: Todas
+estado: Convención
+elegida: sí
+
+Porcentajes y repartos se redondean hacia abajo al centavo. La ley no fija regla de redondeo.
+@@
+
+@decision i-02
+titulo: I-02 · CT 185, 188
+norma: CT 185, 188
+estado: Convención
+elegida: sí
+rel: interpreta @(ct-terminacion-desahucio-anios-completos)
+rel: interpreta @(ct-terminacion-anios-art188)
+
+Un año de servicio tiene 365 días.
+@@
+
+@decision i-03
+titulo: I-03 · CRE 424
+norma: CRE 424
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-jerarquia-constitucion-superior)
+
+Un tratado de derechos humanos más favorable prevalece también sobre la Constitución, conforme al inciso segundo del Art. 424 y al Art. 11.3.
+
+Fundamento: Lo dicen el inciso segundo del Art. 424 y el Art. 417, que manda aplicar el principio pro ser humano.
+@@
+
+@decision i-04
+titulo: I-04 · CRE 62
+norma: CRE 62
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-derechos-politicos-voto)
+
+"Mayor de N años" se lee como "ha cumplido N años". Así el voto es obligatorio de 18 a 64 años cumplidos y facultativo de 16 a 17 y desde 65. Leído al pie de la letra, el numeral 1 ("mayores de dieciocho") y el 2 ("entre dieciséis y dieciocho") se cruzan a los 18 años.
+
+Fundamento: Es la única lectura en la que los dos numerales no se superponen.
+@@
+
+@decision i-05
+titulo: I-05 · CRE 62
+norma: CRE 62
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-derechos-politicos-voto)
+
+Las personas privadas de libertad sin sentencia ejecutoriada votan como cualquier persona del numeral 1 (obligatorio, salvo otra causal del numeral 2).
+
+Fundamento: La frase está en el numeral 1, que es el del voto obligatorio, y el numeral 2 no menciona a estas personas.
+@@
+
+@decision i-06
+titulo: I-06 · CRE 144
+norma: CRE 144
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-asamblea-periodos-iguales)
+
+Se cuentan las veces que una persona fue elegida Presidente, incluida la elección para completar un período tras la muerte cruzada (Art. 148).
+
+Fundamento: El Art. 144 limita las veces que alguien es reelecto, no los años que pasa en el cargo.
+@@
+
+@decision i-07
+titulo: I-07 · CT
+norma: CT
+estado: Decidida
+elegida: sí
+
+El Código del Trabajo tiene rango de ley ordinaria. Es una codificación de 2005, anterior a la Constitución de 2008, y varias de sus reformas se hicieron por leyes orgánicas.
+
+Fundamento: No se expidió como ley orgánica ni lleva ese nombre. Que algunas reformas sean orgánicas no cambia el rango del cuerpo entero.
+@@
+
+@decision i-08
+titulo: I-08 · CT 15
+norma: CT 15
+estado: Decidida
+elegida: sí
+rel: interpreta @(ct-contratos-periodo-prueba)
+
+El cupo del 15 % se aplica tal como está escrito: con menos de siete trabajadores, y sin exoneración, nadie puede estar a prueba.
+
+Fundamento: Se aplica el texto: el porcentaje no tiene excepción para empleadores pequeños.
+@@
+
+@decision i-09
+titulo: I-09 · CT 55
+norma: CT 55
+estado: Convención
+elegida: sí
+rel: interpreta @(ct-jornada-suplementarias-validas)
+
+El valor hora es la remuneración mensual dividida para 240 (30 días de 8 horas). Es la práctica habitual; la ley no da la fórmula.
+@@
+
+@decision i-10
+titulo: I-10 · CT 69
+norma: CT 69
+estado: Decidida
+elegida: sí
+
+El primer día adicional por antigüedad corresponde al sexto año completo de servicio.
+
+Fundamento: Los cinco primeros años no dan días adicionales; el sexto año completo da el primero.
+@@
+
+@decision i-11
+titulo: I-11 · CT 97
+norma: CT 97
+estado: Convención
+elegida: sí
+rel: interpreta @(ct-remuneraciones-participacion-total)
+
+El 10 % se reparte en proporción a los días trabajados, combinando "sin consideración a las remuneraciones" con "la parte proporcional al tiempo de servicios".
+@@
+
+@decision i-12
+titulo: I-12 · CT 97
+norma: CT 97
+estado: Decidida
+elegida: sí
+rel: interpreta @(ct-remuneraciones-participacion-total)
+
+El 5 % se reparte en proporción a días trabajados por número de cargas. Si ningún trabajador tiene cargas, se reparte como el 10 %.
+
+Fundamento: Sin cargas no hay sobre qué calcular la proporción; repartirlo como el 10 % evita que el 5 % quede sin repartir.
+@@
+
+@decision i-13
+titulo: I-13 · CT 111
+norma: CT 111
+estado: Convención
+elegida: sí
+rel: interpreta @(ct-remuneraciones-decimo-tercero-mensual)
+
+El décimo tercero acumulado se calcula sobre las remuneraciones del período que se le entregue a la función; el proyecto no fija las fechas (el reglamento usa 1 de diciembre a 30 de noviembre).
+@@
+
+@decision i-14
+titulo: I-14 · CT 113
+norma: CT 113
+estado: Convención
+elegida: sí
+rel: interpreta @(ct-remuneraciones-decimo-cuarto)
+
+El décimo cuarto acumulado se prorratea sobre un año de 360 días.
+@@
+
+@decision i-15
+titulo: I-15 · CT 185
+norma: CT 185
+estado: Decidida
+elegida: sí
+rel: interpreta @(ct-terminacion-desahucio-anios-completos)
+
+El texto no dice si la fracción de año cuenta para el desahucio. Se calculan dos lecturas (solo años completos, o proporcional) y se aplica la más favorable, por el Art. 7 del Código y el Art. 326.3 de la Constitución.
+
+Fundamento: Se paga la parte proporcional, que es la lectura más favorable al trabajador (Art. 326.3).
+@@
+
+@decision i-16
+titulo: I-16 · CRE 118
+norma: CRE 118
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-asamblea-anios-periodo-asamblea)
+
+La "fracción que supere los ciento cincuenta mil" es lo que sobra después de contar los grupos completos de doscientos mil habitantes. Una provincia de 350 001 habitantes elige 2 + 1 + 1 = 4.
+
+Fundamento: Es la única lectura en la que la fracción no vuelve a contar habitantes que ya dieron un escaño.
+@@
+
+@decision i-17
+titulo: I-17 · CRE 442, 444
+norma: CRE 442, 444
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-elecciones-revocatoria-como-referendum)
+rel: interpreta @(cre-elecciones-revocar-presidente-pide-mas-que-constituyente)
+
+"La mitad más uno de los votos válidos" se lee como más de la mitad. Con 101 votos válidos bastan 51, no 51,5 redondeado a 52.
+
+Fundamento: Es la mayoría absoluta. Exigir 52 de 101 pediría más que la mitad más un voto.
+@@
+
+@decision i-18
+titulo: I-18 · CRE 106
+norma: CRE 106
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-elecciones-escrutinio)
+
+Los "sufragantes" son todas las personas que votaron, incluidos los votos nulos y blancos. Por eso revocar al Presidente es más difícil que revocar a otra autoridad con los mismos votos por el sí.
+
+Fundamento: El mismo Art. 106 pide "votos válidos" para todo lo demás y "sufragantes" solo para la Presidencia: la diferencia es deliberada.
+@@
+
+@decision i-19
+titulo: I-19 · CRE 138
+norma: CRE 138
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-legislacion-ratifica-tras-objecion-total)
+
+Ante una objeción parcial, el proyecto original solo se publica si la Asamblea lo ratifica con mayoría absoluta dentro de los treinta días. Una votación de ratificación que no alcanza esa mayoría se trata como si la Asamblea no hubiera decidido, y rige el allanamiento tácito.
+
+Fundamento: Ratificar exige mayoría absoluta; sin ella no hay ratificación y corre el plazo del allanamiento.
+@@
+
+@decision i-20
+titulo: I-20 · CRE 166
+norma: CRE 166
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-estado-excepcion-decreto-excepcion)
+
+"Podrá renovarse hasta por treinta días más" permite una sola renovación, de hasta treinta días. Un decreto nuevo por otra causal no se modela.
+
+Fundamento: El texto habla de una renovación, en singular, con un tope de treinta días.
+@@
+
+@decision i-21
+titulo: I-21 · CRE 7.2
+norma: CRE 7.2
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-nacionalidad-grado-maximo-art7)
+
+"Sus descendientes hasta el tercer grado" se cuenta desde la persona nacida en el extranjero, no desde el ascendiente nacido en el Ecuador. Así el ascendiente puede estar hasta en el cuarto grado. Contado desde el ascendiente, el límite sería el tercer grado.
+
+Fundamento: La persona nacida en el extranjero es el sujeto de la frase; los descendientes son los suyos.
+@@
+
+@decision i-22
+titulo: I-22 · CRE 301
+norma: CRE 301
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-finanzas-publicas-instrumento-valido)
+
+Una ley de la Asamblea cuenta como "acto normativo de órgano competente" para tasas y contribuciones, sea quien sea el que la propuso. Solo los impuestos exigen iniciativa del Ejecutivo.
+
+Fundamento: El Art. 301 reserva la iniciativa del Ejecutivo solo para los impuestos.
+@@
+
+@decision i-23
+titulo: I-23 · CRE 77.9
+norma: CRE 77.9
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-judicial-detencion-flagrante-valida)
+
+Seis meses de prisión preventiva son 180 días y un año son 365. Contados por calendario, seis meses duran de 181 a 184 días según el mes en que empieza; 180 es la lectura más favorable a la libertad. El plazo cuenta desde que se hizo efectiva la orden (COIP, Art. 541.3) y se descuentan los días de demora atribuibles al procesado.
+
+Fundamento: En un plazo de privación de libertad se toma la cuenta más favorable a la persona, como manda el Art. 11.5.
+@@
+
+@decision i-24
+titulo: I-24 · CRE 77.9
+norma: CRE 77.9
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-judicial-detencion-flagrante-valida)
+
+La clase del delito (prisión o reclusión) se decide por el máximo de la pena del tipo penal, con la regla del COIP, Art. 541.4: más de cinco años es reclusión.
+
+Fundamento: La Constitución no define la clase del delito; el modelo usa la regla del COIP.
+@@
+
+@decision i-25
+titulo: I-25 · CRE 122
+norma: CRE 122
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-asamblea-miembros-directiva)
+
+Los cuatro vocales de la directiva deben salir de bancadas distintas. El texto no dice cómo se llena la directiva si hay menos de cuatro bancadas; el modelo lo trata como imposible (`puedeLlenarVocales`).
+
+Fundamento: Con menos de cuatro bancadas la regla no se puede cumplir. El modelo lo muestra en vez de inventar una salida.
+@@
+
+@decision i-26
+titulo: I-26 · CRE 133
+norma: CRE 133
+estado: Fuera del modelo
+elegida: no
+rel: interpreta @(cre-legislacion-materia-ley)
+
+El texto fija la mayoría de las leyes orgánicas (absoluta) pero no la de las leyes ordinarias. El modelo no codifica la mayoría de las ordinarias.
+
+Fundamento: La Constitución no fija la mayoría de las leyes ordinarias; la fija la ley que regula la Función Legislativa.
+@@
+
+@decision i-27
+titulo: I-27 · CRE 222, 224
+norma: CRE 222, 224
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-elecciones-puede-designar-electorales)
+
+El Art. 222 excluye a la Función Legislativa de designar reemplazos, pero no dice quién los designa. El modelo supone que el Consejo de Participación los designa por el procedimiento del Art. 224.
+
+Fundamento: El Art. 208, numerales 10 a 12, da al Consejo de Participación la designación de esas autoridades.
+@@
+
+@decision i-28
+titulo: I-28 · CRE 145
+norma: CRE 145
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-asamblea-causa-vacante)
+
+El numeral 2 del Art. 145 ("aceptada por la Asamblea Nacional") no fija mayoría para aceptar la renuncia. El modelo no exige ninguna.
+
+Fundamento: La Constitución no fija la mayoría; la aceptación entra al modelo como un dato.
+@@
+
+@decision i-29
+titulo: I-29 · CRE 146
+norma: CRE 146
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-ejecutiva-ausencia-temporal)
+
+"Un período máximo de tres meses" se cuenta como 90 días, con la misma regla de meses de I-23.
+
+Fundamento: Se usa la misma cuenta de I-23, para que el proyecto mida los meses de una sola forma.
+@@
+
+@decision i-30
+titulo: I-30 · CRE 149, 144
+norma: CRE 149, 144
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-ejecutiva-cumple-art149)
+rel: interpreta @(cre-asamblea-periodos-iguales)
+
+El límite de reelección del Art. 144 se aplica también a la Vicepresidencia.
+
+Fundamento: El Art. 149 sujeta a la Vicepresidencia a "las mismas inhabilidades y prohibiciones" que a la Presidencia, y ser reelecto más de una vez es una de ellas.
+@@
+
+@decision i-31
+titulo: I-31 · CRE 136
+norma: CRE 136
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-legislacion-proyecto-ley)
+
+"Suficiente exposición de motivos" es un juicio que el texto no define. El modelo lo recibe como dato verdadero o falso.
+
+Fundamento: Es un juicio de la Asamblea; el modelo lo recibe como dato.
+@@
+
+@decision i-32
+titulo: I-32 · CRE 139
+norma: CRE 139
+estado: Fuera del modelo
+elegida: no
+rel: interpreta @(cre-legislacion-plazo-dictamen-cc)
+
+El texto no dice qué pasa si la Corte Constitucional no emite el dictamen en treinta días. El modelo no decide ese caso.
+
+Fundamento: Lo regula la ley de garantías jurisdiccionales y control constitucional, no la Constitución.
+@@
+
+@decision i-33
+titulo: I-33 · CRE 434
+norma: CRE 434
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-organismos-funciones-comision)
+
+El texto no dice cómo decide la comisión calificadora. El modelo solo muestra que una función, con sus dos personas, no reúne la mayoría absoluta de los seis integrantes.
+
+Fundamento: El texto no fija la regla de votación; lo único que el modelo afirma se sigue de la aritmética.
+@@
+
+@decision i-34
+titulo: I-34 · CRE 151, 152
+norma: CRE 151, 152
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-ejecutiva-candidato-ministro)
+rel: interpreta @(cre-funcion-ejecutiva-pariente-prohibido)
+
+El Art. 151 pide "ninguno de los casos de inhabilidad o incompatibilidad previstos en la Constitución". El modelo toma esas inhabilidades del Art. 152.
+
+Fundamento: El Art. 152 es la lista de inhabilidades para los ministerios; el Art. 151 remite a ella.
+@@
+
+@decision i-35
+titulo: I-35 · CRE 153
+norma: CRE 153
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-ejecutiva-anios-restriccion-tras-cese)
+
+"Durante los siguientes dos años" se cuenta en años desde el cese, sin precisar desde qué día. El modelo usa años completos desde el cese.
+
+Fundamento: Años completos contados desde el día del cese.
+@@
+
+@decision i-36
+titulo: I-36 · CRE 160
+norma: CRE 160
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-fuerzas-armadas-jurisdiccion-penal)
+
+Un mismo hecho puede ser infracción disciplinaria y delito. Las dos vías siguen por separado: la disciplinaria ante sus órganos y la penal ante la justicia que corresponda. El modelo devuelve las dos.
+
+Fundamento: El Art. 160 asigna órganos distintos a cada clase de falta y no dice que una desplace a la otra.
+@@
+
+@decision i-37
+titulo: I-37 · CRE 180
+norma: CRE 180
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-judicial-cumple-art180)
+
+"Ramas académicas afines" a Derecho, para el título de los vocales del Consejo, no está definido. El modelo lo lee como título en Derecho.
+
+Fundamento: Sin una definición en el texto, el modelo exige el título en Derecho, que cumple con certeza.
+@@
+
+@decision i-38
+titulo: I-38 · CRE 185
+norma: CRE 185
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-judicial-jurisprudencia-obligatoria)
+
+Se cuentan tres sentencias con la misma opinión: con la tercera se remite el fallo al pleno.
+
+Fundamento: El Art. 184, numeral 2, llama a estos precedentes "fallos de triple reiteración".
+@@
+
+@decision i-39
+titulo: I-39 · CRE 160, 188
+norma: CRE 160, 188
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-fuerzas-armadas-jurisdiccion-penal)
+rel: interpreta @(cre-fuerzas-armadas-va-ajusticia-ordinaria)
+
+El Art. 188 dice que los militares y policías son juzgados "por la justicia ordinaria"; el Art. 160 manda los delitos en misión a "salas especializadas en materia militar y policial" dentro de la misma Función Judicial. El modelo lee ambas como órganos de la Función Judicial.
+
+Fundamento: Las salas especializadas son parte de la Función Judicial, así que las dos frases se cumplen a la vez.
+@@
+
+@decision i-40
+titulo: I-40 · CRE 207
+norma: CRE 207
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-control-social-consejeros-principales)
+
+"Trayectoria" en organizaciones sociales o "reconocido prestigio" no son medibles. El modelo solo prueba la restricción de cinco años sin afiliación partidista.
+
+Fundamento: Son juicios de la comisión; el modelo prueba solo la regla medible.
+@@
+
+@decision i-41
+titulo: I-41 · CRE 209
+norma: CRE 209
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-control-social-funciones-del-estado)
+
+El "voto dirimente" de quien dirige la comisión se aplica solo a los empates. El texto no dice cuándo se usa.
+
+Fundamento: Un voto dirimente solo tiene sentido cuando hay empate.
+@@
+
+@decision i-42
+titulo: I-42 · CRE 231
+norma: CRE 231
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-servicio-publico-puede-posesionarse)
+
+"Inconsistencia no justificada" entre declaraciones patrimoniales es un juicio que el texto no define. El modelo lo recibe como dato.
+
+Fundamento: Es un juicio de la Contraloría; el modelo lo recibe como dato.
+@@
+
+@decision i-43
+titulo: I-43 · CRE 255
+norma: CRE 255
+estado: Fuera del modelo
+elegida: no
+rel: interpreta @(cre-territorio-preside-la-junta)
+
+Un empate entre dos vocales para presidir la junta parroquial no lo resuelve el texto. El modelo solo define al vocal con más votos (`presideLaJunta`).
+
+Fundamento: El texto no resuelve el empate y el modelo no inventa un desempate; lo regula la ley.
+@@
+
+@decision i-44
+titulo: I-44 · CRE 203
+norma: CRE 203
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-judicial-lugar-privacion)
+
+El texto no dice que los centros de detención provisional reciben solo a quienes no tienen sentencia condenatoria firme. El modelo lo toma así.
+
+Fundamento: Es la distinción entre detención provisional y rehabilitación social que hace el propio artículo.
+@@
+
+@decision i-45
+titulo: I-45 · CRE 296
+norma: CRE 296
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-finanzas-publicas-meses-por-semestre)
+
+"Cada semestre" se cuenta como seis meses. El texto no dice desde qué día.
+
+Fundamento: Seis meses calendario.
+@@
+
+@decision i-46
+titulo: I-46 · CRE 356
+norma: CRE 356
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-educacion-gratuita-en-publica)
+
+"Tercer nivel" se lee como carreras de grado; el cuarto nivel (posgrado) queda fuera de la gratuidad.
+
+Fundamento: El Art. 356 dice "hasta el tercer nivel".
+@@
+
+@decision i-47
+titulo: I-47 · CRE 68
+norma: CRE 68
+estado: Fuera del modelo
+elegida: no
+rel: interpreta @(cre-familia-puede-adoptar-pareja)
+
+El lapso de la unión de hecho lo fija la ley, sin cifra en el texto. El modelo no codifica la unión de hecho; solo la regla de adopción.
+
+Fundamento: El lapso lo fija la ley.
+@@
+
+@decision i-48
+titulo: I-48 · CRE 369, 371
+norma: CRE 369, 371
+estado: Fuera del modelo
+elegida: no
+rel: interpreta @(cre-seguridad-social-contingencia)
+rel: interpreta @(cre-seguridad-social-aportantes)
+
+El seguro cubre a toda la población "con independencia de su situación laboral", pero el Art. 371 no dice quién aporta por quien no tiene trabajo ni hace trabajo doméstico no remunerado. El modelo deja vacía su lista de aportantes.
+
+Fundamento: Quién aporta por estas personas lo define la ley de seguridad social.
+@@
+
+@decision i-49
+titulo: I-49 · CRE 372
+norma: CRE 372
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-seguridad-social-puede-disponer-de-fondos)
+
+"Ninguna institución del Estado podrá intervenir o disponer de sus fondos": el modelo exceptúa al IESS, que los administra según el Art. 370, aunque también es una institución del Estado.
+
+Fundamento: El Art. 370 encarga al IESS la administración del seguro; la prohibición del Art. 372 protege los fondos del resto del Estado.
+@@
+
+@decision i-50
+titulo: I-50 · CRE 373
+norma: CRE 373
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-seguridad-social-cubierto-por-campesino)
+
+Las prestaciones de salud del seguro se cuentan como enfermedad y maternidad, las dos que el Art. 369 atiende por la red pública.
+
+Fundamento: Son las dos contingencias de salud del Art. 369.
+@@
+
+@decision i-51
+titulo: I-51 · CRE 318, 411
+norma: CRE 318, 411
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-ambiente-uso-del-agua)
+rel: interpreta @(cre-ambiente-caudal-prevalece-sobre-productivo)
+
+El caudal ecológico va después del riego en la prelación del agua (orden del Art. 318). El Art. 411 solo fija prioridad a la sustentabilidad y al consumo humano.
+
+Fundamento: El Art. 318 es la regla específica sobre la prelación del agua; el Art. 411 es general.
+@@
+
+@decision i-52
+titulo: I-52 · CRE 398
+norma: CRE 398
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-ambiente-quien-decide)
+
+La mayoría de oposición en la consulta se cuenta sobre quienes participan en la consulta.
+
+Fundamento: Solo se puede contar a quien participa en la consulta.
+@@
+
+@decision i-53
+titulo: I-53 · CRE 35
+norma: CRE 35
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-atencion-prioritaria-grupo-prioritario)
+
+Se cuenta como doble vulnerabilidad pertenecer a dos grupos distintos o más.
+
+Fundamento: Es la lectura literal de "doble".
+@@
+
+@decision i-54
+titulo: I-54 · CRE 47
+norma: CRE 47
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-atencion-prioritaria-costo-de-medicamentos)
+
+La educación regular no excluye a personas con discapacidad intelectual; el numeral 8 se refiere a la educación especializada.
+
+Fundamento: El numeral 7 garantiza la educación regular sin exclusiones y el 8 agrega la especializada.
+@@
+
+@decision i-55
+titulo: I-55 · CRE 101
+norma: CRE 101
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-participacion-votantes-con-silla-vacia)
+
+El voto de quien ocupa la silla vacía cuenta como uno más en la votación.
+
+Fundamento: Participar en la toma de decisiones con un voto que no cuenta no sería participar.
+@@
+
+@decision i-56
+titulo: I-56 · CRE 65, 108
+norma: CRE 65, 108
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-derechos-politicos-alternada-ysecuencial)
+rel: interpreta @(cre-elecciones-seleccion-valida)
+
+Se cuenta como paritaria una directiva en que la diferencia entre mujeres y hombres es a lo sumo uno.
+
+Fundamento: Es la misma proporción que produce la lista alternada del Art. 65.
+@@
+
+@decision i-57
+titulo: I-57 · CRE 327
+norma: CRE 327
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-trabajo-contratacion-permitida)
+
+La tercerización de actividades complementarias queda permitida; el texto prohíbe la tercerización en las actividades propias y habituales.
+
+Fundamento: El texto prohíbe la tercerización solo en las actividades propias y habituales.
+@@
+
+@decision i-58
+titulo: I-58 · CRE 180
+norma: CRE 180
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-funcion-judicial-cumple-art180)
+
+"Probidad e idoneidad notorias" se modela como un solo campo de probidad notoria; la idoneidad no se distingue.
+
+Fundamento: La notoriedad se exige para las dos; un solo campo basta mientras nada distinga probidad de idoneidad.
+@@
+
+@decision i-59
+titulo: I-59 · CRE 286
+norma: CRE 286
+estado: Fuera del modelo
+elegida: no
+rel: interpreta @(cre-finanzas-publicas-presupuesto)
+
+"De manera excepcional" no se modela: el modelo no decide cuándo una situación es excepcional, así que la financiación con ingresos no permanentes no tiene condición.
+
+Fundamento: Qué es excepcional lo decide quien aprueba el presupuesto; el modelo no tiene datos para decidirlo.
+@@
+
+@decision i-60
+titulo: I-60 · CRE 371
+norma: CRE 371
+estado: Decidida
+elegida: sí
+rel: interpreta @(cre-seguridad-social-aportantes)
+
+El texto permite embargar o retener una prestación por alimentos o por deudas con la institución aseguradora, sin fijar un tope. El modelo retiene lo reclamado, sin pasar del monto de la prestación.
+
+Fundamento: Retener más de lo reclamado no se sigue del texto.
+@@
+
+@decision i-61
+titulo: I-61 · CRE 441
+norma: CRE 441
+estado: Abierta
+elegida: no
+rel: interpreta @(cre-participacion-inicia-enmienda)
+
+El Art. 441 une las condiciones de la enmienda con "o" ("que no altere su estructura fundamental, o el carácter...", "o que no modifique el procedimiento"). Leída como disyunción, bastaría cumplir una y una enmienda podría restringir derechos. El modelo exige las tres juntas.
+@@
+
+@decision i-62
+titulo: I-62 · CRE 441
+norma: CRE 441
+estado: Abierta
+elegida: no
+rel: interpreta @(cre-participacion-inicia-enmienda)
+
+"En los treinta días siguientes al año de realizado el primero": con un año de 365 días (I-02), el segundo debate de la enmienda cae entre el día 366 y el 395 después del primero.
+@@
+
+@decision i-63
+titulo: I-63 · CRE 158
+norma: CRE 158
+estado: Abierta
+elegida: no
+
+La enmienda de 2024 añade un texto "después del segundo inciso" que termina con el tercer inciso de 2008, sin la "y" antes de "con apego". Aplicada a la letra, el inciso queda dos veces. Lexis no consolida el artículo. Lo probable es que el texto añadido reemplace al tercer inciso, pero la instrucción dice añadir.
+@@
+
+@decision i-64
+titulo: I-64 · CRE 138
+norma: CRE 138
+estado: Abierta
+elegida: no
+rel: interpreta @(cre-legislacion-ratifica-tras-objecion-total)
+
+En el Registro Oficial de la enmienda de 2024 las comillas del texto sustituto se cierran después de "mayoría absoluta". Los incisos "En ambos casos..." y "Si la Asamblea no considera la objeción..." quedan fuera, antes de la disposición final. La reconstrucción los toma como parte del artículo, igual que Lexis.
+@@
+
+@decision i-65
+titulo: I-65 · CRE 86
+norma: CRE 86
+estado: Abierta
+elegida: no
+rel: interpreta @(cre-garantias-son-ciertos)
+
+La enmienda de 2024 manda enmendar el "número 2" del Art. 86 y trae solo su encabezado, hasta "normas de procedimiento". La reconstrucción conserva los literales a) a e) de 2008, porque el texto nuevo termina anunciándolos.
+@@

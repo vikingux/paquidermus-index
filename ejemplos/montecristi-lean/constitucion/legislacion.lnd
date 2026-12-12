@@ -1,0 +1,394 @@
+# Leyes: clases, iniciativa, sanción y objeción (Constitución, Arts. 132, 133 a 139)
+Módulo Lean «Legislacion» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-legislacion · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-legislacion
+titulo: Leyes: clases, iniciativa, sanción y objeción (Constitución, Arts. 132, 133 a 139)
+norma: CRE
+modulo: Legislacion
+declaraciones: 29
+fuente_lean: LeyesEcuador/Constitucion/Legislacion.lean
+
+Qué clase de ley es cada proyecto, quién puede presentarlo y con qué requisitos,
+qué pasa con un proyecto de ley aprobado por la Asamblea según lo que haga el
+Presidente (sancionarlo, callar u objetarlo total o parcialmente), y qué pasa
+con un proyecto cuando la Corte Constitucional lo examina.
+
+El texto del Art. 138 es el de la enmienda publicada en el R.O.-3S. 568,
+30-V-2024. Antes de ella, ratificar el proyecto frente a una objeción parcial
+también pedía las dos terceras partes de los miembros; desde 2024 basta la
+mayoría absoluta.
+@@
+
+@nota cre-legislacion-plazo-objecion
+titulo: CRE Art. 137 · plazoObjecion
+norma: CRE
+articulo: 137
+declaracion: definicion
+modulo: Legislacion
+firma: def plazoObjecion : Nat
+
+Art. 137: "Sancionado el proyecto de ley o de no haber objeciones dentro
+del plazo de treinta días posteriores a su recepción por parte de la
+Presidenta o Presidente de la República, se promulgará la ley".
+@@
+
+@nota cre-legislacion-promulgada-por-silencio
+titulo: CRE · promulgadaPorSilencio
+norma: CRE
+declaracion: definicion
+modulo: Legislacion
+firma: def promulgadaPorSilencio (dias : Nat) (objetado : Bool) : Bool
+
+El silencio equivale a sanción. `dias` son los días desde que el
+Presidente recibió el proyecto.
+@@
+
+@nota cre-legislacion-ratifica-tras-objecion-total
+titulo: CRE Art. 138 · ratificaTrasObjecionTotal
+norma: CRE
+articulo: 138
+declaracion: definicion
+modulo: Legislacion
+firma: def ratificaTrasObjecionTotal (dias votos miembros : Nat) : Bool
+rel: interpretada_por @(i-02)
+
+Art. 138, objeción total:
+
+> Si la Presidenta o Presidente de la República objeta totalmente el proyecto
+> de ley, la Asamblea podrá volver a considerarlo solamente después de un año
+> contado a partir de la fecha de la objeción. Transcurrido este plazo, la
+> Asamblea podrá ratificarlo en un solo debate, con el voto favorable de las
+> dos terceras partes de sus miembros
+
+`dias` son los días desde la objeción. Un año son 365 días (I-02).
+@@
+
+@nota cre-legislacion-objecion-total-un-anio
+titulo: CRE · objecion_total_un_anio
+norma: CRE
+declaracion: teorema
+modulo: Legislacion
+firma: theorem objecion_total_un_anio (dias votos miembros : Nat) (h : dias < 365) : ratificaTrasObjecionTotal dias votos miembros = false
+
+Antes de un año, ningún número de votos supera una objeción total.
+@@
+
+@nota cre-legislacion-decision-parcial
+titulo: CRE · DecisionParcial
+norma: CRE
+declaracion: tipo
+modulo: Legislacion
+firma: inductive DecisionParcial
+
+Lo que hace la Asamblea ante una objeción parcial.
+@@
+
+@nota cre-legislacion-texto-publicado
+titulo: CRE · TextoPublicado
+norma: CRE
+declaracion: tipo
+modulo: Legislacion
+firma: inductive TextoPublicado
+
+El texto que se publica después de una objeción parcial.
+@@
+
+@nota cre-legislacion-texto-tras-objecion-parcial
+titulo: CRE Art. 138 · textoTrasObjecionParcial
+norma: CRE
+articulo: 138
+declaracion: definicion
+modulo: Legislacion
+firma: def textoTrasObjecionParcial : DecisionParcial → TextoPublicado | .ratificar dia votos miembros => if dia ≤ plazoObjecion && mayoriaAbsoluta votos miembros the…
+rel: interpretada_por @(i-19)
+
+Art. 138, objeción parcial: la Asamblea la examina "dentro del plazo de
+treinta días, contados a partir de la fecha de su entrega", y "Si la
+Asamblea no considera la objeción en el plazo señalado, se entenderá que se
+ha allanado a ésta". El texto original solo sobrevive si se ratifica a
+tiempo con mayoría absoluta; una ratificación que no reúne esos votos se
+trata como si la Asamblea no hubiera decidido (I-19).
+@@
+
+@nota cre-legislacion-sin-mayoria-gana-la-objecion
+titulo: CRE · sin_mayoria_gana_la_objecion
+norma: CRE
+declaracion: teorema
+modulo: Legislacion
+firma: theorem sin_mayoria_gana_la_objecion (dia votos miembros : Nat) (h : mayoriaAbsoluta votos miembros = false) : textoTrasObjecionParcial (.ratificar dia votos m…
+
+Sin mayoría absoluta de los miembros se publica el texto del Presidente.
+@@
+
+@nota cre-legislacion-tarde-gana-la-objecion
+titulo: CRE · tarde_gana_la_objecion
+norma: CRE
+declaracion: teorema
+modulo: Legislacion
+firma: theorem tarde_gana_la_objecion (dia votos miembros : Nat) (h : plazoObjecion < dia) : textoTrasObjecionParcial (.ratificar dia votos miembros) = .conObjecion
+
+Si la Asamblea deja pasar los treinta días, se publica el texto del
+Presidente.
+@@
+
+@nota cre-legislacion-total-pide-mas-que-parcial
+titulo: CRE · total_pide_mas_que_parcial
+norma: CRE
+declaracion: teorema
+modulo: Legislacion
+firma: theorem total_pide_mas_que_parcial (dias votos miembros : Nat) (hm : 0 < miembros) (h : ratificaTrasObjecionTotal dias votos miembros = true) : textoTrasObjeci…
+
+Los votos que superan una objeción total superan una parcial: dos
+tercios de los miembros son mayoría absoluta.
+@@
+
+@nota cre-legislacion-materia-ley
+titulo: CRE Art. 133 · MateriaLey
+norma: CRE
+articulo: 133
+declaracion: tipo
+seccion: Art. 133: leyes orgánicas y ordinarias
+modulo: Legislacion
+firma: inductive MateriaLey
+
+Las materias que el Art. 133 reserva a las leyes orgánicas, y las demás.
+@@
+
+@nota cre-legislacion-aproba-ley-organica
+titulo: CRE Art. 133 · aprobaLeyOrganica
+norma: CRE
+articulo: 133
+declaracion: definicion
+seccion: Art. 133: leyes orgánicas y ordinarias
+modulo: Legislacion
+firma: def aprobaLeyOrganica (votos miembros : Nat) : Bool
+rel: interpretada_por @(i-26)
+
+Art. 133: la expedición, reforma, derogación e interpretación de las leyes
+orgánicas "requerirán mayoría absoluta de los miembros de la Asamblea Nacional".
+El texto no fija la mayoría de las leyes ordinarias (I-26).
+@@
+
+@nota cre-legislacion-puede-modificar
+titulo: CRE Art. 133 · puedeModificar
+norma: CRE
+articulo: 133
+declaracion: definicion
+seccion: Art. 133: leyes orgánicas y ordinarias
+modulo: Legislacion
+firma: def puedeModificar (dictada modificada : MateriaLey) : Bool
+
+Art. 133: "Las demás serán leyes ordinarias, que no podrán modificar ni
+prevalecer sobre una ley orgánica." Una ley puede modificar a otra si es
+orgánica o si la modificada es ordinaria.
+@@
+
+@nota cre-legislacion-ordinaria-no-modifica-organica
+titulo: CRE · ordinaria_no_modifica_organica
+norma: CRE
+declaracion: teorema
+seccion: Art. 133: leyes orgánicas y ordinarias
+modulo: Legislacion
+firma: theorem ordinaria_no_modifica_organica (dictada modificada : MateriaLey) (hd : esOrganica dictada = false) (hm : esOrganica modificada = true) : puedeModificar…
+
+Una ley ordinaria no modifica una orgánica.
+@@
+
+@nota cre-legislacion-solo-otra-es-ordinaria
+titulo: CRE · solo_otra_es_ordinaria
+norma: CRE
+declaracion: teorema
+seccion: Art. 133: leyes orgánicas y ordinarias
+modulo: Legislacion
+firma: theorem solo_otra_es_ordinaria (m : MateriaLey) (h : esOrganica m = false) : m = .otra
+
+Solo "las demás" materias son ordinarias: toda otra es orgánica.
+@@
+
+@nota cre-legislacion-iniciativa-asambleista
+titulo: CRE Art. 134 · iniciativaAsambleista
+norma: CRE
+articulo: 134
+declaracion: definicion
+seccion: Arts. 134 a 136: iniciativa y requisitos de los proyectos
+modulo: Legislacion
+firma: def iniciativaAsambleista (tieneBancada : Bool) (apoyos miembros : Nat) : Bool
+
+Art. 134, numeral 1: los asambleístas presentan proyectos "con el apoyo de
+una bancada legislativa o de al menos el cinco por ciento de los miembros de la
+Asamblea Nacional".
+@@
+
+@nota cre-legislacion-diez-por-ciento-incluye-cinco
+titulo: CRE · diez_por_ciento_incluye_cinco
+norma: CRE
+declaracion: teorema
+seccion: Arts. 134 a 136: iniciativa y requisitos de los proyectos
+modulo: Legislacion
+firma: theorem diez_por_ciento_incluye_cinco (apoyos miembros : Nat) (h : alMenos 1 10 apoyos miembros = true) : alMenos 1 20 apoyos miembros = true
+
+Un apoyo que llega al diez por ciento llega también al cinco por ciento.
+@@
+
+@nota cre-legislacion-iniciativa-ciudadana
+titulo: CRE Art. 134 · iniciativaCiudadana
+norma: CRE
+articulo: 134
+declaracion: definicion
+seccion: Arts. 134 a 136: iniciativa y requisitos de los proyectos
+modulo: Legislacion
+firma: def iniciativaCiudadana (respaldos padron : Nat) : Bool
+
+Art. 134, numeral 5: la iniciativa ciudadana exige "el respaldo de por lo
+menos el cero punto veinticinco por ciento de las ciudadanas y ciudadanos
+inscritos en el padrón electoral nacional". Es una fracción de 1/400.
+@@
+
+@nota cre-legislacion-materia-proyecto
+titulo: CRE · MateriaProyecto
+norma: CRE
+declaracion: tipo
+seccion: Arts. 134 a 136: iniciativa y requisitos de los proyectos
+modulo: Legislacion
+firma: inductive MateriaProyecto
+
+Lo que puede ser materia de un proyecto.
+@@
+
+@nota cre-legislacion-solo-presidencia
+titulo: CRE Art. 135 · soloPresidencia
+norma: CRE
+articulo: 135
+declaracion: definicion
+seccion: Arts. 134 a 136: iniciativa y requisitos de los proyectos
+modulo: Legislacion
+firma: def soloPresidencia : MateriaProyecto → Bool | .otra => false | _ => true
+
+Art. 135: "Sólo la Presidenta o Presidente de la República podrá presentar
+proyectos de ley que creen, modifiquen o supriman impuestos, aumenten el gasto
+público o modifiquen la división político administrativa del país." El artículo
+no dice "exonerar", que sí aparece en el Art. 301.
+@@
+
+@nota cre-legislacion-proyecto-ley
+titulo: CRE Art. 136 · ProyectoLey
+norma: CRE
+articulo: 136
+declaracion: tipo
+seccion: Arts. 134 a 136: iniciativa y requisitos de los proyectos
+modulo: Legislacion
+firma: structure ProyectoLey
+
+Lo que el Art. 136 exige de un proyecto.
+@@
+
+@nota cre-legislacion-se-tramita
+titulo: CRE Art. 136 · seTramita
+norma: CRE
+articulo: 136
+declaracion: definicion
+seccion: Arts. 134 a 136: iniciativa y requisitos de los proyectos
+modulo: Legislacion
+firma: def seTramita (p : ProyectoLey) : Bool
+rel: interpretada_por @(i-31)
+
+Art. 136: "Los proyectos de ley deberán referirse a una sola materia y serán
+presentados" a la Presidencia de la Asamblea "con la suficiente exposición de
+motivos, el articulado que se proponga y la expresión clara de los artículos que
+con la nueva ley se derogarían o se reformarían". "Si el proyecto no reúne estos
+requisitos no se tramitará." La suficiencia de la exposición se recibe como dato
+(I-31).
+@@
+
+@nota cre-legislacion-sin-derogaciones-no-se-tramita
+titulo: CRE · sin_derogaciones_no_se_tramita
+norma: CRE
+declaracion: teorema
+seccion: Arts. 134 a 136: iniciativa y requisitos de los proyectos
+modulo: Legislacion
+firma: theorem sin_derogaciones_no_se_tramita (p : ProyectoLey) (h : p.derogacionesExpresas = false) : seTramita p = false
+
+Un proyecto que no dice qué artículos deroga o reforma no se tramita, aunque
+todo lo demás esté bien.
+@@
+
+@nota cre-legislacion-plazo-dictamen-cc
+titulo: CRE Art. 139 · plazoDictamenCC
+norma: CRE
+articulo: 139
+declaracion: definicion
+seccion: Art. 139: dictamen de inconstitucionalidad
+modulo: Legislacion
+firma: def plazoDictamenCC : Nat
+
+Art. 139: el dictamen de la Corte Constitucional "lo emitirá dentro del plazo
+de treinta días".
+@@
+
+@nota cre-legislacion-destino-tras-dictamen
+titulo: CRE Art. 139 · destinoTrasDictamen
+norma: CRE
+articulo: 139
+declaracion: definicion
+seccion: Art. 139: dictamen de inconstitucionalidad
+modulo: Legislacion
+firma: def destinoTrasDictamen : DictamenCC → DestinoProyecto | .inconstitucionalidadTotal => .archivado | .inconstitucionalidadParcial => .enmendadoPasaASancion | .s…
+
+Art. 139: "Si el dictamen confirmara la inconstitucionalidad total del
+proyecto, éste será archivado, y si esta fuera parcial, la Asamblea Nacional
+realizará las enmiendas necesarias para que el proyecto pase a la sanción de la
+Presidenta o Presidente de la República. Si la Corte Constitucional dictamina que
+no hay inconstitucionalidad, la Asamblea Nacional lo promulgará y ordenará su
+publicación."
+@@
+
+@nota cre-legislacion-solo-total-archiva
+titulo: CRE · solo_total_archiva
+norma: CRE
+declaracion: teorema
+seccion: Art. 139: dictamen de inconstitucionalidad
+modulo: Legislacion
+firma: theorem solo_total_archiva (d : DictamenCC) (h : destinoTrasDictamen d = .archivado) : d = .inconstitucionalidadTotal
+
+Solo la inconstitucionalidad total archiva el proyecto.
+@@
+
+@nota cre-legislacion-acto-de-la-asamblea
+titulo: CRE · ActoDeLaAsamblea
+norma: CRE
+declaracion: tipo
+seccion: Art. 132: qué requiere ley
+modulo: Legislacion
+firma: inductive ActoDeLaAsamblea
+
+Lo que la Asamblea quiere hacer.
+@@
+
+@nota cre-legislacion-requiere-ley
+titulo: CRE Art. 132 · requiereLey
+norma: CRE
+articulo: 132
+declaracion: definicion
+seccion: Art. 132: qué requiere ley
+modulo: Legislacion
+firma: def requiereLey : ActoDeLaAsamblea → Bool | .modificarDivisionTerritorial soloParroquias => !soloParroquias | .otraAtribucion => false | _ => true
+
+Art. 132: "Las atribuciones de la Asamblea Nacional que no requieran de la expedición de una
+ley se ejercerán a través de acuerdos o resoluciones." Requieren ley los seis casos del
+artículo; en la división político-administrativa, "excepto en lo relativo a las parroquias".
+@@
+
+@nota cre-legislacion-forma-del-acto
+titulo: CRE · FormaDelActo
+norma: CRE
+declaracion: tipo
+seccion: Art. 132: qué requiere ley
+modulo: Legislacion
+firma: inductive FormaDelActo
+
+Lo que no requiere ley se hace por acuerdo o resolución.
+@@

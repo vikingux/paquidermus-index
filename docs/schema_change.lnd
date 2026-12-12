@@ -1,0 +1,159 @@
+# Schema changes (@schema-change)
+How an ontology pack changes without breaking the files that use it. A change is a block, `@schema-change`, with a closed set of operations. It stays a proposal until a person approves it; `paquidermus schema apply` then rewrites the pack definition and its `pack.lock`, never a user .lnd file. The operation set borrows its taxonomy from KGCL (Knowledge Graph Change Language); none of its syntax or data model is used. **Verified** on this branch by the Go tests in `esquema/`, `internal/indice/`, `internal/mcp/` and `cmd/paquidermus/`.
+
+// profile: lnd-1.1 · scope: docs/schema-change · id: schema-change-doc · suggested_views: web
+
+---
+
+@heading h-block
+text: The block
+level: 1
+@@
+
+@table t-keys
+title: Keys (English canonical, Spanish alias)
+
+| Key | Spanish alias | Meaning |
+|---|---|---|
+| (block id) | | Required. Apply records it in the pack as `applied: ID HASH8 · reason` (HASH8: 8 hex of the sha256 of what the change does), so applying twice is the same as once and a reused id with other content is refused. `schema diff` gives content ids: `chg-` plus the same 8 hex |
+| op | operacion | rename, add-alias, retire, move, change-relation. Spanish values renombrar, añadir-alias (anadir-alias), retirar, mover, cambiar-relacion are read too |
+| kind | clase | type (default) or field |
+| pack | | Id of the installed pack the change edits |
+| target | objetivo | Current name of the type or field |
+| new | nuevo | rename: new name; add-alias: the alias; move: target pack id; change-relation: relation name |
+| replaced_by | reemplazado_por | retire: name that takes over the old one (optional) |
+| family | familia | move: new family (optional; alone it moves the family inside the same pack). Without it a family equal to the source pack id becomes the target pack id; any other family is kept |
+| mode | modo | change-relation: ref, lista, id or rel (optional) |
+| reason | motivo | Free text. Kept in the pack: on the `applied:` line, and in a retire tombstone. The four optional fields below are not: they stay in the change file, and none of them enters the content id (`HASH8`) |
+| status | estado | proposed (default), approved, rejected. Spanish values propuesto, aprobado, rechazado are read too |
+| replaces | reemplaza | Id of an earlier change in the same file that this one supersedes; the superseded one is skipped |
+| problem | problema | Optional (Self-Improvement Memory). The problem the change answers; changes with the same text (case and spacing ignored) form one group in `schema check --impact` (`problems` in `--json`) |
+| rationale | justificacion | Optional. Why this change answers the problem |
+| predicted_impact | impacto_previsto | Optional. What the change is expected to do, written before approval |
+| observed_impact | impacto_observado | Optional. What it did once applied (evidence, counts); compare with predicted_impact |
+@@
+
+@note n-alias
+type: reference
+
+The Spanish block alias is `@cambio-esquema`. It lives in the esquema package and not in `lexico.json`, because a new type in the lexicon changes `tipos-es-en.json`, whose copies outside this repo are pinned. `fmt --canonical` still rewrites `@cambio-esquema` to `@schema-change`. The English keys are in the lexicon without Spanish or Chinese names; the Spanish keys of the table are read, and rewritten by `fmt --canonical`, only inside a `@schema-change` block, so a `motivo:` or `nuevo:` in any other block keeps its spelling.
+@@
+
+---
+
+@heading h-ops
+text: Operations
+level: 1
+@@
+
+@table t-ops
+title: What each operation does to the pack, and what readers see
+
+| Op | Pack edit | Readers after apply |
+|---|---|---|
+| rename | `name:` becomes the new name; the old one stays as `alias:` and `deprecated:`. Renaming back to a name of the same type (the reverse of an earlier rename) is allowed: it leaves the alias and deprecated lists and the other name goes in. A field rename also updates every `fields:` list (one-line or multiline `fields::`) of the pack, and of other packs whose types use the field without defining it | The old name resolves to the new one with warning LND-CHG-101 |
+| add-alias | adds `alias:` to the type or field block | The alias resolves; no warning |
+| retire with replaced_by | removes the type or field block, adds a dated `@retire NAME` tombstone with `replaced_by:`, `reason:`, the block's aliases and deprecated names as `alias:`, and for a type its `fields:` | Every old name (canonical, aliases, deprecated) redirects to the replacement with warning LND-CHG-101. A block written with an old type name validates against the replacement's fields plus the retired type's, so a file that validated keeps validating; `--impact` lists those keys as `inherited_keys`. A block written with the replacement's own name does not gain them |
+| retire without replaced_by | same tombstone, no redirect, plus `baseline:`: `PATH#HASH` (workspace-relative file and anchor hash) of every block that used the name at apply time (`-` for none). A name still in use needs `--force` | Old uses stay readable (a type parses as generic) with warning LND-CHG-102, under every old name; `schema check --strict` fails on uses whose block is not in the baseline |
+| move | moves the `@type` block to another installed pack, with the `@field` blocks only it uses; shared fields stay and warn (LND-CHG-015). Family as in the keys table | Same name; validation follows the new owner's lock and precedence |
+| change-relation | sets `relation:` (and `mode:`) on a `@field` | Relations re-derive on the next index open |
+@@
+
+@features f-rules
+title: Rules apply enforces
+item: Only approved changes apply; proposed ones are pending and rejected ones are ignored
+item: Changes apply in file order, each against the result of the previous ones, so chains work (rename a to b, then add-alias on b)
+item: Atomic: one error in the file and nothing is written
+item: Idempotent: applied ids are recorded in the pack's `@pack` block with a content hash; a second run writes nothing; the same id with other content is LND-CHG-006
+item: Never reverts: a change already applied that is now proposed or rejected is LND-CHG-013 (also in `--impact`). To undo, set it back to approved and write the reverse change as a new block (for a rename: rename the new name back to the old one)
+item: Conflicts (LND-CHG-005): two current changes on the same pack, kind and target conflict when either renames, retires or moves it to another pack, or both change its relation. Several add-alias on one target do not. Two changes that introduce the same new name always conflict
+item: Never breaks a reference: renamed and replaced names keep resolving; nothing is deleted without a tombstone
+item: Never rewrites a user .lnd file. `fmt --canonical` migrates files only when someone runs it; apply lists what it would rewrite
+item: Rewrites the pack's own `hash:` and only the changed packs' lines in `pack.lock`. A pack that already failed its hash or lock before apply is refused (LND-CHG-012), also when it is only reached by a change to another pack: review it and run `schema lock` first
+item: A new type name or alias may not collide with an existing type name or alias, a lexicon type name in any language (English, Spanish, Chinese pending review included), a retired type name, or the reserved `cita`. Fields alike, within field names. Types and fields are separate namespaces: a type and a field may share a name (the logistics pack has both a `shipment` type and a `shipment` field)
+item: A retired type or field keeps all its names: none of its aliases or deprecated names stops resolving silently, and a retired name is not "unknown" (no LND-ESQ-020 on it)
+item: Pack scope follows identity: a renamed or moved type keeps its pack scope under the new name
+item: move is about the owner pack (the namespace), not a parent in a hierarchy. It is rejected when the target pack is not installed, already defines the type, is the current owner, or is a pack the type already left in the same file (a cycle)
+item: Edits keep the language of the pack: a pack written in Spanish gets Spanish keys
+@@
+
+---
+
+@heading h-codes
+text: Message codes
+level: 1
+@@
+
+@table t-codes
+title: LND-CHG codes
+
+| Code | Level | When |
+|---|---|---|
+| LND-CHG-001 | error | Unknown op |
+| LND-CHG-002 | error | Missing argument: id, op, pack, target, new, or new/family for move |
+| LND-CHG-003 | error | Target, replacement or pack not found (a deprecated name is not a target: name the current one) |
+| LND-CHG-004 | error | Status other than proposed, approved, rejected |
+| LND-CHG-005 | error | Two current changes on the same target (see the rules), or two that introduce the same name |
+| LND-CHG-006 | error | Duplicate change id in the file, or an id the pack already applied with other content |
+| LND-CHG-007 | error | Name collision (see the rules) |
+| LND-CHG-008 | error | move to the current owner, or back to a pack it left in the same file |
+| LND-CHG-009 | warning | replaces names no change in the file |
+| LND-CHG-010 | error | kind is not type or field, or the op does not take that kind (move takes type; change-relation takes field) |
+| LND-CHG-011 | error | New name is not a valid type or key name, or pack is not a pack id |
+| LND-CHG-012 | error | A pack apply would rewrite does not verify before apply (own hash or lock, LND-PACK-002) |
+| LND-CHG-013 | error | A change the pack already applied is now proposed or rejected: apply does not revert |
+| LND-CHG-014 | error | schema diff: OLD or NEW is not exactly one `@pack`, or the pack ids differ (exit 2) |
+| LND-CHG-015 | warning | move left a `@field` of the type behind: shared with other types of the source pack, or the target defines its own |
+| LND-CHG-016 | error | retire without replaced_by of a name indexed blocks still use, without `--force` |
+| LND-CHG-017 | warning | A tombstone baseline entry has no path (written by 5bb50cf): migratable (one file; `schema apply` binds it), ambiguous (several files) or unused. Never fails the check |
+| LND-CHG-101 | warning | A block uses a deprecated name; it resolves to the new one |
+| LND-CHG-102 | warning | A block uses a name retired without replacement; error under `schema check --strict` only for uses not in the tombstone's baseline |
+@@
+
+---
+
+@heading h-cli
+text: Commands
+level: 1
+@@
+
+@code c-cli
+title: Workflow
+code_lang: sh
+
+$ paquidermus schema diff old/logistics.lnd new/logistics.lnd --packs new/ > changes.lnd
+$ paquidermus schema check --impact changes.lnd
+$ paquidermus schema apply changes.lnd --dry-run
+$ paquidermus schema apply changes.lnd
+$ paquidermus schema check --strict
+@@
+
+@features f-cli
+title: What each command gives
+item: `schema diff OLD NEW [--packs DIR] [--json]` (a field that moved with its type: its added aliases and relation changes are proposed against the pack it moved to, after the move): both arguments are files or a built-in pack id, each with exactly one `@pack` of the same id (else LND-CHG-014, exit 2). Prints proposed blocks; additions, removed aliases and changed `fields:` lists go to notes, because the op set has no operation for them. DIR holds the new versions of the other packs (default: the workspace's installed packs, when run inside one): a type absent from NEW that one of them defines is a move. A type found nowhere is a retire whose reason says so; a retire with a tombstone in NEW copies its reason
+item: `schema check --impact FILE [--json]`: per change that is not rejected, computed against the schema the earlier changes of the file leave (in file order, as apply does, each taken as approved), the indexed blocks, files, packs, suggested views of the files and the citations to affected blocks. `stale_on_migrate` marks citations that `fmt --canonical` would make stale; apply alone never makes an anchor stale
+item: `schema apply FILE [--dry-run] [--force] [--json]`: per change, applied, already-applied, pending, ignored, superseded or error; the files written; the new lock lines; the places `fmt --canonical` would migrate. Exit 1 on errors. `--force` retires a name without replacement although blocks still use it
+item: `schema check [--strict]`: the header lists retired types as `retired, redirected: OLD → NEW` or `retired (parsed as generic)`. LND-CHG-101 and LND-CHG-102 never fail the check; `--strict` fails on new uses of a retired name. LND-ESQ-020/021 and pack codes fail it as before
+item: MCP: `schema_diff` (old, new as .lnd text; optional others, the other packs) and `schema_impact` (changes as .lnd text) are read-only and need no token; a missing argument is an error. Apply is CLI-only
+@@
+
+@note n-strict
+type: reference
+
+How `--strict` tells an old use from a new one. Index dates cannot: a rebuilt index (`scan --fresh`, a fresh clone in CI) dates every block at indexing time. So apply writes into the tombstone, as `baseline: PATH#HASH, …`, the workspace-relative file path and the anchor hash (12 hex, as in citations `PATH#ID@HASH`) of every block that used the retired name at that moment. A use is old only when its exact `PATH#HASH` is in the baseline; any other is new. The answer depends only on the files: the same after `scan --fresh` or in a clone. Consequences: an old block copied to another file is a new use; moving or renaming a file makes its uses new; an old use that is edited gets a new hash and counts as new. Touching such a use is the moment to migrate it. Backward compatibility: a bare `HASH` entry (written by 5bb50cf) matches by content in any file, so it cannot tell an old block from a copy of it; `schema check` warns about each one with LND-CHG-017. `schema apply` (any change file, even one whose changes are all already applied) migrates such an entry to `PATH#HASH` when blocks using the retired name have that hash in exactly one file today; `--dry-run` shows it, only the pack and its `pack.lock` line are rewritten, and a second run changes nothing. With several files (an old block copied before the migration) or none, apply never guesses: the entry stays and keeps warning. While it stays, every block with that hash passes `--strict` and the LND-CHG-017 warning names the files: fix it by deleting the copies and running apply, or by writing the right `PATH#HASH` by hand and running `schema lock`. A tombstone without `baseline:` (written by hand, or before baselines) grandfathers every use. Apply reads the uses from the index after a refresh; uses outside the indexed workspace are not seen.
+@@
+
+---
+
+@heading h-future
+text: Not covered yet
+level: 1
+@@
+
+@features f-future
+title: Future work
+item: Instance-level changes: merging or splitting blocks (two shipments become one), with tombstones and anchor redirects. KGCL does not cover them either
+item: Removing an alias or a relation, and adding a type or field, as operations
+item: Proposed changes stored inside the pack itself (provisional mode) instead of a separate file
+item: A pack version bump on apply: today the lock key keeps the version and only the sha256 changes
+@@

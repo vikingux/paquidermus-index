@@ -1,0 +1,576 @@
+{
+ "version": 2,
+ "descripcion": "Tabla única es↔en de nombres de TIPO de bloque. Canónico = en; es = alias aceptado y normalizado. Solo tipos: las claves de campo no cambian. Fuente de verdad: paquidermus/internal/lnd/tipos-es-en.json; las copias (lnd_check v13, kit) se verifican por sha256. Los alias extra (zh, grafías viejas) siguen en el registro lnd-esquema.lnd; «alias» en una fila es un nombre anterior que se sigue aceptando en todas las implementaciones. «reservados» son nombres que NO son alias de ningún tipo.",
+ "decididas": "q-t01…q-t11 decididas el 2026-11-11 (NOTAS_crimeo_1111.lnd, f-tipos): producto sin cambio; meta→goal; paquete→package; carril→lane; perfil-persona→persona; cita no es alias de quote; retira→retire; historia→story; repaso→review-session; tarifa→rate; claves de campo en español (a-24 abierta).",
+ "reservados": {
+  "cita": "borrador 1.4 §15.2: cita/ancla «doc · @tipo id · h:12hex»; no es nombre de tipo"
+ },
+ "tipos": [
+  {
+   "en": "action",
+   "es": "accion",
+   "familia": "productividad",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "claim",
+   "es": "afirmacion",
+   "familia": "conocimiento",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "files",
+   "es": "archivos",
+   "familia": "archivos",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "ascii",
+   "es": "ascii",
+   "familia": "texto",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "audio",
+   "es": "audio",
+   "familia": "medios",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "blogpost",
+   "es": "blogpost",
+   "familia": "blog",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "callout",
+   "es": "aviso",
+   "familia": "texto",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "field",
+   "es": "campo",
+   "familia": "sistema",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "lane",
+   "es": "carril",
+   "familia": "bpm",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "cart",
+   "es": "carrito",
+   "familia": "ecommerce",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "code",
+   "es": "codigo",
+   "familia": "texto",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "columns",
+   "es": "columnas",
+   "familia": "web",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "comment",
+   "es": "comentario",
+   "familia": "texto",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "gateway",
+   "es": "compuerta",
+   "familia": "bpm",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "config",
+   "es": "config",
+   "familia": "sistema",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "cta",
+   "es": "cta",
+   "familia": "web",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "decision",
+   "es": "decision",
+   "familia": "conocimiento",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "download",
+   "es": "descarga",
+   "familia": "web",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "design",
+   "es": "diseno",
+   "familia": "diseno",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "divider",
+   "es": "divisor",
+   "familia": "texto",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "example",
+   "es": "ejemplo",
+   "familia": "texto",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "embed",
+   "es": "embed",
+   "familia": "medios",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "link",
+   "es": "enlace",
+   "familia": "web",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "entity",
+   "es": "entidad",
+   "familia": "conocimiento",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "schema",
+   "es": "esquema",
+   "familia": "sistema",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "experience",
+   "es": "experiencia",
+   "familia": "conocimiento",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "faq",
+   "es": "faq",
+   "familia": "web",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "phase",
+   "es": "fase",
+   "familia": "productividad",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "features",
+   "es": "caracteristicas",
+   "familia": "texto",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "feed",
+   "es": "feed",
+   "familia": "fuentes-externas",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "form",
+   "es": "formulario",
+   "familia": "web",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "source",
+   "es": "fuente",
+   "familia": "conocimiento",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "gallery",
+   "es": "galeria",
+   "familia": "medios",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "chart",
+   "es": "grafico",
+   "familia": "dataviz",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "heading",
+   "es": "encabezado",
+   "familia": "texto",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "hero",
+   "es": "hero",
+   "familia": "web",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "milestone",
+   "es": "hito",
+   "familia": "productividad",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "iframe",
+   "es": "incrustado",
+   "familia": "medios",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "image",
+   "es": "imagen",
+   "familia": "medios",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "issue",
+   "es": "incidencia",
+   "familia": "fuentes-externas",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "kpi",
+   "es": "kpi",
+   "familia": "dataviz",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "linkset",
+   "es": "enlaces",
+   "familia": "web",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "mermaid",
+   "es": "mermaid",
+   "familia": "dataviz",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "goal",
+   "es": "meta",
+   "familia": "productividad",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "moved",
+   "es": "movido",
+   "familia": "archivos",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "note",
+   "es": "nota",
+   "familia": "texto",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "package",
+   "es": "paquete",
+   "familia": "productividad",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "step",
+   "es": "paso",
+   "familia": "bpm",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "paylink",
+   "es": "paylink",
+   "familia": "ecommerce",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "order",
+   "es": "pedido",
+   "familia": "ecommerce",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "playlist",
+   "es": "lista_reproduccion",
+   "familia": "medios",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "process",
+   "es": "proceso",
+   "familia": "bpm",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "product",
+   "es": "producto-tienda",
+   "familia": "ecommerce",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "producto",
+   "es": "producto",
+   "familia": "producto",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "persona",
+   "es": "perfil-persona",
+   "familia": "web",
+   "origen": "registro 1.3",
+   "alias": [
+    "profile"
+   ]
+  },
+  {
+   "en": "prompt",
+   "es": "prompt",
+   "familia": "ia",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "quote",
+   "es": "quote",
+   "familia": "texto",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "repo",
+   "es": "repo",
+   "familia": "fuentes-externas",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "runbook",
+   "es": "runbook",
+   "familia": "productividad",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "secret",
+   "es": "secreto",
+   "familia": "seguridad",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "series",
+   "es": "serie",
+   "familia": "blog",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "stat",
+   "es": "dato",
+   "familia": "dataviz",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "stream",
+   "es": "stream",
+   "familia": "medios",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "table",
+   "es": "tabla",
+   "familia": "datos",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "board",
+   "es": "tablero",
+   "familia": "productividad",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "task",
+   "es": "tarea",
+   "familia": "productividad",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "tasklist",
+   "es": "tasklist",
+   "familia": "productividad",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "timeline",
+   "es": "timeline",
+   "familia": "productividad",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "type",
+   "es": "tipo",
+   "familia": "sistema",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "variant",
+   "es": "variante",
+   "familia": "ecommerce",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "video",
+   "es": "video",
+   "familia": "medios",
+   "origen": "registro 1.3"
+  },
+  {
+   "en": "wireframe",
+   "es": "wireframe",
+   "familia": "diseno",
+   "origen": "spec-1.3 §6"
+  },
+  {
+   "en": "tombstone",
+   "es": "tumba",
+   "familia": "sistema",
+   "origen": "borrador 1.4"
+  },
+  {
+   "en": "pack",
+   "es": "pack",
+   "familia": "sistema",
+   "origen": "borrador 1.4"
+  },
+  {
+   "en": "retire",
+   "es": "retira",
+   "familia": "sistema",
+   "origen": "borrador 1.4"
+  }
+ ],
+ "propuestos_kit": {
+  "nota": "Tipos que solo conoce el renderizador del kit. NO se aplican (no están en el registro, 1.3 §10 regla 1): un @receta sigue siendo «receta», tipo desconocido. Se aplican cuando entren al registro.",
+  "tipos": [
+   {
+    "en": "article",
+    "es": "articulo",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "contact",
+    "es": "contacto",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "episode",
+    "es": "episodio",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "event",
+    "es": "evento",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "expense",
+    "es": "gasto",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "habit",
+    "es": "habito",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "story",
+    "es": "historia",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "schedule",
+    "es": "horario",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "menu",
+    "es": "menu",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "payment",
+    "es": "pago",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "play",
+    "es": "play",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "progress",
+    "es": "progreso",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "recipe",
+    "es": "receta",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "review-session",
+    "es": "repaso",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "routine",
+    "es": "rutina",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "rate",
+    "es": "tarifa",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "transcript",
+    "es": "transcripcion",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   },
+   {
+    "en": "trip",
+    "es": "viaje",
+    "familia": "otro",
+    "origen": "kit 3.2 (renderizador; fuera del registro)"
+   }
+  ]
+ }
+}

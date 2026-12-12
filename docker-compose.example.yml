@@ -1,0 +1,63 @@
+# Paquidermus server + optional copyparty drop box, sharing one data volume.
+#   cp docker-compose.example.yml docker-compose.yml && docker compose up -d --build
+# Easypanel: create a «Compose» service with this file; map the domains in the UI (it runs Traefik for you).
+# Secrets come from the environment (Easypanel «Environment» tab or a local .env), never from files in git.
+#
+# Layout of the volume (/data in paquidermus, /w in copyparty):
+#   /data/server.lnd            tokens (sha256 or secret://env/VAR) and server settings (created on first start)
+#   /data/config.template.lnd   optional: copied into every new namespace (e.g. the SIE embeddings block)
+#   /data/<ns>/inbox/           originals dropped by agents (PUT /ingest) or people (copyparty)
+#   /data/<ns>/digest/          .lnd digests, rebuilt when an original changes
+#   /data/<ns>/VFS.md           layout guide for agents
+
+services:
+  paquidermus:
+    build: .
+    image: paquidermus:v0.5.1
+    restart: unless-stopped
+    environment:
+      PAQUIDERMUS_ROOT: /data
+      # referenced as «embeddings_basic_auth: secret://env/SIE_BASIC_AUTH» in config.template.lnd
+      SIE_BASIC_AUTH: ${SIE_BASIC_AUTH:-}
+      # optional token from env: «hash: secret://env/PQ_TOKEN_OPS» in a @token block of server.lnd
+      PQ_TOKEN_OPS: ${PQ_TOKEN_OPS:-}
+    volumes:
+      - pq-data:/data
+    ports:
+      - "127.0.0.1:8080:8080"          # behind Traefik/Easypanel you can drop this
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    # Traefik (plain Docker; Easypanel adds these for you when you map a domain):
+    # labels:
+    #   - traefik.enable=true
+    #   - traefik.http.routers.pq.rule=Host(`index.example.com`)
+    #   - traefik.http.routers.pq.entrypoints=websecure
+    #   - traefik.http.routers.pq.tls.certresolver=letsencrypt
+    #   - traefik.http.services.pq.loadbalancer.server.port=8080
+    #   - traefik.http.middlewares.pq-limit.buffering.maxRequestBodyBytes=104857600
+    #   - traefik.http.routers.pq.middlewares=pq-limit
+
+  # Optional web drop box for people (drag and drop, WebDAV, resumable uploads). MIT licensed,
+  # official unmodified image, separate container: Paquidermus only sees the files it writes.
+  copyparty:
+    image: copyparty/min:latest        # pin a tag in production
+    restart: unless-stopped
+    user: "10001:10001"                # same uid as paquidermus so both can read the inbox
+    volumes:
+      - pq-data:/w
+      - ./deploy/copyparty:/cfg:ro     # every *.conf here is loaded: copyparty.conf + accounts.conf (not in git)
+    ports:
+      - "127.0.0.1:3923:3923"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    # labels:
+    #   - traefik.enable=true
+    #   - traefik.http.routers.drop.rule=Host(`drop.example.com`)
+    #   - traefik.http.routers.drop.entrypoints=websecure
+    #   - traefik.http.routers.drop.tls.certresolver=letsencrypt
+    #   - traefik.http.services.drop.loadbalancer.server.port=3923
+
+volumes:
+  pq-data:

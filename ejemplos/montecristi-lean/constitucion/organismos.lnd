@@ -1,0 +1,418 @@
+# Transferencias, Corte Constitucional y Procuraduría (Arts. 236, 237, 271, 429, 432 a 434, 436 y 440)
+Módulo Lean «Organismos» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-organismos · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-organismos
+titulo: Transferencias, Corte Constitucional y Procuraduría (Arts. 236, 237, 271, 429, 432 a 434, 436 y 440)
+norma: CRE
+modulo: Organismos
+declaraciones: 31
+fuente_lean: LeyesEcuador/Constitucion/Organismos.lean
+
+El piso de las transferencias del Estado central a los gobiernos autónomos
+descentralizados, la integración, renovación y requisitos de la Corte
+Constitucional, la comisión que la designa, y algunas de sus atribuciones.
+@@
+
+@nota cre-organismos-ingresos-estado
+titulo: CRE · IngresosEstado
+norma: CRE
+declaracion: tipo
+seccion: Art. 271: participación de los gobiernos autónomos descentralizados
+modulo: Organismos
+firma: structure IngresosEstado
+
+Ingresos del Estado central en un año, en centavos. `endeudamiento` es la
+parte de los ingresos no permanentes que viene de deuda pública.
+@@
+
+@nota cre-organismos-cumple-art271
+titulo: CRE Art. 271 · cumpleArt271
+norma: CRE
+articulo: 271
+declaracion: definicion
+seccion: Art. 271: participación de los gobiernos autónomos descentralizados
+modulo: Organismos
+firma: def cumpleArt271 (i : IngresosEstado) (aPermanentes aNoPermanentes : Centavos) : Bool
+
+Art. 271:
+
+> Los gobiernos autónomos descentralizados participarán de al menos el quince
+> por ciento de ingresos permanentes y de un monto no inferior al cinco por
+> ciento de los no permanentes correspondientes al Estado central, excepto los
+> de endeudamiento público.
+
+Las dos partes se comprueban por separado y sin redondeo.
+@@
+
+@nota cre-organismos-deuda-no-cuenta
+titulo: CRE · deuda_no_cuenta
+norma: CRE
+declaracion: teorema
+seccion: Art. 271: participación de los gobiernos autónomos descentralizados
+modulo: Organismos
+firma: theorem deuda_no_cuenta (i : IngresosEstado) (k a b : Centavos) : cumpleArt271 { i with noPermanentes
+
+Endeudarse más no sube el piso: la deuda entra a los ingresos no
+permanentes y sale por la excepción.
+@@
+
+@nota cre-organismos-miembros-corte
+titulo: CRE Art. 432 · miembrosCorte
+norma: CRE
+articulo: 432
+declaracion: definicion
+seccion: Art. 432: integración y renovación de la Corte Constitucional
+modulo: Organismos
+firma: def miembrosCorte : Nat
+
+Art. 432: "La Corte Constitucional estará integrada por nueve miembros".
+@@
+
+@nota cre-organismos-anios-periodo-corte
+titulo: CRE Art. 432 · aniosPeriodoCorte
+norma: CRE
+articulo: 432
+declaracion: definicion
+seccion: Art. 432: integración y renovación de la Corte Constitucional
+modulo: Organismos
+firma: def aniosPeriodoCorte : Nat
+
+Art. 432: "Desempeñarán sus cargos por un periodo de nueve años, sin
+reelección inmediata y serán renovados por tercios cada tres años."
+@@
+
+@nota cre-organismos-miembros-por-renovacion
+titulo: CRE · miembrosPorRenovacion
+norma: CRE
+declaracion: definicion
+seccion: Art. 432: integración y renovación de la Corte Constitucional
+modulo: Organismos
+firma: def miembrosPorRenovacion : Nat
+
+Cada renovación cambia a tres jueces.
+@@
+
+@nota cre-organismos-renovacion-coherente
+titulo: CRE · renovacion_coherente
+norma: CRE
+declaracion: teorema
+seccion: Art. 432: integración y renovación de la Corte Constitucional
+modulo: Organismos
+firma: theorem renovacion_coherente : miembrosPorRenovacion * (aniosPeriodoCorte / aniosEntreRenovaciones) = miembrosCorte ∧ aniosEntreRenovaciones * 3 = aniosPeriodo…
+
+Tres renovaciones de tres jueces, una cada tres años, cubren exactamente
+la Corte en un período de nueve años: las tres cifras del artículo son
+coherentes.
+@@
+
+@nota cre-organismos-tercio-que-se-renueva
+titulo: CRE · tercioQueSeRenueva
+norma: CRE
+declaracion: definicion
+seccion: Art. 432: integración y renovación de la Corte Constitucional
+modulo: Organismos
+firma: def tercioQueSeRenueva (k : Nat) : Nat
+
+El tercio (0, 1 o 2) que se renueva en la renovación número `k`.
+@@
+
+@nota cre-organismos-tercio-cada-periodo
+titulo: CRE · tercio_cada_periodo
+norma: CRE
+declaracion: teorema
+seccion: Art. 432: integración y renovación de la Corte Constitucional
+modulo: Organismos
+firma: theorem tercio_cada_periodo (k : Nat) : tercioQueSeRenueva (k + 3) = tercioQueSeRenueva k
+
+Cada tercio vuelve a renovarse tres renovaciones después, es decir, al
+cumplir su período de nueve años.
+@@
+
+@nota cre-organismos-candidatura-corte
+titulo: CRE Art. 433 · CandidaturaCorte
+norma: CRE
+articulo: 433
+declaracion: tipo
+seccion: Art. 433: requisitos para integrar la Corte Constitucional
+modulo: Organismos
+firma: structure CandidaturaCorte
+
+Lo que el Art. 433 necesita saber de una candidatura.
+@@
+
+@nota cre-organismos-sin-directiva-reciente
+titulo: CRE Art. 433 · sinDirectivaReciente
+norma: CRE
+articulo: 433
+declaracion: definicion
+seccion: Art. 433: requisitos para integrar la Corte Constitucional
+modulo: Organismos
+firma: def sinDirectivaReciente : Option Nat → Bool | none => true | some anios => 10 ≤ anios
+
+Art. 433, numeral 5: "No pertenecer ni haber pertenecido en los últimos
+diez años a la directiva de ningún partido o movimiento político."
+@@
+
+@nota cre-organismos-cumple-art433
+titulo: CRE Art. 433 · cumpleArt433
+norma: CRE
+articulo: 433
+declaracion: definicion
+seccion: Art. 433: requisitos para integrar la Corte Constitucional
+modulo: Organismos
+firma: def cumpleArt433 (c : CandidaturaCorte) : Bool
+
+Art. 433: ser ecuatoriano y estar "en ejercicio de sus derechos
+políticos", "Tener título de tercer nivel en Derecho legalmente reconocido en
+el país", haber ejercido "por un lapso mínimo de diez años", "Demostrar
+probidad y ética" y no haber integrado una directiva partidista en los
+últimos diez años.
+@@
+
+@nota cre-organismos-designable-corte
+titulo: CRE Art. 433 · designableCorte
+norma: CRE
+articulo: 433
+declaracion: definicion
+seccion: Art. 433: requisitos para integrar la Corte Constitucional
+modulo: Organismos
+firma: def designableCorte (c : CandidaturaCorte) : Bool
+
+Puede ser designado quien cumple el Art. 433 y no viene del período
+anterior ("sin reelección inmediata", Art. 432).
+@@
+
+@nota cre-organismos-directivo-no-designable
+titulo: CRE · directivo_no_designable
+norma: CRE
+declaracion: teorema
+seccion: Art. 433: requisitos para integrar la Corte Constitucional
+modulo: Organismos
+firma: theorem directivo_no_designable (c : CandidaturaCorte) (h : c.aniosDesdeDirectiva = some 0) : designableCorte c = false
+
+Quien integra hoy la directiva de un partido no puede ser juez de la
+Corte.
+@@
+
+@nota cre-organismos-sin-reeleccion-inmediata
+titulo: CRE · sin_reeleccion_inmediata
+norma: CRE
+declaracion: teorema
+seccion: Art. 433: requisitos para integrar la Corte Constitucional
+modulo: Organismos
+firma: theorem sin_reeleccion_inmediata (c : CandidaturaCorte) (h : c.miembroPeriodoAnterior = true) : designableCorte c = false
+
+Un juez que termina su período no puede ser designado para el siguiente.
+@@
+
+@nota cre-organismos-funciones-comision
+titulo: CRE Art. 434 · funcionesComision
+norma: CRE
+articulo: 434
+declaracion: definicion
+seccion: Arts. 434 y 436: comisión calificadora y atribuciones de la Corte
+modulo: Organismos
+firma: def funcionesComision : Nat
+
+Art. 434: la comisión calificadora "estará integrada por dos personas
+nombradas por cada una de las funciones, Legislativa, Ejecutiva y de
+Transparencia y Control Social".
+@@
+
+@nota cre-organismos-una-funcion-no-hace-mayoria
+titulo: CRE · una_funcion_no_hace_mayoria
+norma: CRE
+declaracion: teorema
+seccion: Arts. 434 y 436: comisión calificadora y atribuciones de la Corte
+modulo: Organismos
+firma: theorem una_funcion_no_hace_mayoria (v : Nat) (hv : v ≤ personasPorFuncion) : mayoriaAbsoluta v integrantesComision = false
+rel: interpretada_por @(i-33)
+
+Una sola función, con sus dos personas, no reúne la mayoría absoluta de la
+comisión. El texto no dice cómo decide la comisión (I-33).
+@@
+
+@nota cre-organismos-control-de-oficio-estado-excepcion
+titulo: CRE Art. 436 · controlDeOficioEstadoExcepcion
+norma: CRE
+articulo: 436
+declaracion: definicion
+seccion: Arts. 434 y 436: comisión calificadora y atribuciones de la Corte
+modulo: Organismos
+firma: def controlDeOficioEstadoExcepcion (suspendeDerechos : Bool) : Bool
+
+Art. 436, numeral 8: "Efectuar de oficio y de modo inmediato el control de
+constitucionalidad de las declaratorias de los estados de excepción, cuando
+impliquen la suspensión de derechos constitucionales."
+@@
+
+@nota cre-organismos-puede-en-terna-procuraduria
+titulo: CRE Art. 236 · puedeEnTernaProcuraduria
+norma: CRE
+articulo: 236
+declaracion: definicion
+seccion: Arts. 236 y 237: Procuraduría General del Estado
+modulo: Organismos
+firma: def puedeEnTernaProcuraduria (c : CandidaturaCorte) : Bool
+
+Art. 236: los integrantes de la terna "deberán reunir los mismos requisitos exigidos
+para ser miembros de la Corte Constitucional".
+@@
+
+@nota cre-organismos-asesoria-vinculante
+titulo: CRE Art. 237 · asesoriaVinculante
+norma: CRE
+articulo: 237
+declaracion: definicion
+seccion: Arts. 236 y 237: Procuraduría General del Estado
+modulo: Organismos
+firma: def asesoriaVinculante (temaDeOtraAutoridad : Bool) : Bool
+
+Art. 237, numeral 3: el asesoramiento del Procurador es "con carácter vinculante,
+sobre la inteligencia o aplicación de la ley, en aquellos temas en que la Constitución o
+la ley no otorguen competencias a otras autoridades u organismos".
+@@
+
+@nota cre-organismos-expide-provisional
+titulo: CRE Art. 436 · expideProvisional
+norma: CRE
+articulo: 436
+declaracion: definicion
+seccion: Arts. 236 y 237: Procuraduría General del Estado
+modulo: Organismos
+firma: def expideProvisional (plazoVencido omisionPersiste : Bool) : Bool
+
+Art. 436, numeral 10: "Si transcurrido el plazo la omisión persiste, la Corte,
+de manera provisional, expedirá la norma o ejecutará el acto omitido, de acuerdo
+con la ley."
+@@
+
+@nota cre-organismos-sin-provisional-si-se-corrige
+titulo: CRE · sin_provisional_si_se_corrige
+norma: CRE
+declaracion: teorema
+seccion: Arts. 236 y 237: Procuraduría General del Estado
+modulo: Organismos
+firma: theorem sin_provisional_si_se_corrige (plazoVencido : Bool) : expideProvisional plazoVencido false = false
+
+Si la omisión se corrige a tiempo, la Corte no expide nada provisional.
+@@
+
+@nota cre-organismos-sin-provisional-antes-del-plazo
+titulo: CRE · sin_provisional_antes_del_plazo
+norma: CRE
+declaracion: teorema
+seccion: Arts. 236 y 237: Procuraduría General del Estado
+modulo: Organismos
+firma: theorem sin_provisional_antes_del_plazo (omisionPersiste : Bool) : expideProvisional false omisionPersiste = false
+
+Antes de vencer el plazo, la Corte no puede actuar de manera provisional.
+@@
+
+@nota cre-organismos-anios-procurador
+titulo: CRE Art. 235 · aniosProcurador
+norma: CRE
+articulo: 235
+declaracion: definicion
+seccion: Arts. 235, 428, 431, 435 y 437: Procuraduría y Corte Constitucional
+modulo: Organismos
+firma: def aniosProcurador : Nat
+
+Art. 235: el Procurador "designado para un período de cuatro años".
+@@
+
+@nota cre-organismos-plazo-corte-consulta
+titulo: CRE Art. 428 · plazoCorteConsulta
+norma: CRE
+articulo: 428
+declaracion: definicion
+seccion: Arts. 235, 428, 431, 435 y 437: Procuraduría y Corte Constitucional
+modulo: Organismos
+firma: def plazoCorteConsulta : Nat
+
+Art. 428: "en un plazo no mayor a cuarenta y cinco días, resolverá sobre la
+constitucionalidad de la norma".
+@@
+
+@nota cre-organismos-puede-accionar-perjudicado
+titulo: CRE Art. 428 · puedeAccionarPerjudicado
+norma: CRE
+articulo: 428
+declaracion: definicion
+seccion: Arts. 235, 428, 431, 435 y 437: Procuraduría y Corte Constitucional
+modulo: Organismos
+firma: def puedeAccionarPerjudicado (dias : Nat) (seHaPronunciado : Bool) : Bool
+
+Art. 428: "Si transcurrido el plazo previsto la Corte no se pronuncia, el perjudicado
+podrá interponer la acción correspondiente."
+@@
+
+@nota cre-organismos-puede-destituir-miembro-cc
+titulo: CRE Art. 431 · puedeDestituirMiembroCC
+norma: CRE
+articulo: 431
+declaracion: definicion
+seccion: Arts. 235, 428, 431, 435 y 437: Procuraduría y Corte Constitucional
+modulo: Organismos
+firma: def puedeDestituirMiembroCC (votos miembros : Nat) : Bool
+
+Art. 431: "Su destitución será decidida por las dos terceras partes de los integrantes de
+la Corte Constitucional".
+@@
+
+@nota cre-organismos-anios-presidencia-cc
+titulo: CRE Art. 435 · aniosPresidenciaCC
+norma: CRE
+articulo: 435
+declaracion: definicion
+seccion: Arts. 235, 428, 431, 435 y 437: Procuraduría y Corte Constitucional
+modulo: Organismos
+firma: def aniosPresidenciaCC : Nat
+
+Art. 435: el Presidente y el Vicepresidente de la Corte "desempeñarán sus funciones
+durante tres años, y no podrán ser reelegidos de forma inmediata".
+@@
+
+@nota cre-organismos-admite-accion-extraordinaria
+titulo: CRE Art. 437 · admiteAccionExtraordinaria
+norma: CRE
+articulo: 437
+declaracion: definicion
+seccion: Arts. 235, 428, 431, 435 y 437: Procuraduría y Corte Constitucional
+modulo: Organismos
+firma: def admiteAccionExtraordinaria (firme violacionDeDerechos : Bool) : Bool
+
+Art. 437: para admitir la acción extraordinaria, la Corte constata que las decisiones
+sean "firmes o ejecutoriados" y que se haya violado "el debido proceso u otros derechos
+reconocidos en la Constitución".
+@@
+
+@nota cre-organismos-decide-el-pleno
+titulo: CRE Art. 429 · decideElPleno
+norma: CRE
+articulo: 429
+declaracion: definicion
+seccion: Arts. 429 y 440: pleno y firmeza de las decisiones de la Corte
+modulo: Organismos
+firma: def decideElPleno (atribucionConstitucional : Bool) : Bool
+
+Art. 429: "Las decisiones relacionadas con las atribuciones previstas en la Constitución
+serán adoptadas por el pleno de la Corte."
+@@
+
+@nota cre-organismos-admite-apelacion
+titulo: CRE Art. 440 · admiteApelacion
+norma: CRE
+articulo: 440
+declaracion: definicion
+seccion: Arts. 429 y 440: pleno y firmeza de las decisiones de la Corte
+modulo: Organismos
+firma: def admiteApelacion (decisionDeLaCorteConstitucional : Bool) : Bool
+
+Art. 440: "Las sentencias y los autos de la Corte Constitucional tendrán el carácter de
+definitivos e inapelables."
+@@

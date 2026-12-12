@@ -1,0 +1,114 @@
+# SPEC 1.3 proposal: 9 new blocks
+Blocks the group proposed and the owner adopted on 2026-11-04: ecommerce, blog, goals, charts, BPM and external sources. **Assumption:** this is a proposal; the official SPEC lives in lnd-format and is not touched from here. Paquidermus already knows them through its data schema, with no code change.
+
+// profile: lnd-1.1 · scope: spec/proposal-1.3 · id: spec-propuesta-1-3 · suggested_views: web, slides
+
+---
+
+@heading h-reglas
+text: Common rules
+level: 1
+@@
+
+@features f-reglas
+title: How they were designed
+item: An unknown type is still not an error: a 1.1 reader shows it as a generic block
+item: Relations go in fields holding an id or @(id), never in free text
+item: Quantities and prices as integers of the smallest unit (cents), as in the Quoter
+item: External data with a snapshot: date and hash, so the document does not change by itself
+item: English canonical name for every type and key (d-idiomas-1111), Spanish as alias; Paquidermus's schema registers them. Keys marked *(es)* have no English name in `lexico.json` yet
+@@
+
+---
+
+@heading h-ecommerce
+text: Ecommerce
+level: 1
+@@
+
+@table t-ecommerce
+title: cart, order and variant
+
+| Block | Spanish alias | Keys | Relations |
+|---|---|---|---|
+| cart | carrito | repeatable item (product or variant, cantidad *(es)*, precio *(es)*), currency, total *(es)* | item to @(variante) or @(product) |
+| order | pedido | status, cart, currency, total *(es)*, date, cliente *(es)* | cart: del_carrito |
+| variant | variante | product, sku, precio *(es)*, repeatable atributo *(es)* (size, color), stock *(es)* | product: variante_de |
+@@
+
+@code c-ecommerce
+code_lang: lnd
+title: Minimal example
+
+.@variant v-cafe-250
+product: @(p-cafe)
+sku: CAF-250
+precio: 899
+atributo: weight | 250 g
+.@@
+
+.@order o-1001
+status: pending
+cart: @(c-1001)
+currency: USD
+total: 1798
+.@@
+@@
+
+---
+
+@heading h-blog
+text: Blog and goals
+level: 1
+@@
+
+@table t-blog
+title: series and goal
+
+| Block | Spanish alias | Keys | Relations |
+|---|---|---|---|
+| series | serie | title, descripcion *(es)*, order (date or manual), status | each blogpost with series: en_serie |
+| goal | meta (also okr) | title, target, progress (0 to 100), owner, date, parent | parent: parte_de (nested OKR) |
+@@
+
+---
+
+@heading h-dataviz
+text: Charts, BPM and feeds
+level: 1
+@@
+
+@table t-resto
+title: chart, lane, gateway and feed
+
+| Block | Spanish alias | Keys | Relations |
+|---|---|---|---|
+| chart | grafico | type (bars, line, pie, area), eje_x *(es)*, eje_y *(es)*, repeatable series, data | data: datos_de to a @(table) |
+| lane | carril | title, rol *(es)*, process, order | process: del_proceso; each step with lane: en_carril |
+| gateway | compuerta | type (xor, and, or), question, repeatable salida *(es)* (condition and @(paso)) | salida: mentions the target step |
+| feed | none | https url, format (rss, json), date, hash, cache, max *(es)* | local snapshot in cache |
+@@
+
+@code c-bpm
+code_lang: lnd
+title: BPM example
+
+.@lane cr-ventas
+title: Sales
+process: @(pr-cotizar)
+.@@
+
+.@gateway g-aprobado
+type: xor
+question: Does the customer approve?
+salida: yes | @(ps-facturar)
+salida: no | @(ps-ajustar)
+.@@
+@@
+
+@note n-pendientes
+type: pending
+verify: yes
+
+Still to decide in lnd-format: validation of `progress` (0 to 100), which domains `feed` accepts, and whether `chart` can read from a `@stat`. Paquidermus does not validate these keys: it only indexes them as facets and relations.
+@@

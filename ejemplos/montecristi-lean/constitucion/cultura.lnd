@@ -1,0 +1,98 @@
+# Cultura (Constitución, Arts. 378 y 379)
+Módulo Lean «Cultura» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-cultura · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-cultura
+titulo: Cultura (Constitución, Arts. 378 y 379)
+norma: CRE
+modulo: Cultura
+declaraciones: 7
+fuente_lean: LeyesEcuador/Constitucion/Cultura.lean
+
+Quién integra el sistema nacional de cultura y rinde cuentas, y el régimen de los bienes del
+patrimonio cultural del Estado. La Corte Constitucional interpretó el Art. 379 en la sentencia
+0004-09-SIC-CC (Registro Oficial 50, 20 de octubre de 2009); el modelo sigue el texto.
+@@
+
+@nota cre-cultura-integra-el-sistema-de-cultura
+titulo: CRE Art. 378 · integraElSistemaDeCultura
+norma: CRE
+articulo: 378
+declaracion: definicion
+modulo: Cultura
+firma: def integraElSistemaDeCultura (recibeFondosPublicos vinculacionVoluntaria : Bool) : Bool
+
+Art. 378: "El sistema nacional de cultura estará integrado por todas las instituciones del
+ámbito cultural que reciban fondos públicos y por los colectivos y personas que voluntariamente
+se vinculen al sistema."
+@@
+
+@nota cre-cultura-rinde-cuentas
+titulo: CRE Art. 378 · rindeCuentas
+norma: CRE
+articulo: 378
+declaracion: definicion
+modulo: Cultura
+firma: def rindeCuentas (recibeFondosPublicos : Bool) : Bool
+
+Art. 378: "Las entidades culturales que reciban fondos públicos estarán sujetas a control y
+rendición de cuentas."
+@@
+
+@nota cre-cultura-rinde-cuentas-integra
+titulo: CRE · rinde_cuentas_integra
+norma: CRE
+declaracion: teorema
+modulo: Cultura
+firma: theorem rinde_cuentas_integra (f v : Bool) (h : rindeCuentas f = true) : integraElSistemaDeCultura f v = true
+
+Quien rinde cuentas integra el sistema; no al revés: un colectivo vinculado sin fondos
+públicos no rinde cuentas.
+@@
+
+@nota cre-cultura-puede-enajenarse-oembargarse
+titulo: CRE Art. 379 · puedeEnajenarseOEmbargarse
+norma: CRE
+articulo: 379
+declaracion: definicion
+modulo: Cultura
+firma: def puedeEnajenarseOEmbargarse (bienPatrimonialDelEstado : Bool) : Bool
+
+Art. 379: "Los bienes culturales patrimoniales del Estado serán inalienables, inembargables e
+imprescriptibles."
+@@
+
+@nota cre-cultura-adquirido-por-prescripcion
+titulo: CRE · adquiridoPorPrescripcion
+norma: CRE
+declaracion: definicion
+modulo: Cultura
+firma: def adquiridoPorPrescripcion (bienPatrimonialDelEstado : Bool) (aniosDePosesion plazo : Nat) : Bool
+
+Nadie lo adquiere por prescripción, sin importar los años de posesión.
+@@
+
+@nota cre-cultura-comprador
+titulo: CRE · Comprador
+norma: CRE
+declaracion: tipo
+modulo: Cultura
+firma: inductive Comprador
+
+Quién compra un bien del patrimonio cultural que se vende.
+@@
+
+@nota cre-cultura-comprador-2
+titulo: CRE Art. 379 · comprador
+norma: CRE
+articulo: 379
+declaracion: definicion
+modulo: Cultura
+firma: def comprador (estadoEjercePrelacion : Bool) : Comprador
+
+Art. 379: "El Estado tendrá derecho de prelación en la adquisición de los bienes del
+patrimonio cultural". Si el Estado ejerce su derecho, compra él.
+@@

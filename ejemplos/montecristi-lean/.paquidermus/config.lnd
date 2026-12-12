@@ -1,0 +1,45 @@
+# Paquidermus configuration
+Local index settings. The index (index.db) is derived: it can be deleted. Every key goes INSIDE the @config block, before its closing «@@»; keys outside it are ignored (with a warning).
+
+// perfil: lnd-1.1 · ámbito: paquidermus/config
+
+@config paquidermus
+extension: .lnd
+ignore: .git
+ignore: node_modules
+ignore: INDEX.lnd
+// Embeddings (paquidermus-vec). Default: local Ollama. Uncomment to change.
+// embeddings: yes
+// embeddings_url: http://localhost:11434
+// embeddings_model: nomic-embed-text
+// Remote OpenAI-compatible server (e.g. self-hosted SIE):
+// embeddings_url: https://YOUR-SIE-HOST/v1
+// embeddings_model: BAAI/bge-m3
+// embeddings_api_key: secret://env/SIE_API_KEY
+// embeddings_basic_auth: secret://env/SIE_BASIC_AUTH
+// embeddings_api_key_header: x-api-key
+// embeddings_batch: 8
+// embeddings_timeout: 300s
+// embeddings_max_chars: 2000
+// Per-endpoint limits (shared by every namespace using the URL):
+// embeddings_concurrency: 1
+// embeddings_rate: 2
+// Emergency fallback serving the SAME model (off | auto | always):
+// embeddings_fallback: auto
+// embeddings_fallback_url: https://BACKUP-HOST/v1
+// embeddings_fallback_api_key: secret://env/EMBEDDINGS_FALLBACK_KEY
+// embeddings_fallback_after: 3
+// embeddings_fallback_cooldown: 5m
+// Optional local multilingual tier (MIT open weights, served by Text Embeddings Inference):
+// embeddings_url: http://localhost:8082/v1
+// embeddings_model: hindsight-ai/hs-embed-1
+// Memory Defense (opt-in, off by default): redact or block secrets and PII before indexing.
+memory_defense: redact
+// memory_defense_kinds: all
+// rerank: yes
+// rerank_url: http://localhost:8081
+// rerank_model: hindsight-ai/hs-rerank-1
+// rerank_top: 30
+@@
+
+Secrets are only read from env vars (secret://env/VAR), never written here. Basic auth env value is user:password; key and basic together need embeddings_api_key_header x-api-key. Changing the model or prefixes requires «embed --regenerate».

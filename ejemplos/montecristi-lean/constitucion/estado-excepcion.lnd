@@ -1,0 +1,198 @@
+# Estado de excepción (Constitución, Arts. 164, 165 y 166)
+Módulo Lean «EstadoExcepcion» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-estado-excepcion · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-estado-excepcion
+titulo: Estado de excepción (Constitución, Arts. 164, 165 y 166)
+norma: CRE
+modulo: EstadoExcepcion
+declaraciones: 15
+fuente_lean: LeyesEcuador/Constitucion/EstadoExcepcion.lean
+
+Causales, notificación y duración máxima de un decreto de estado de
+excepción. Se modela un solo decreto y su renovación. Un decreto nuevo por
+otra causal queda fuera del modelo (I-20).
+@@
+
+@nota cre-estado-excepcion-causal-excepcion
+titulo: CRE Art. 164 · CausalExcepcion
+norma: CRE
+articulo: 164
+declaracion: tipo
+modulo: EstadoExcepcion
+firma: inductive CausalExcepcion
+
+Art. 164: el estado de excepción procede "en caso de agresión, conflicto
+armado internacional o interno, grave conmoción interna, calamidad pública o
+desastre natural".
+@@
+
+@nota cre-estado-excepcion-decreto-excepcion
+titulo: CRE Art. 166 · DecretoExcepcion
+norma: CRE
+articulo: 166
+declaracion: tipo
+modulo: EstadoExcepcion
+firma: structure DecretoExcepcion
+
+Lo que el Art. 166 necesita saber de un decreto.
+@@
+
+@nota cre-estado-excepcion-notificado-atiempo
+titulo: CRE Art. 166 · notificadoATiempo
+norma: CRE
+articulo: 166
+declaracion: definicion
+modulo: EstadoExcepcion
+firma: def notificadoATiempo (d : DecretoExcepcion) : Bool
+
+Art. 166: el Presidente notificará la declaración "dentro de las cuarenta
+y ocho horas siguientes a la firma del decreto correspondiente".
+@@
+
+@nota cre-estado-excepcion-plazo-maximo-excepcion
+titulo: CRE Art. 166 · plazoMaximoExcepcion
+norma: CRE
+articulo: 166
+declaracion: definicion
+modulo: EstadoExcepcion
+firma: def plazoMaximoExcepcion : Nat
+
+Art. 166: "El decreto de estado de excepción tendrá vigencia hasta un
+plazo máximo de sesenta días. Si las causas que lo motivaron persisten podrá
+renovarse hasta por treinta días más, lo cual deberá notificarse."
+@@
+
+@nota cre-estado-excepcion-plazos-validos
+titulo: CRE Art. 166 · plazosValidos
+norma: CRE
+articulo: 166
+declaracion: definicion
+modulo: EstadoExcepcion
+firma: def plazosValidos (d : DecretoExcepcion) : Bool
+
+Un decreto cuyos plazos caben en el Art. 166.
+@@
+
+@nota cre-estado-excepcion-dias-vigencia
+titulo: CRE · diasVigencia
+norma: CRE
+declaracion: definicion
+modulo: EstadoExcepcion
+firma: def diasVigencia (d : DecretoExcepcion) : Nat
+
+Días que el decreto rige de hecho. Los días por encima del máximo no
+rigen, y una renovación que no se notifica no cuenta: "Si el Presidente no
+renueva el decreto de estado de excepción o no lo notifica, éste se entenderá
+caducado."
+@@
+
+@nota cre-estado-excepcion-a-lo-sumo-noventa
+titulo: CRE · a_lo_sumo_noventa
+norma: CRE
+declaracion: teorema
+modulo: EstadoExcepcion
+firma: theorem a_lo_sumo_noventa (d : DecretoExcepcion) : diasVigencia d ≤ 90
+
+Ningún estado de excepción rige más de noventa días.
+@@
+
+@nota cre-estado-excepcion-sin-renovacion-sesenta
+titulo: CRE · sin_renovacion_sesenta
+norma: CRE
+declaracion: teorema
+modulo: EstadoExcepcion
+firma: theorem sin_renovacion_sesenta (d : DecretoExcepcion) (h : d.renovacionNotificada = false) : diasVigencia d ≤ 60
+
+Sin renovación notificada, a lo sumo sesenta.
+@@
+
+@nota cre-estado-excepcion-rige-lo-decretado
+titulo: CRE · rige_lo_decretado
+norma: CRE
+declaracion: teorema
+modulo: EstadoExcepcion
+firma: theorem rige_lo_decretado (d : DecretoExcepcion) (h : plazosValidos d = true) (hn : d.renovacionNotificada = true) : diasVigencia d = d.dias + d.renovacion
+
+Si los plazos del decreto son válidos y la renovación se notificó, rige
+exactamente lo que dice.
+@@
+
+@nota cre-estado-excepcion-derecho-excepcion
+titulo: CRE Art. 165 · DerechoExcepcion
+norma: CRE
+articulo: 165
+declaracion: tipo
+seccion: Art. 165: derechos suspendibles y medidas durante el estado de excepción
+modulo: EstadoExcepcion
+firma: inductive DerechoExcepcion
+
+Derechos y medidas que menciona el Art. 165.
+@@
+
+@nota cre-estado-excepcion-suspendible
+titulo: CRE Art. 165 · suspendible
+norma: CRE
+articulo: 165
+declaracion: definicion
+seccion: Art. 165: derechos suspendibles y medidas durante el estado de excepción
+modulo: EstadoExcepcion
+firma: def suspendible : DerechoExcepcion → Bool | .domicilio | .correspondencia | .transito | .asociacionReunion | .informacion => true | _ => false
+
+Art. 165: "únicamente podrá suspender o limitar el ejercicio del derecho a la
+inviolabilidad de domicilio, inviolabilidad de correspondencia, libertad de
+tránsito, libertad de asociación y reunión, y libertad de información". Todo lo
+demás queda fuera.
+@@
+
+@nota cre-estado-excepcion-destino-fondos
+titulo: CRE · DestinoFondos
+norma: CRE
+declaracion: tipo
+seccion: Art. 165: derechos suspendibles y medidas durante el estado de excepción
+modulo: EstadoExcepcion
+firma: inductive DestinoFondos
+
+Destino de un fondo público.
+@@
+
+@nota cre-estado-excepcion-puede-reasignar-fondos
+titulo: CRE Art. 165 · puedeReasignarFondos
+norma: CRE
+articulo: 165
+declaracion: definicion
+seccion: Art. 165: derechos suspendibles y medidas durante el estado de excepción
+modulo: EstadoExcepcion
+firma: def puedeReasignarFondos : DestinoFondos → Bool | .otro => true | _ => false
+
+Art. 165, numeral 2: "Utilizar los fondos públicos destinados a otros fines,
+excepto los correspondientes a salud y educación."
+@@
+
+@nota cre-estado-excepcion-vida-no-suspendible
+titulo: CRE Art. 165 · vida_no_suspendible
+norma: CRE
+articulo: 165
+declaracion: teorema
+seccion: Art. 165: derechos suspendibles y medidas durante el estado de excepción
+modulo: EstadoExcepcion
+firma: theorem vida_no_suspendible : suspendible .vida = false
+
+La vida y el debido proceso no pueden suspenderse en un estado de excepción
+(Art. 165).
+@@
+
+@nota cre-estado-excepcion-salud-y-educacion-protegidos
+titulo: CRE Art. 165 · salud_y_educacion_protegidos
+norma: CRE
+articulo: 165
+declaracion: teorema
+seccion: Art. 165: derechos suspendibles y medidas durante el estado de excepción
+modulo: EstadoExcepcion
+firma: theorem salud_y_educacion_protegidos : puedeReasignarFondos .salud = false ∧ puedeReasignarFondos .educacion = false
+
+Los fondos de salud y educación no pueden reasignarse (Art. 165, numeral 2).
+@@

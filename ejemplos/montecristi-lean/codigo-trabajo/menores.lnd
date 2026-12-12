@@ -1,0 +1,90 @@
+# Trabajo de niños, niñas y adolescentes (Código del Trabajo, Arts. 134 y 136)
+Módulo Lean «Menores» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-ct-menores · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota ct-menores
+titulo: Trabajo de niños, niñas y adolescentes (Código del Trabajo, Arts. 134 y 136)
+norma: CT
+modulo: Menores
+declaraciones: 6
+fuente_lean: LeyesEcuador/CodigoTrabajo/Menores.lean
+
+Aquí se prueba que el Código no es menos protector que el Art. 46.2 de la
+Constitución.
+@@
+
+@nota ct-menores-trabajo-prohibido
+titulo: CT Art. 134 · trabajoProhibido
+norma: CT
+articulo: 134
+declaracion: definicion
+modulo: Menores
+firma: def trabajoProhibido (edad : Nat) : Bool
+
+Art. 134: "Prohíbese toda clase de trabajo, por cuenta ajena, a los
+niños, niñas y adolescentes menores de quince años. El empleador que viole
+esta prohibición pagará al menor de quince años el doble de la remuneración
+[...]"
+@@
+
+@nota ct-menores-art134-conforme-art46
+titulo: CT Art. 134 · art134_conforme_art46
+norma: CT
+articulo: 134
+declaracion: teorema
+modulo: Menores
+firma: theorem art134_conforme_art46 (edad : Nat) (h : trabajoInfantilProhibido edad = true) : trabajoProhibido edad = true
+rel: conforme_a @(cre-trabajo-trabajo-infantil-prohibido)
+
+El Art. 134 prohíbe al menos lo que prohíbe el Art. 46.2 de la
+Constitución.
+@@
+
+@nota ct-menores-remuneracion-debida
+titulo: CT Art. 134 · remuneracionDebida
+norma: CT
+articulo: 134
+declaracion: definicion
+modulo: Menores
+firma: def remuneracionDebida (edad : Nat) (remuneracion : Centavos) : Centavos
+
+Art. 134: lo que debe pagar quien hace trabajar a un menor de quince
+años.
+@@
+
+@nota ct-menores-prohibicion-no-abarata
+titulo: CT · prohibicion_no_abarata
+norma: CT
+declaracion: teorema
+modulo: Menores
+firma: theorem prohibicion_no_abarata (edad : Nat) (remuneracion : Centavos) : remuneracion ≤ remuneracionDebida edad remuneracion
+
+Contratar a un menor de quince años nunca abarata el trabajo.
+@@
+
+@nota ct-menores-jornada-adolescente-valida
+titulo: CT Art. 136 · jornadaAdolescenteValida
+norma: CT
+articulo: 136
+declaracion: definicion
+modulo: Menores
+firma: def jornadaAdolescenteValida (semana : List Nat) : Bool
+
+Art. 136: "El trabajo de los adolescentes que han cumplido quince años,
+no podrá exceder de seis horas diarias y de treinta horas semanales [...]"
+@@
+
+@nota ct-menores-adolescente-mas-estricta
+titulo: CT Art. 136 · adolescente_mas_estricta
+norma: CT
+articulo: 136
+declaracion: teorema
+modulo: Menores
+firma: theorem adolescente_mas_estricta (semana : List Nat) (h : jornadaAdolescenteValida semana = true) : jornadaOrdinariaValida semana = true
+
+Toda jornada válida para un adolescente es válida en general: el
+Art. 136 es más estricto que el Art. 47.
+@@

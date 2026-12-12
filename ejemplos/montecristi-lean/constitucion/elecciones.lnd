@@ -1,0 +1,707 @@
+# Elecciones, partidos y revocatoria del mandato (Constitución, Arts. 105, 106, 107, 109, 110, 112, 113, 114, 117, 143, 218, 220, 222 y 224)
+Módulo Lean «Elecciones» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-elecciones · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-elecciones
+titulo: Elecciones, partidos y revocatoria del mandato (Constitución, Arts. 105, 106, 107, 109, 110, 112, 113, 114, 117, 143, 218, 220, 222 y 224)
+norma: CRE
+modulo: Elecciones
+declaraciones: 52
+fuente_lean: LeyesEcuador/Constitucion/Elecciones.lean
+
+Cuándo hay segunda vuelta presidencial, cuántas veces se puede reelegir una
+autoridad, cuándo y con cuántos votos se revoca un mandato, y cómo se renuevan
+el Consejo Nacional Electoral y el Tribunal Contencioso Electoral.
+@@
+
+@nota cre-elecciones-primera-vuelta
+titulo: CRE Art. 143 · PrimeraVuelta
+norma: CRE
+articulo: 143
+declaracion: tipo
+seccion: Art. 143: primera y segunda vuelta
+modulo: Elecciones
+firma: structure PrimeraVuelta
+
+Lo que el Art. 143 necesita saber de la primera vuelta: los votos del
+binomio más votado, los del segundo y el total de votos válidos.
+@@
+
+@nota cre-elecciones-gana-por-mayoria
+titulo: CRE Art. 143 · ganaPorMayoria
+norma: CRE
+articulo: 143
+declaracion: definicion
+seccion: Art. 143: primera y segunda vuelta
+modulo: Elecciones
+firma: def ganaPorMayoria (v : PrimeraVuelta) : Bool
+
+Art. 143: "La Presidenta o Presidente y la Vicepresidenta o Vicepresidente
+serán elegidos por mayoría absoluta de votos válidos emitidos."
+@@
+
+@nota cre-elecciones-gana-con-cuarenta
+titulo: CRE Art. 143 · ganaConCuarenta
+norma: CRE
+articulo: 143
+declaracion: definicion
+seccion: Art. 143: primera y segunda vuelta
+modulo: Elecciones
+firma: def ganaConCuarenta (v : PrimeraVuelta) : Bool
+
+Art. 143:
+
+> No será necesaria la segunda votación si el binomio que consiguió el primer
+> lugar obtiene al menos el cuarenta por ciento de los votos válidos y una
+> diferencia mayor de diez puntos porcentuales sobre la votación lograda por
+> el binomio ubicado en el segundo lugar.
+
+Los puntos porcentuales se cuentan sobre los votos válidos. La diferencia
+tiene que ser mayor que diez puntos: diez exactos no alcanzan.
+@@
+
+@nota cre-elecciones-sin-segunda-vuelta
+titulo: CRE · sinSegundaVuelta
+norma: CRE
+declaracion: definicion
+seccion: Art. 143: primera y segunda vuelta
+modulo: Elecciones
+firma: def sinSegundaVuelta (v : PrimeraVuelta) : Bool
+
+No hay segunda vuelta si el primero gana por cualquiera de las dos vías.
+@@
+
+@nota cre-elecciones-sin-segunda-vuelta-gana-el-primero
+titulo: CRE · sin_segunda_vuelta_gana_el_primero
+norma: CRE
+declaracion: teorema
+seccion: Art. 143: primera y segunda vuelta
+modulo: Elecciones
+firma: theorem sin_segunda_vuelta_gana_el_primero (v : PrimeraVuelta) (h : v.primero + v.segundo ≤ v.validos) (hs : sinSegundaVuelta v = true) : v.segundo < v.primero
+
+Quien gana sin segunda vuelta tiene más votos que el segundo. Los votos
+de los dos no pueden sumar más que los válidos.
+@@
+
+@nota cre-elecciones-menos-de-cuarenta-hay-segunda
+titulo: CRE · menos_de_cuarenta_hay_segunda
+norma: CRE
+declaracion: teorema
+seccion: Art. 143: primera y segunda vuelta
+modulo: Elecciones
+firma: theorem menos_de_cuarenta_hay_segunda (v : PrimeraVuelta) (h : v.primero * 100 < v.validos * 40) : sinSegundaVuelta v = false
+
+Con menos del 40 % de los votos válidos siempre hay segunda vuelta.
+@@
+
+@nota cre-elecciones-puede-reelegirse-art114
+titulo: CRE Art. 114 · puedeReelegirseArt114
+norma: CRE
+articulo: 114
+declaracion: definicion
+seccion: Art. 114: reelección
+modulo: Elecciones
+firma: def puedeReelegirseArt114 (veces : Nat) : Bool
+
+Art. 114: "Las autoridades de elección popular podrán reelegirse por una
+sola vez, consecutiva o no, para el mismo cargo." `veces` cuenta las veces que
+la persona fue elegida para ese cargo.
+@@
+
+@nota cre-elecciones-art144-es-art114
+titulo: CRE Art. 144 · art144_es_art114
+norma: CRE
+articulo: 144
+declaracion: teorema
+seccion: Art. 114: reelección
+modulo: Elecciones
+firma: theorem art144_es_art114 (c : Candidatura) : puedeReelegirse c = puedeReelegirseArt114 c.vecesElecto
+
+El límite del Art. 144 para la Presidencia es el mismo del Art. 114.
+@@
+
+@nota cre-elecciones-revocatoria-en-plazo
+titulo: CRE Art. 105 · revocatoriaEnPlazo
+norma: CRE
+articulo: 105
+declaracion: definicion
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: def revocatoriaEnPlazo (anio periodo : Nat) : Bool
+
+Art. 105: la solicitud "podrá presentarse una vez cumplido el primero y
+antes del último año del periodo para el que fue electa la autoridad
+cuestionada". `anio` es el año del período en curso, contado desde 1.
+@@
+
+@nota cre-elecciones-revocatoria-segundo-o-tercero
+titulo: CRE · revocatoria_segundo_o_tercero
+norma: CRE
+declaracion: teorema
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: theorem revocatoria_segundo_o_tercero (anio : Nat) : revocatoriaEnPlazo anio 4 = true ↔ anio = 2 ∨ anio = 3
+
+En un período de cuatro años, solo en el segundo y el tercero.
+@@
+
+@nota cre-elecciones-respaldo-revocatoria
+titulo: CRE Art. 105 · respaldoRevocatoria
+norma: CRE
+articulo: 105
+declaracion: definicion
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: def respaldoRevocatoria (esPresidente : Bool) : Nat
+
+Art. 105: "un número no inferior al diez por ciento de personas inscritas
+en el registro electoral correspondiente" y, para la Presidencia, "un número
+no inferior al quince por ciento de inscritos en el registro electoral". En
+centésimas de punto, como en `respaldoMinimo`.
+@@
+
+@nota cre-elecciones-revocar-presidente-pide-mas-que-constituyente
+titulo: CRE Art. 444 · revocar_presidente_pide_mas_que_constituyente
+norma: CRE
+articulo: 444
+declaracion: teorema
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: theorem revocar_presidente_pide_mas_que_constituyente : respaldoMinimo .asambleaConstituyente < respaldoRevocatoria true
+
+Revocar el mandato del Presidente pide más firmas que convocar una
+asamblea constituyente (Art. 444: 12 %).
+@@
+
+@nota cre-elecciones-puede-solicitar-revocatoria
+titulo: CRE Art. 105 · puedeSolicitarRevocatoria
+norma: CRE
+articulo: 105
+declaracion: definicion
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: def puedeSolicitarRevocatoria (esPresidente : Bool) (anio periodo firmas registro : Nat) (yaHubo : Bool) : Bool
+
+Art. 105: "Durante el periodo de gestión de una autoridad podrá realizarse
+sólo un proceso de revocatoria del mandato."
+@@
+
+@nota cre-elecciones-escrutinio
+titulo: CRE Art. 106 · Escrutinio
+norma: CRE
+articulo: 106
+declaracion: tipo
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: structure Escrutinio
+rel: interpretada_por @(i-18)
+
+Lo que el Art. 106 necesita saber de la votación. Los sufragantes son
+todas las personas que votaron, incluidos los votos nulos y blancos (I-18).
+@@
+
+@nota cre-elecciones-aprueba-revocatoria
+titulo: CRE Art. 106 · apruebaRevocatoria
+norma: CRE
+articulo: 106
+declaracion: definicion
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: def apruebaRevocatoria (esPresidente : Bool) (e : Escrutinio) : Bool
+
+Art. 106:
+
+> Para la aprobación de un asunto propuesto a referéndum, consulta popular o
+> revocatoria del mandato, se requerirá la mayoría absoluta de los votos
+> válidos, salvo la revocatoria de la Presidenta o Presidente de la República
+> en cuyo caso se requerirá la mayoría absoluta de los sufragantes.
+@@
+
+@nota cre-elecciones-revocatoria-como-referendum
+titulo: CRE Art. 442 · revocatoria_como_referendum
+norma: CRE
+articulo: 442
+declaracion: teorema
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: theorem revocatoria_como_referendum (e : Escrutinio) : apruebaRevocatoria false e = apruebaReferendum e.si e.validos
+rel: interpretada_por @(i-17)
+
+Para las demás autoridades la regla es la misma que la del referéndum de
+los Arts. 442 y 444: "mayoría absoluta" y "la mitad más uno" se leen igual
+(I-17).
+@@
+
+@nota cre-elecciones-revocar-presidente-mas-dificil
+titulo: CRE · revocar_presidente_mas_dificil
+norma: CRE
+declaracion: teorema
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: theorem revocar_presidente_mas_dificil (e : Escrutinio) (h : e.validos ≤ e.sufragantes) (hp : apruebaRevocatoria true e = true) : apruebaRevocatoria false e =…
+
+Lo que alcanza para revocar al Presidente alcanza para revocar a cualquier
+otra autoridad, porque nunca hay más votos válidos que sufragantes.
+@@
+
+@nota cre-elecciones-dias-para-convocar
+titulo: CRE Art. 106 · diasParaConvocar
+norma: CRE
+articulo: 106
+declaracion: definicion
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: def diasParaConvocar : Nat
+
+Art. 106: el Consejo Nacional Electoral "convocará en el plazo de quince
+días a referéndum, consulta popular o revocatoria del mandato, que deberá
+efectuarse en los siguientes sesenta días".
+@@
+
+@nota cre-elecciones-votacion-en-75-dias
+titulo: CRE · votacion_en_75_dias
+norma: CRE
+declaracion: teorema
+seccion: Arts. 105 y 106: revocatoria del mandato
+modulo: Elecciones
+firma: theorem votacion_en_75_dias : diasParaConvocar + diasParaVotar = 75
+
+Desde que se acepta la solicitud, la votación ocurre a más tardar en 75
+días.
+@@
+
+@nota cre-elecciones-consejeros-cne
+titulo: CRE Art. 218 · consejerosCNE
+norma: CRE
+articulo: 218
+declaracion: definicion
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: def consejerosCNE : Nat
+
+Art. 218: el Consejo Nacional Electoral se integra "por cinco consejeras o
+consejeros principales, que ejercerán sus funciones por seis años".
+@@
+
+@nota cre-elecciones-anios-renovacion-cne
+titulo: CRE Art. 218 · aniosRenovacionCNE
+norma: CRE
+articulo: 218
+declaracion: definicion
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: def aniosRenovacionCNE : Nat
+
+Art. 218: el Consejo "se renovará parcialmente cada tres años, dos miembros
+en la primera ocasión, tres en la segunda, y así sucesivamente".
+@@
+
+@nota cre-elecciones-periodo-completo-renueva-todos
+titulo: CRE · periodo_completo_renueva_todos
+norma: CRE
+declaracion: teorema
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: theorem periodo_completo_renueva_todos : renovadosEn 1 + renovadosEn 2 = consejerosCNE
+
+Dos renovaciones, seis años, renuevan una vez a todos los consejeros.
+@@
+
+@nota cre-elecciones-anios-presidencia-cne
+titulo: CRE Art. 218 · aniosPresidenciaCNE
+norma: CRE
+articulo: 218
+declaracion: definicion
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: def aniosPresidenciaCNE : Nat
+
+Art. 218: la presidencia del Consejo "ejercerán sus cargos por tres años".
+@@
+
+@nota cre-elecciones-puede-ser-consejero-cne
+titulo: CRE Art. 218 · puedeSerConsejeroCNE
+norma: CRE
+articulo: 218
+declaracion: definicion
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: def puedeSerConsejeroCNE (ecuatoriano derechosPoliticos : Bool) : Bool
+
+Art. 218: "Para ser miembro del Consejo Nacional Electoral se requerirá tener
+ciudadanía ecuatoriana y estar en goce de los derechos políticos."
+@@
+
+@nota cre-elecciones-miembros-tce
+titulo: CRE Art. 220 · miembrosTCE
+norma: CRE
+articulo: 220
+declaracion: definicion
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: def miembrosTCE : Nat
+
+Art. 220: el Tribunal tiene "cinco miembros principales, que ejercerán sus
+funciones por seis años", renovados como en el Art. 218.
+@@
+
+@nota cre-elecciones-candidato-tce
+titulo: CRE Art. 220 · CandidatoTCE
+norma: CRE
+articulo: 220
+declaracion: tipo
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: structure CandidatoTCE
+
+Art. 220: para ser miembro del Tribunal se requiere "tener la ciudadanía
+ecuatoriana, estar en goce de los derechos políticos, tener título de tercer
+nivel en Derecho legalmente reconocido en el país y haber ejercido con probidad
+notoria la profesión de abogada o abogado, la judicatura o la docencia
+universitaria en ciencias jurídicas por un lapso mínimo de diez años".
+@@
+
+@nota cre-elecciones-tce-cumple-requisitos-cne
+titulo: CRE Art. 218 · tce_cumple_requisitos_cne
+norma: CRE
+articulo: 218
+declaracion: teorema
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: theorem tce_cumple_requisitos_cne (c : CandidatoTCE) (h : puedeSerMiembroTCE c = true) : puedeSerConsejeroCNE c.ecuatoriano c.derechosPoliticos = true
+
+Quien puede integrar el Tribunal cumple también lo que pide el Art. 218 para
+el Consejo.
+@@
+
+@nota cre-elecciones-designante
+titulo: CRE · Designante
+norma: CRE
+declaracion: tipo
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: inductive Designante
+
+Quién designa a los consejeros y magistrados electorales, y a sus reemplazos.
+@@
+
+@nota cre-elecciones-puede-designar-electorales
+titulo: CRE Art. 224 · puedeDesignarElectorales
+norma: CRE
+articulo: 224
+declaracion: definicion
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: def puedeDesignarElectorales : Designante → Bool | .consejoParticipacion => true | .funcionLegislativa => false
+rel: interpretada_por @(i-27)
+
+Art. 224: los miembros "serán designados por el Consejo de Participación
+Ciudadana y Control Social, previa selección mediante concurso público de
+oposición y méritos". Art. 222: "La Función Legislativa no podrá designar a los
+reemplazos de las personas destituidas." Por eso solo el Consejo designa (I-27).
+@@
+
+@nota cre-elecciones-solo-consejo-designa
+titulo: CRE · solo_consejo_designa
+norma: CRE
+declaracion: teorema
+seccion: Arts. 218, 220, 222 y 224: Consejo Nacional Electoral y Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: theorem solo_consejo_designa (d : Designante) (h : puedeDesignarElectorales d = true) : d = .consejoParticipacion
+
+Solo el Consejo de Participación designa a los miembros electorales.
+@@
+
+@nota cre-elecciones-registro-afiliados-partido
+titulo: CRE Art. 109 · registroAfiliadosPartido
+norma: CRE
+articulo: 109
+declaracion: definicion
+seccion: Arts. 109, 110, 112, 113 y 117: partidos, candidaturas e inhabilidades
+modulo: Elecciones
+firma: def registroAfiliadosPartido (afiliados registroElectoral : Nat) : Bool
+
+Art. 109: el registro de afiliados "no podrá ser menor al uno punto cinco por
+ciento del registro electoral utilizado en el último proceso electoral". Es 3/200.
+@@
+
+@nota cre-elecciones-organizacion-nacional
+titulo: CRE Art. 109 · organizacionNacional
+norma: CRE
+articulo: 109
+declaracion: definicion
+seccion: Arts. 109, 110, 112, 113 y 117: partidos, candidaturas e inhabilidades
+modulo: Elecciones
+firma: def organizacionNacional (provinciasConOrganizacion provincias : Nat) (dosDeLasTresMayores : Bool) : Bool
+
+Art. 109: "Los partidos deberán contar con una organización nacional, que
+comprenderá al menos al cincuenta por ciento de las provincias del país, dos de las
+cuales deberán corresponder a las tres de mayor población".
+@@
+
+@nota cre-elecciones-sin-mitad-de-provincias
+titulo: CRE · sin_mitad_de_provincias
+norma: CRE
+declaracion: teorema
+seccion: Arts. 109, 110, 112, 113 y 117: partidos, candidaturas e inhabilidades
+modulo: Elecciones
+firma: theorem sin_mitad_de_provincias (p t : Nat) (c : Bool) (h : p * 2 < t) : organizacionNacional p t c = false
+
+Con menos de la mitad de las provincias no hay organización nacional.
+@@
+
+@nota cre-elecciones-adquiere-derechos-de-partido
+titulo: CRE Art. 110 · adquiereDerechosDePartido
+norma: CRE
+articulo: 110
+declaracion: definicion
+seccion: Arts. 109, 110, 112, 113 y 117: partidos, candidaturas e inhabilidades
+modulo: Elecciones
+firma: def adquiereDerechosDePartido (eleccionesSucesivas : Nat) : Bool
+
+Art. 110: el movimiento que "en dos elecciones pluripersonales sucesivas obtenga
+al menos el cinco por ciento de votos válidos a nivel nacional" tiene los derechos
+de un partido. `eleccionesSucesivas` cuenta esas elecciones.
+@@
+
+@nota cre-elecciones-firmas-movimiento
+titulo: CRE Art. 112 · firmasMovimiento
+norma: CRE
+articulo: 112
+declaracion: definicion
+seccion: Arts. 109, 110, 112, 113 y 117: partidos, candidaturas e inhabilidades
+modulo: Elecciones
+firma: def firmasMovimiento (respaldos registroJurisdiccion : Nat) : Bool
+
+Art. 112: "Los movimientos políticos requerirán el respaldo de personas inscritas
+en el registro electoral de la correspondiente jurisdicción en un número no inferior
+al uno punto cinco por ciento". Es 3/200.
+@@
+
+@nota cre-elecciones-puede-postular-al-cpccs
+titulo: CRE Art. 112 · puedePostularAlCPCCS
+norma: CRE
+articulo: 112
+declaracion: definicion
+seccion: Arts. 109, 110, 112, 113 y 117: partidos, candidaturas e inhabilidades
+modulo: Elecciones
+firma: def puedePostularAlCPCCS : Bool
+
+Art. 112: "Los partidos y movimientos políticos o sus alianzas no podrán postular
+candidatas o candidatos a las elecciones al Consejo de Participación Ciudadana y
+Control Social".
+@@
+
+@nota cre-elecciones-candidato-popular
+titulo: CRE Art. 113 · CandidatoPopular
+norma: CRE
+articulo: 113
+declaracion: tipo
+seccion: Arts. 109, 110, 112, 113 y 117: partidos, candidaturas e inhabilidades
+modulo: Elecciones
+firma: structure CandidatoPopular
+
+Lo que el Art. 113 necesita saber de quien quiere ser candidato.
+@@
+
+@nota cre-elecciones-inhabilitado
+titulo: CRE Art. 113 · inhabilitado
+norma: CRE
+articulo: 113
+declaracion: definicion
+seccion: Arts. 109, 110, 112, 113 y 117: partidos, candidaturas e inhabilidades
+modulo: Elecciones
+firma: def inhabilitado (c : CandidatoPopular) : Bool
+
+Art. 113: no pueden ser candidatos quienes, entre otros, "tengan contrato con
+el Estado", tengan "sentencia condenatoria ejecutoriada por delitos sancionados con
+reclusión, o por cohecho, enriquecimiento ilícito o peculado", "adeuden pensiones
+alimenticias", "hayan ejercido autoridad ejecutiva en gobiernos de facto" o sean
+"miembros de las Fuerzas Armadas y de la Policía Nacional en servicio activo". Los
+magistrados y los del servicio exterior se excluyen salvo renuncia seis meses antes
+de la elección; los de libre nombramiento, salvo renuncia antes de la inscripción.
+@@
+
+@nota cre-elecciones-reforma-electoral-permitida
+titulo: CRE Art. 117 · reformaElectoralPermitida
+norma: CRE
+articulo: 117
+declaracion: definicion
+seccion: Arts. 109, 110, 112, 113 y 117: partidos, candidaturas e inhabilidades
+modulo: Elecciones
+firma: def reformaElectoralPermitida (diasHastaLaEleccion : Nat) : Bool
+rel: interpretada_por @(i-02)
+
+Art. 117: "Se prohíbe realizar reformas legales en materia electoral durante el
+año anterior a la celebración de elecciones." Un año son 365 días (I-02).
+@@
+
+@nota cre-elecciones-convocante-electoral
+titulo: CRE · ConvocanteElectoral
+norma: CRE
+declaracion: tipo
+seccion: Art. 107: quién paga los procesos electorales
+modulo: Elecciones
+firma: inductive ConvocanteElectoral
+
+Quién convoca un proceso electoral.
+@@
+
+@nota cre-elecciones-presupuesto-electoral
+titulo: CRE · PresupuestoElectoral
+norma: CRE
+declaracion: tipo
+seccion: Art. 107: quién paga los procesos electorales
+modulo: Elecciones
+firma: inductive PresupuestoElectoral
+
+Presupuesto al que se imputan los gastos.
+@@
+
+@nota cre-elecciones-presupuesto-de
+titulo: CRE Art. 107 · presupuestoDe
+norma: CRE
+articulo: 107
+declaracion: definicion
+seccion: Art. 107: quién paga los procesos electorales
+modulo: Elecciones
+firma: def presupuestoDe : ConvocanteElectoral → PresupuestoElectoral | .gobiernoAutonomo => .nivelDeGobierno | _ => .presupuestoGeneralDelEstado
+
+Art. 107: "Los gastos que demande la realización de los procesos electorales que se
+convoquen por disposición de los gobiernos autónomos descentralizados se imputarán al
+presupuesto del correspondiente nivel de gobierno; los que se convoquen por disposición de la
+Presidenta o Presidente de la República o por solicitud de la ciudadanía se imputarán al
+Presupuesto General del Estado."
+@@
+
+@nota cre-elecciones-solicitud-ciudadana-al-general
+titulo: CRE · solicitud_ciudadana_al_general
+norma: CRE
+declaracion: teorema
+seccion: Art. 107: quién paga los procesos electorales
+modulo: Elecciones
+firma: theorem solicitud_ciudadana_al_general : presupuestoDe .ciudadania = .presupuestoGeneralDelEstado
+
+Una consulta pedida por la ciudadanía no pesa sobre el presupuesto de un gobierno
+autónomo.
+@@
+
+@nota cre-elecciones-puede-recurrir-fallo
+titulo: CRE Art. 221 · puedeRecurrirFallo
+norma: CRE
+articulo: 221
+declaracion: definicion
+seccion: Art. 221: fallos del Tribunal Contencioso Electoral
+modulo: Elecciones
+firma: def puedeRecurrirFallo (esFalloDelTribunal existeInstanciaSuperior : Bool) : Bool
+
+Art. 221: "Sus fallos y resoluciones constituirán jurisprudencia electoral, y serán de última
+instancia e inmediato cumplimiento".
+@@
+
+@nota cre-elecciones-funcion-cne
+titulo: CRE Art. 219.2 · FuncionCNE
+norma: CRE
+articulo: 219
+numeral: 2
+declaracion: tipo
+seccion: Art. 219: funciones del Consejo Nacional Electoral
+modulo: Elecciones
+firma: inductive FuncionCNE
+
+Art. 219, numerales 2, 3, 8 y 10: el CNE "Designar los integrantes de los organismos electorales
+desconcentrados", "controlar la propaganda y el gasto electoral", "mantener el registro permanente de las
+organizaciones políticas" y "controlar el financiamiento estatal de las campañas electorales".
+@@
+
+@nota cre-elecciones-metodo-de-seleccion
+titulo: CRE · MetodoDeSeleccion
+norma: CRE
+declaracion: tipo
+seccion: Arts. 108 y 115: organizaciones políticas y campaña
+modulo: Elecciones
+firma: inductive MetodoDeSeleccion
+
+Cómo una organización política escoge a sus directivas y candidaturas.
+@@
+
+@nota cre-elecciones-seleccion-valida
+titulo: CRE Art. 108 · seleccionValida
+norma: CRE
+articulo: 108
+declaracion: definicion
+seccion: Arts. 108 y 115: organizaciones políticas y campaña
+modulo: Elecciones
+firma: def seleccionValida : MetodoDeSeleccion → Bool | .designacionDeLaDirectiva => false | _ => true
+
+Art. 108: las organizaciones políticas "Seleccionarán a sus directivas y candidaturas
+mediante procesos electorales internos o elecciones primarias."
+@@
+
+@nota cre-elecciones-directiva-paritaria
+titulo: CRE Art. 108 · directivaParitaria
+norma: CRE
+articulo: 108
+declaracion: definicion
+seccion: Arts. 108 y 115: organizaciones políticas y campaña
+modulo: Elecciones
+firma: def directivaParitaria (d : List Sexo) : Bool
+rel: interpretada_por @(i-56)
+
+Art. 108: las organizaciones garantizarán la "conformación paritaria entre mujeres y hombres
+en sus directivas". Se cuenta como paritaria una directiva donde la diferencia entre mujeres y
+hombres es a lo sumo uno (I-56), la misma que produce la alternancia del Art. 65.
+@@
+
+@nota cre-elecciones-alternada-es-paritaria
+titulo: CRE · alternada_es_paritaria
+norma: CRE
+declaracion: teorema
+seccion: Arts. 108 y 115: organizaciones políticas y campaña
+modulo: Elecciones
+firma: theorem alternada_es_paritaria (d : List Sexo) (h : alternadaYSecuencial d = true) : directivaParitaria d = true
+
+Una directiva elegida en lista alternada es paritaria.
+@@
+
+@nota cre-elecciones-puede-contratar-publicidad
+titulo: CRE Art. 115 · puedeContratarPublicidad
+norma: CRE
+articulo: 115
+declaracion: definicion
+seccion: Arts. 108 y 115: organizaciones políticas y campaña
+modulo: Elecciones
+firma: def puedeContratarPublicidad (sujetoPolitico : Bool) : Bool
+
+Art. 115: "Los sujetos políticos no podrán contratar publicidad en los medios de
+comunicación y vallas publicitarias."
+@@
+
+@nota cre-elecciones-uso-estatal-en-campania-permitido
+titulo: CRE Art. 115 · usoEstatalEnCampaniaPermitido
+norma: CRE
+articulo: 115
+declaracion: definicion
+seccion: Arts. 108 y 115: organizaciones políticas y campaña
+modulo: Elecciones
+firma: def usoEstatalEnCampaniaPermitido : Bool
+
+Art. 115: "Se prohíbe el uso de los recursos y la infraestructura estatales, así como la
+publicidad gubernamental, en todos los niveles de gobierno, para la campaña electoral."
+@@
+
+@nota cre-elecciones-promocion-igualitaria
+titulo: CRE Art. 115 · promocionIgualitaria
+norma: CRE
+articulo: 115
+declaracion: definicion
+seccion: Arts. 108 y 115: organizaciones políticas y campaña
+modulo: Elecciones
+firma: def promocionIgualitaria : List Nat → Bool | [] => true | e :: r => r.all (· == e)
+
+Art. 115: el Estado garantiza "de forma equitativa e igualitaria la promoción electoral". El
+reparto de espacios entre candidaturas es igualitario si todas reciben lo mismo.
+@@

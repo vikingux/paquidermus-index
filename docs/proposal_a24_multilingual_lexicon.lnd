@@ -1,0 +1,286 @@
+# Proposal a-24: one lexicon in en, es, zh (types and keys)
+How the language order of @(d-idiomas-1111) and the answers in @(d-a24-respuestas-1111) go into the Go engine, the 1.4 draft and the type table. **Verified:** the Go reader on this branch loads `internal/lnd/lexico.json`, `paquidermus fmt --canonical` exists and `go test ./...` passes. Chinese is Simplified (zh-Hans). **Every zh name is pending eval** (relayed by the coordinator 2026-11-11, round 2): until a name passes the eval, the reader does not recognize it.
+
+// profile: lnd-1.1 · scope: spec/proposal-a24 · id: propuesta-a24-lexico · suggested_views: web, slides
+
+---
+
+@heading h-contexto
+text: What was decided and what it closes
+level: 1
+@@
+
+@note n-decision
+type: decision
+source: planes/ACTUALIZACION_2026-11-11.lnd · @nota d-idiomas-1111 · @nota d-a24-respuestas-1111
+
+Language order for everything (block types, field keys, CLI and docs): **English canonical, Spanish first alias, Chinese third alias**. This closes a-24: field keys also move to English canonical. Before, only type names were English (v2 table, q-t01…q-t11) and keys stayed in Spanish.
+
+The answers to the open questions of this proposal (@(d-a24-respuestas-1111)): Chinese is Simplified (zh-Hans); zh review is first an automatic eval via OpenRouter, then a native human; editing respects the file's language; the command is `fmt --canonical`; the JSON's own keys and the repo docs move to English now.
+
+The decision lives in `@nota` blocks, not in a strict `@decision` (`question`, `options`, `chosen`). Recording it as `@decision` is up to whoever owns that file.
+@@
+
+---
+
+@heading h-esquema
+text: lexico.json v3
+level: 1
+sub: one table for types and keys, three languages
+@@
+
+@features f-forma
+title: Shape of each entry
+item: `en`: the canonical name. A tool writing a new file writes this one
+item: `es`: list of Spanish aliases; the first is the preferred spelling (the one a Spanish UI shows and an edit in a Spanish file writes)
+item: `zh`: every Simplified Chinese (zh-Hans) name, one object per name: `name`, `review` (`pending-eval` → `eval-passed` → `native-approved`) and `kind`: `inherited` (machine translation from keywords.json 1.2 and the registry), `candidate` (new name for a key that had none) or `former` (an earlier zh name; once loaded it reads as a former name). The reader loads a zh name only from `eval-passed` on; a pending one is only checked for collisions. An unknown state or kind is a load error. **Today all 127 zh names are `pending-eval`**
+item: `former`: earlier non-Chinese names still accepted (e.g. `profile` → persona). Earlier zh names (`规范` → profile) live in `zh` with `kind: former` and the same gate
+item: `family` and `origin` (types); `origin` (keys). Their values stay as exported to `tipos-es-en.json`
+item: `header` and `views`: the reserved keys of the file-level profile comment (`perfil` → `profile`, `ámbito` → `scope`, `vistas sugeridas` → `suggested_views`…) and the view names, from keywords.json (lnd_check v12)
+@@
+
+@code c-forma
+code_lang: json
+
+{
+ "version": 3,
+ "registry": "2026.11.11-3",
+ "languages": {"en": {"role": "canonical"}, "es": {"role": "alias"},
+               "zh": {"role": "alias", "status": "draft", "variant": "zh-Hans"}},
+ "review_states": ["pending-eval", "eval-passed", "native-approved"],
+ "reserved": {"cita": "draft 1.4 §15.2: citation/anchor"},
+ "types":  [{"en": "task", "es": ["tarea"], "family": "productividad", "origin": "spec-1.3 §6",
+             "zh": [{"name": "任务", "review": "pending-eval", "kind": "inherited"}]}],
+ "fields": [{"en": "status", "es": ["estado"], "zh": [{"name": "状态", "review": "pending-eval", "kind": "inherited"}]},
+            {"en": "lane", "es": ["carril"], "zh": [{"name": "泳道", "review": "pending-eval", "kind": "candidate"}]},
+            {"en": "profile", "es": ["perfil"], "zh": [{"name": "规范版本", "review": "pending-eval", "kind": "inherited"},
+                                                     {"name": "规范", "review": "pending-eval", "kind": "former"}]}],
+ "header": [{"en": "scope", "es": ["ámbito", "ambito"], "zh": [{"name": "范围", "review": "pending-eval", "kind": "inherited"}]}],
+ "kit_proposed": {"…": "unchanged since v2"}
+}
+@@
+
+@note n-cifras
+type: data
+
+**Verified** in this branch's `lexico.json`: 75 types, 81 keys, 10 header keys and 7 view names; 127 zh names (94 inherited, 22 candidates, 11 former), all `pending-eval`. The keys come from the 72 `@campo` entries of the registry `esquema/lnd-esquema.lnd` (what the index already canonicalizes) plus 9 keys the engine reads in `@tipo`, `@campo`, `@equivalencia` and packs: `family`, `facet`, `relation`, `mode`, `target`, `note`, `precedence`, `alias`, `spec`. The English of the 72 is keywords.json's `en` column (1.3 §14); the English of the 9 is a proposal.
+@@
+
+---
+
+@heading h-reglas
+text: Resolution rules
+level: 1
+@@
+
+@features f-reglas
+title: Reading and writing
+item: The English canonical wins. `title`, `titulo` and `标题` are the same key; `@task`, `@tarea` and `@任务` the same type
+item: Reading accepts en, es, former names and zh names past the eval (none today). With `AvisarAlias` each alias gives an info (see codes); off by default
+item: The reader keeps the raw name (`Prop.K`, `Bloque.TipoCrudo`) for diagnostics and for byte-exact round trips
+item: Reading never rewrites a user's file
+item: Writing a block into an existing file keeps the file's language (@(d-a24-respuestas-1111)): `lnd.DominantLanguage` picks en, es or zh from the file's type and key names (ties → en) and `lnd.LocalizeForFile` writes the block's names in it. A new file is written in `en`
+item: A name that points to two entries of the same space, in any language, is a **load error** (the binary does not start). Types and keys are separate spaces: `lane` is both a type and a key
+item: A reserved name can be neither a type nor an alias: `cita` stays only as the 1.4 anchor
+item: Types: case-insensitive. Keys: as written (a key with an initial capital is still not a property)
+item: `domain.concept` (1.4 §5.1) translates only the concept: `legal.任务` → `legal.task`
+@@
+
+@table t-codigos
+title: Codes
+
+| Code | When | Level |
+|---|---|---|
+| `LND-TIP-001` | type written with a Spanish alias | info |
+| `LND-TIP-002` | type written with a Chinese alias | info |
+| `LND-TIP-003` | type with a former name (`@profile`) | info |
+| `LND-KEY-003` | key with a former name (`规范:`) | info, same meaning as in lnd_check 1.2 |
+| `LND-KEY-004` | key written with an es or zh alias | info |
+| `LND-FMT-001` | `fmt`: reserved `@cita` left as is | warning |
+| `LND-FMT-002` | `fmt`: two keys of a block end up with the same name (a repeated key is a list) | warning |
+| `LND-FMT-003` | `fmt`: line not rewritten (control characters inside the name) | warning |
+@@
+
+---
+
+@heading h-migracion
+text: Migration
+level: 1
+@@
+
+@features f-migracion
+title: Opt-in, never automatic
+item: `paquidermus fmt --canonical FILE` prints the canonical text; `--check FILE…` exits 1 if a file would change; `--write FILE…` rewrites in place. Only reserved names change: block types, field keys, the header keys of the file-level profile comment, `suggested_views` names and the `keys:` language code. Values, comments, ids, `@(id)`, order and multiline bodies stay byte for byte. Refuses bare `\r` line breaks
+item: Rewriting changes block text, so anchors to changed blocks are stale until `scan --fresh`
+item: Without `fmt`, Spanish files stay valid forever: Spanish is a stable alias, not deprecated
+item: A zh term corrected after review becomes `kind: former`: it still reads, gives an info, and `fmt` updates it
+item: `fmt --canonical` translates names only, never values: `status: hecho` stays `hecho`. The one exception is the file-level profile comment (header keys, `suggested_views` names, the `keys:` language code), which lnd_check v12 `--estricto` requires in the file's language
+item: A zh name still pending is not recognized: `@任务` is an unknown type and `标题:` an unknown key, both kept as written; `fmt` leaves them alone and a zh file is not detected as zh
+item: `tipos-es-en.json` v2 stays as a derived export: lnd_check v13 and the kit compare it by sha256 and read it by path. A test (`TestExportacionV2AlDia`) compares it with the lexicon. It goes away once those copies read `lexico.json`
+@@
+
+@table t-fases
+title: What is done and what is left
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1 | Embedded lexicon v3; the Go reader normalizes types and keys to `en`; `Get` reads by canonical; infos; collision = error | done |
+| 1b | English JSON keys, zh-Hans explicit, review gate on every zh name (all pending) | done |
+| 1c | Writes keep the file's language (`DominantLanguage`, `LocalizeForFile`) | done as a library; no Go path writes lexicon keys into an existing file yet |
+| 1d | `fmt --canonical` | done |
+| 2 | Index: `esquema.CampoCanon` still returns the registry's Spanish key; moving it to `en` changes what is stored and needs a reindex | pending |
+| 3 | Reserved values (`status: hecho` → `done`) | pending; not a-24 |
+| 4 | lnd_check v13 and kit copies on `lexico.json`; zh eval via OpenRouter, then native review | pending |
+@@
+
+---
+
+@heading h-claves
+text: Keys covered
+level: 1
+sub: en canonical · es · zh inherited · zh candidate · former (every zh name pending-eval, not loaded)
+@@
+
+@table t-claves
+title: 81 keys
+
+| en | es | zh inherited | zh candidate | zh former |
+|---|---|---|---|---|
+| `alias` | — | — | 别名 | — |
+| `alt` | — | 替代文本 | — | — |
+| `applies_to` | aplica_a | 适用于 | — | — |
+| `assumed` | supuesto | — | 假定 | — |
+| `cache` | — | 缓存 | — | — |
+| `candidates` | candidatas | 候选集 | — | — |
+| `cart` | carrito | — | 购物车 | — |
+| `certainty` | certeza | 确定性 | — | — |
+| `chosen` | elegida | 选定 | — | — |
+| `code_lang` | lenguaje | 编程语言 | — | — |
+| `column` | columna | 列 | — | — |
+| `confidence` | confianza | 置信度 | — | — |
+| `criterion` | criterio | 标准 | — | 准则 |
+| `currency` | moneda | — | 货币 | — |
+| `data` | datos | — | 数据 | — |
+| `date` | fecha | 日期 | — | — |
+| `depends_on` | depende, depende_de | 依赖 | — | — |
+| `done` | hecho | 完成 | — | — |
+| `duration` | duracion | 时长 | — | — |
+| `facet` | faceta | — | 分面 | — |
+| `family` | familia | — | 类别 | — |
+| `file` | archivo | 文件 | — | — |
+| `format` | formato | — | 格式 | — |
+| `generated_by` | generado_por | 生成者 | — | — |
+| `hash` | — | 哈希 | — | — |
+| `icon` | icono | 图标 | — | — |
+| `id` | — | — | — | — |
+| `item` | — | 条目 | — | — |
+| `keys` | claves | 键名语言 | — | 键语言 |
+| `label` | etiqueta | 标签 | — | — |
+| `lane` | carril | — | 泳道 | — |
+| `lesson` | leccion | 教训 | — | 经验教训 |
+| `level` | nivel | 层级 | — | — |
+| `license` | licencia | 许可证 | — | — |
+| `locale` | idioma | 语种 | — | — |
+| `mode` | modo | — | 模式 | — |
+| `moved_to` | movido_a | 移至 | — | — |
+| `name` | nombre | 名称 | — | — |
+| `new_path` | ruta_nueva | 新路径 | — | — |
+| `note` | nota | — | 说明 | — |
+| `options` | opciones | 选项 | — | — |
+| `order` | orden | 顺序 | — | — |
+| `origin` | origen | 出处 | — | — |
+| `owner` | responsable | 负责人 | — | — |
+| `package` | paquete | — | 包 | — |
+| `parent` | padre | — | 父级 | — |
+| `phase` | fase | 阶段 | — | — |
+| `pos` | — | 位置 | — | — |
+| `precedence` | precedencia | — | 优先顺序 | — |
+| `priority` | prioridad | 优先级 | — | — |
+| `process` | proceso | — | 流程 | — |
+| `product` | producto | — | 产品 | — |
+| `profile` | perfil | 规范版本 | — | 规范 |
+| `progress` | progreso | — | 进度 | — |
+| `question` | pregunta | 问题 | — | — |
+| `rel` | — | 关系 | — | — |
+| `relation` | relacion | — | 关联 | — |
+| `reopen_if` | reabrir_si | 重开条件 | — | — |
+| `replaces` | reemplaza | 取代 | — | — |
+| `rollback` | — | 回滚 | — | — |
+| `score` | puntaje | 得分 | — | — |
+| `series` | serie | — | 系列 | — |
+| `sku` | — | — | — | — |
+| `source` | fuente | 来源 | — | — |
+| `spec` | — | — | 规范来源 | — |
+| `src` | — | — | — | — |
+| `status` | estado | 状态 | — | — |
+| `sub` | — | 副项 | — | — |
+| `target` | objetivo | — | 目标 | — |
+| `text` | texto | 文本 | — | — |
+| `title` | titulo | 标题 | — | — |
+| `type` | tipo | 类型 | — | — |
+| `uri` | — | — | — | — |
+| `url` | — | 网址 | — | — |
+| `uses` | usos | 使用次数 | — | — |
+| `value` | valor | 值 | — | — |
+| `verification` | verificacion | 验证 | — | — |
+| `verify` | verificar | — | 待核实 | — |
+| `version` | — | 版本 | — | — |
+| `view` | vista | 视图 | — | — |
+| `weight` | peso | 权重 | — | — |
+@@
+
+---
+
+@heading h-borrador14
+text: Text for the 1.4 draft
+level: 1
+sub: DRAFT, not applied to the kit's SPEC
+@@
+
+@note n-donde
+type: notice
+
+The 1.4 draft (`pkg/lnd-format-1.4/SPEC.md`) lives in the kit, outside this repo. This is the proposed text for a new §5.4; it gets pasted once approved.
+@@
+
+@code c-spec14
+code_lang: markdown
+
+### 5.4 Languages of reserved names (DRAFT)
+
+*Draft: pending approval; every zh name pending eval and native review.*
+
+- **Order.** English is the canonical name of every block type and every field key. Spanish is the first alias and Simplified Chinese (zh-Hans) the second.
+- **One table.** `lexico.json` (v3) lists each name with `en`, `es[]`, `former[]` and `zh[]`, each zh name with its review state. It replaces `tipos-es-en.json` and, for types and keys, the columns of `keywords.json`.
+- **Reading.** A reader accepts all groups and normalizes to `en`. It keeps the written name for diagnostics. Aliases give infos: `LND-TIP-001/002/003`, `LND-KEY-003/004`.
+- **zh review.** Every zh name is `pending-eval`, then `eval-passed` (automatic eval), then `native-approved`. A reader resolves it only from `eval-passed` on.
+- **Writing.** A new file is written in `en`. A tool editing an existing file writes names in that file's dominant language. No reader rewrites a file; `fmt --canonical` is opt-in.
+- **Collisions.** A name that resolves to two entries of the same space (types or keys) invalidates the table: the reader does not start.
+- **Reserved.** `cita` is neither a type nor an alias: it is the citation/anchor of §15.2.
+- **Provisional zh.** Correcting a zh term never breaks a file: the old term becomes `kind: former`.
+@@
+
+---
+
+@heading h-abierto
+text: Open questions and risks
+level: 1
+@@
+
+@features f-preguntas
+title: To decide (through the coordinator)
+item: Resolved (round 2): a zh name loads from `eval-passed` on, and the inherited machine translations go through the same eval
+item: Reserved values (`status: hecho` → `done`): `fmt --canonical` keeps them; lnd_check v12 reports them as info in an English file, and its `lnd_keys.py` translates them
+item: English proposed for the 9 keys that were not in keywords.json (`target` for `objetivo`, `relation` for `relacion`…)
+@@
+
+@features f-riesgos
+title: Risks
+item: `Get` reads by canonical: a block with both `nombre:` and `name:` returns the first. Before, `name:` was ignored
+item: 1.3 §14 asks for one key language per file (`LND-KEY-001`). The Go reader accepts mixes without a notice; the Python validator does warn, and in `--estricto` a mixed profile comment is an error
+item: `DominantLanguage` is a heuristic: an English name counts only when it differs from its Spanish alias; ties go to English
+item: The index still stores Spanish keys (phase 2): two canonicals coexist until a reindex
+item: The v13 and kit copies do not change: they keep v2, which says the same about types
+item: Files written with zh names (if any exist) lose their aliases until the eval: types read as unknown and keys as unknown keys. The registry `lnd-esquema.lnd` still declares zh aliases (pinned bytes); the schema skips the pending ones
+item: The parser's profile-comment patterns (`Perfil`, `Ambito`) still accept `规范版本`, `规范` and `范围` literally; they are not gated
+@@

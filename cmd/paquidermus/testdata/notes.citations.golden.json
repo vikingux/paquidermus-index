@@ -1,0 +1,88 @@
+{
+  "schema": "paquidermus.citations/1",
+  "source": "docs/notes.lnd",
+  "source_sha256": "a049a7cd4fcff37c94ddf51b0c1852cd9a5926b48d41fb9149cc259d84e96b80",
+  "generator": "paquidermus VERSION",
+  "citations": [
+    {
+      "anchor": "docs/target.lnd#t-1@1da132d796b3",
+      "status": "ok",
+      "verified": true,
+      "current_anchor": "docs/target.lnd#t-1@1da132d796b3",
+      "block": {
+        "path": "docs/target.lnd",
+        "line": 3,
+        "id": "t-1",
+        "type": "task",
+        "family": "productividad",
+        "title": "One",
+        "anchor": "docs/target.lnd#t-1@1da132d796b3"
+      }
+    },
+    {
+      "anchor": "docs/target.lnd#t-3@be6948f7a4d3",
+      "status": "stale",
+      "verified": false,
+      "current_anchor": "docs/target.lnd#t-3@33adbeac5020",
+      "block": {
+        "path": "docs/target.lnd",
+        "line": 7,
+        "id": "t-3",
+        "type": "task",
+        "family": "productividad",
+        "title": "Three (edited)",
+        "anchor": "docs/target.lnd#t-3@33adbeac5020"
+      },
+      "warning": "anchor-stale"
+    },
+    {
+      "anchor": "docs/target.lnd#n-1@6811bd35539d",
+      "status": "missing",
+      "verified": false,
+      "tombstone": {
+        "n": 0,
+        "path": "docs/target.lnd",
+        "id": "n-1",
+        "change": "tombstone",
+        "ts": 0,
+        "tombstone": true
+      },
+      "warning": "anchor-tombstone",
+      "error": "no block n-1 in docs/target.lnd"
+    },
+    {
+      "anchor": "docs/target.lnd#t-9@0123456789ab",
+      "status": "missing",
+      "verified": false,
+      "error": "no block t-9 in docs/target.lnd"
+    },
+    {
+      "anchor": "docs/target.lnd#t-1@abc123",
+      "status": "invalid",
+      "verified": false,
+      "error": "not an anchor: \"docs/target.lnd#t-1@abc123\" (want PATH#ID@12hex or «doc · @type id · h:12hex»)"
+    }
+  ],
+  "positions": [
+    {
+      "line": 5,
+      "column": 9
+    },
+    {
+      "line": 7,
+      "column": 6
+    },
+    {
+      "line": 7,
+      "column": 45
+    },
+    {
+      "line": 8,
+      "column": 7
+    },
+    {
+      "line": 8,
+      "column": 47
+    }
+  ]
+}

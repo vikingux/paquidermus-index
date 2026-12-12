@@ -1,0 +1,151 @@
+# Desahucio y despido intempestivo (Código del Trabajo, Arts. 185 y 188)
+Módulo Lean «Terminacion» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-ct-terminacion · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota ct-terminacion
+titulo: Desahucio y despido intempestivo (Código del Trabajo, Arts. 185 y 188)
+norma: CT
+modulo: Terminacion
+declaraciones: 10
+fuente_lean: LeyesEcuador/CodigoTrabajo/Terminacion.lean
+
+El tiempo de servicio se cuenta en días; un año tiene 365 días (I-02).
+@@
+
+@nota ct-terminacion-anios-art188
+titulo: CT Art. 188 · aniosArt188
+norma: CT
+articulo: 188
+declaracion: definicion
+seccion: Art. 188: indemnización por despido intempestivo
+modulo: Terminacion
+firma: def aniosArt188 (diasServicio : Nat) : Nat
+
+Años de servicio para el Art. 188: "La fracción de un año se considerará
+como año completo."
+@@
+
+@nota ct-terminacion-meses-indemnizacion
+titulo: CT Art. 188 · mesesIndemnizacion
+norma: CT
+articulo: 188
+declaracion: definicion
+seccion: Art. 188: indemnización por despido intempestivo
+modulo: Terminacion
+firma: def mesesIndemnizacion (diasServicio : Nat) : Nat
+
+Meses de remuneración que se pagan, según la escala del Art. 188:
+
+> Hasta tres años de servicio, con el valor correspondiente a tres meses de
+> remuneración; y,
+> De más de tres años, con el valor equivalente a un mes de remuneración por
+> cada año de servicio, sin que en ningún caso ese valor exceda de veinte y
+> cinco meses de remuneración.
+@@
+
+@nota ct-terminacion-indemnizacion-despido
+titulo: CT Art. 188 · indemnizacionDespido
+norma: CT
+articulo: 188
+declaracion: definicion
+seccion: Art. 188: indemnización por despido intempestivo
+modulo: Terminacion
+firma: def indemnizacionDespido (remuneracion : Centavos) (diasServicio : Nat) : Centavos
+
+Art. 188: "El cálculo de estas indemnizaciones se hará en base de la
+remuneración que hubiere estado percibiendo el trabajador al momento del
+despido".
+@@
+
+@nota ct-terminacion-meses-entre-3-y-25
+titulo: CT · meses_entre_3_y_25
+norma: CT
+declaracion: teorema
+seccion: Art. 188: indemnización por despido intempestivo
+modulo: Terminacion
+firma: theorem meses_entre_3_y_25 (dias : Nat) : 3 ≤ mesesIndemnizacion dias ∧ mesesIndemnizacion dias ≤ 25
+
+La escala va de tres a veinticinco meses.
+@@
+
+@nota ct-terminacion-meses-monotonos
+titulo: CT · meses_monotonos
+norma: CT
+declaracion: teorema
+seccion: Art. 188: indemnización por despido intempestivo
+modulo: Terminacion
+firma: theorem meses_monotonos {d₁ d₂ : Nat} (h : d₁ ≤ d₂) : mesesIndemnizacion d₁ ≤ mesesIndemnizacion d₂
+
+Más tiempo de servicio nunca da una indemnización menor.
+@@
+
+@nota ct-terminacion-desahucio-anios-completos
+titulo: CT Art. 185 · desahucioAniosCompletos
+norma: CT
+articulo: 185
+declaracion: definicion
+seccion: Art. 185: bonificación por desahucio
+modulo: Terminacion
+firma: def desahucioAniosCompletos (remuneracion : Centavos) (diasServicio : Nat) : Centavos
+
+Art. 185: "el empleador bonificará al trabajador con el veinticinco por
+ciento del equivalente a la última remuneración mensual por cada uno de los
+años de servicio prestados a la misma empresa o empleador."
+
+Primera lectura: solo cuentan los años completos.
+@@
+
+@nota ct-terminacion-desahucio-proporcional
+titulo: CT · desahucioProporcional
+norma: CT
+declaracion: definicion
+seccion: Art. 185: bonificación por desahucio
+modulo: Terminacion
+firma: def desahucioProporcional (remuneracion : Centavos) (diasServicio : Nat) : Centavos
+
+Segunda lectura: la fracción de año se paga en proporción.
+@@
+
+@nota ct-terminacion-bonificacion-desahucio
+titulo: CT Art. 7 · bonificacionDesahucio
+norma: CT
+articulo: 7
+declaracion: definicion
+seccion: Art. 185: bonificación por desahucio
+modulo: Terminacion
+firma: def bonificacionDesahucio (remuneracion : Centavos) (diasServicio : Nat) : Centavos
+rel: interpretada_por @(i-15)
+rel: conforme_a @(cre-trabajo-mas-favorable)
+
+El texto no dice qué pasa con la fracción de año (I-15). Ante la duda se
+aplica la lectura más favorable, como mandan el Art. 7 del Código y el
+Art. 326.3 de la Constitución.
+@@
+
+@nota ct-terminacion-bonificacion-ge-lecturas
+titulo: CT · bonificacion_ge_lecturas
+norma: CT
+declaracion: teorema
+seccion: Art. 185: bonificación por desahucio
+modulo: Terminacion
+firma: theorem bonificacion_ge_lecturas (r : Centavos) (dias : Nat) : desahucioAniosCompletos r dias ≤ bonificacionDesahucio r dias ∧ desahucioProporcional r dias ≤ b…
+
+La bonificación aplicada es al menos la de cualquiera de las dos
+lecturas.
+@@
+
+@nota ct-terminacion-liquidacion-despido
+titulo: CT Art. 188 · liquidacionDespido
+norma: CT
+articulo: 188
+declaracion: definicion
+seccion: Art. 185: bonificación por desahucio
+modulo: Terminacion
+firma: def liquidacionDespido (remuneracion : Centavos) (diasServicio : Nat) : Centavos
+
+Art. 188: la indemnización se paga "sin perjuicio de pagar las
+bonificaciones a las que se alude en el caso del artículo 185".
+@@

@@ -1,0 +1,81 @@
+# Embedding model prefixes
+Task prefixes that each embedding model expects before a document (indexed block) and before a search query. Paquidermus picks the first block whose «pattern» matches the model name. A workspace can override this file with .paquidermus/embedding-modelos.lnd (same format, checked first) or with embeddings_prefix_document / embeddings_prefix_query in config.lnd.
+
+// perfil: lnd-1.1 · ámbito: paquidermus/embeddings · fecha: 2026-11-04 · vistas sugeridas: web
+
+Matching: the model name is lowercased, a tag after «:» (Ollama, e.g. «:latest») and an organization before the last «/» (Hugging Face, e.g. «nomic-ai/») are removed, then «pattern» is a glob (* and ?). Prefixes are quoted strings so trailing spaces survive; «none» means no prefix. «\n» inside quotes is a newline.
+
+---
+
+@nota emb-nomic
+titulo: nomic-embed-text
+pattern: nomic-embed-text*
+document: "search_document: "
+query: "search_query: "
+fuente: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5
+@@
+
+@nota emb-embeddinggemma
+titulo: EmbeddingGemma
+pattern: embeddinggemma*
+document: "title: none | text: "
+query: "task: search result | query: "
+fuente: https://ai.google.dev/gemma/docs/embeddinggemma/model_card
+@@
+
+@nota emb-arctic-v2
+titulo: Snowflake Arctic Embed v2 (Ollama snowflake-arctic-embed2)
+pattern: snowflake-arctic-embed2*
+pattern: snowflake-arctic-embed-*-v2*
+document: none
+query: "query: "
+fuente: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0
+@@
+
+@nota emb-arctic
+titulo: Snowflake Arctic Embed v1 and v1.5
+pattern: snowflake-arctic-embed*
+document: none
+query: "Represent this sentence for searching relevant passages: "
+fuente: https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5
+@@
+
+@nota emb-mxbai
+titulo: mxbai-embed-large
+pattern: mxbai-embed-large*
+document: none
+query: "Represent this sentence for searching relevant passages: "
+fuente: https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1
+@@
+
+@nota emb-qwen3
+titulo: Qwen3-Embedding
+pattern: qwen3-embedding*
+document: none
+query: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+fuente: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
+@@
+
+@nota emb-bge-m3
+titulo: BGE-M3
+pattern: bge-m3*
+document: none
+query: none
+fuente: https://huggingface.co/BAAI/bge-m3
+@@
+
+@nota emb-e5
+titulo: E5 family (multilingual-e5, e5-large…)
+pattern: *e5*
+document: "passage: "
+query: "query: "
+fuente: https://huggingface.co/intfloat/multilingual-e5-large
+@@
+
+@nota emb-hs-embed
+titulo: hs-embed-1 (MIT, 8 languages, 384d; serves on Text Embeddings Inference)
+pattern: hs-embed-1*
+document: none
+query: none
+fuente: https://huggingface.co/hindsight-ai/hs-embed-1
+@@

@@ -1,0 +1,89 @@
+# Principios del Código del Trabajo (Arts. 4 y 7)
+Módulo Lean «Principios» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-ct-principios · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota ct-principios
+titulo: Principios del Código del Trabajo (Arts. 4 y 7)
+norma: CT
+modulo: Principios
+declaraciones: 5
+fuente_lean: LeyesEcuador/CodigoTrabajo/Principios.lean
+
+El Código repite dos principios que la Constitución ya consagra en el
+Art. 326. La formalización escribe la regla del Código por separado y prueba
+que coincide con la constitucional. Ese es el patrón de todo el proyecto: cada
+norma inferior se escribe como está y su conformidad con la Constitución se
+prueba, no se supone.
+
+Fuente: Código del Trabajo, Codificación 2005-017, R.O.-S. 167, 16-XII-2005,
+texto consolidado con última reforma del 9-IV-2026 (ver `docs/fuentes.md`).
+@@
+
+@nota ct-principios-codigo-trabajo
+titulo: CT · codigoTrabajo
+norma: CT
+declaracion: definicion
+modulo: Principios
+firma: def codigoTrabajo : Norma
+rel: interpretada_por @(i-07)
+
+El Código del Trabajo, con rango de ley ordinaria (I-07).
+@@
+
+@nota ct-principios-constitucion-prevalece-codigo
+titulo: CT · constitucion_prevalece_codigo
+norma: CT
+declaracion: teorema
+modulo: Principios
+firma: theorem constitucion_prevalece_codigo : prevaleciente constitucion codigoTrabajo = some constitucion
+
+Si el Código choca con la Constitución, se aplica la Constitución.
+@@
+
+@nota ct-principios-irrenunciable
+titulo: CT Art. 4 · irrenunciable
+norma: CT
+articulo: 4
+declaracion: definicion
+modulo: Principios
+firma: def irrenunciable (pactado minimo : Centavos) : Centavos
+
+Art. 4: "Irrenunciabilidad de derechos.- Los derechos del trabajador son
+irrenunciables. Será nula toda estipulación en contrario."
+
+Rige lo pactado o el mínimo legal, lo que sea mayor.
+@@
+
+@nota ct-principios-art4-conforme-art326
+titulo: CT Art. 4 · art4_conforme_art326
+norma: CT
+articulo: 4
+declaracion: teorema
+modulo: Principios
+firma: theorem art4_conforme_art326 (pactado minimo : Centavos) : irrenunciable pactado minimo = valorEfectivo pactado minimo
+rel: conforme_a @(cre-trabajo-valor-efectivo)
+
+El Art. 4 del Código es la misma regla que el Art. 326.2 de la
+Constitución.
+@@
+
+@nota ct-principios-aplicacion-favorable
+titulo: CT Art. 7 · aplicacionFavorable
+norma: CT
+articulo: 7
+declaracion: definicion
+modulo: Principios
+firma: abbrev aplicacionFavorable : List Centavos → Centavos
+rel: conforme_a @(cre-trabajo-mas-favorable)
+
+Art. 7: "Aplicación favorable al trabajador.- En caso de duda sobre el
+alcance de las disposiciones legales, reglamentarias o contractuales en
+materia laboral, los funcionarios judiciales y administrativos las aplicarán
+en el sentido más favorable a los trabajadores."
+
+El texto coincide con el Art. 326.3 de la Constitución, así que se define
+como la misma función.
+@@

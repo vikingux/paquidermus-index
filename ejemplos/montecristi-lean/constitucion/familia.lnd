@@ -1,0 +1,28 @@
+# Familia (Constitución, Art. 68)
+Módulo Lean «Familia» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-familia · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-familia
+titulo: Familia (Constitución, Art. 68)
+norma: CRE
+modulo: Familia
+declaraciones: 1
+fuente_lean: LeyesEcuador/Constitucion/Familia.lean
+
+Quiénes pueden adoptar según el Art. 68. La duración mínima de la unión de hecho la fija la
+ley y no se codifica aquí (I-47).
+@@
+
+@nota cre-familia-puede-adoptar-pareja
+titulo: CRE Art. 68 · puedeAdoptarPareja
+norma: CRE
+articulo: 68
+declaracion: definicion
+modulo: Familia
+firma: def puedeAdoptarPareja (mismoSexo : Bool) : Bool
+
+Art. 68: "La adopción corresponderá sólo a parejas de distinto sexo."
+@@

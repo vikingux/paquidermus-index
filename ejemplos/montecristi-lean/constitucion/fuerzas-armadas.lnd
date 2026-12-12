@@ -1,0 +1,125 @@
+# Fuerzas Armadas y Policía Nacional (Constitución, Arts. 160, 162 y 188)
+Módulo Lean «FuerzasArmadas» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-fuerzas-armadas · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-fuerzas-armadas
+titulo: Fuerzas Armadas y Policía Nacional (Constitución, Arts. 160, 162 y 188)
+norma: CRE
+modulo: FuerzasArmadas
+declaraciones: 9
+fuente_lean: LeyesEcuador/Constitucion/FuerzasArmadas.lean
+
+Quién juzga a los miembros de las Fuerzas Armadas y de la Policía Nacional, y
+en qué actividades económicas pueden participar las Fuerzas Armadas. Los
+Arts. 160 y 188 dicen quién juzga; el modelo los lee juntos (I-39).
+@@
+
+@nota cre-fuerzas-armadas-jurisdiccion
+titulo: CRE · Jurisdiccion
+norma: CRE
+declaracion: tipo
+modulo: FuerzasArmadas
+firma: inductive Jurisdiccion
+
+Quién juzga una falta de un miembro de las Fuerzas Armadas o la Policía.
+@@
+
+@nota cre-fuerzas-armadas-jurisdiccion-penal
+titulo: CRE Art. 160 · jurisdiccionPenal
+norma: CRE
+articulo: 160
+declaracion: definicion
+modulo: FuerzasArmadas
+firma: def jurisdiccionPenal (delitoEnMision : Bool) : Jurisdiccion
+
+Art. 160: "Los miembros de las Fuerzas Armadas y de la Policía Nacional serán
+juzgados por los órganos de la Función Judicial; en el caso de delitos cometidos
+dentro de su misión específica, serán juzgados por salas especializadas en
+materia militar y policial". Las infracciones disciplinarias las juzgan "los
+órganos competentes establecidos en la ley".
+@@
+
+@nota cre-fuerzas-armadas-jurisdicciones-para
+titulo: CRE · jurisdiccionesPara
+norma: CRE
+declaracion: definicion
+modulo: FuerzasArmadas
+firma: def jurisdiccionesPara (infraccionDisciplinaria delito delitoEnMision : Bool) : List Jurisdiccion
+rel: interpretada_por @(i-36)
+
+Un mismo hecho puede ser a la vez infracción disciplinaria y delito: cada
+vía sigue ante su órgano y ninguna desplaza a la otra (I-36).
+@@
+
+@nota cre-fuerzas-armadas-delito-en-mision-no-es-ordinario
+titulo: CRE · delito_en_mision_no_es_ordinario
+norma: CRE
+declaracion: teorema
+modulo: FuerzasArmadas
+firma: theorem delito_en_mision_no_es_ordinario : jurisdiccionPenal true = .militarPolicial
+
+Un delito cometido en la misión específica no va a la justicia ordinaria.
+@@
+
+@nota cre-fuerzas-armadas-disciplina-no-desplaza-al-juez
+titulo: CRE · disciplina_no_desplaza_al_juez
+norma: CRE
+declaracion: teorema
+modulo: FuerzasArmadas
+firma: theorem disciplina_no_desplaza_al_juez (d m : Bool) : jurisdiccionPenal m ∈ jurisdiccionesPara d true m
+
+La falta disciplinaria no le quita el delito a la justicia penal.
+@@
+
+@nota cre-fuerzas-armadas-puede-actividad-economica
+titulo: CRE Art. 162 · puedeActividadEconomica
+norma: CRE
+articulo: 162
+declaracion: definicion
+modulo: FuerzasArmadas
+firma: def puedeActividadEconomica (relacionadaConDefensa : Bool) : Bool
+
+Art. 162: "Las Fuerzas Armadas sólo podrán participar en actividades
+económicas relacionadas con la defensa nacional".
+@@
+
+@nota cre-fuerzas-armadas-puede-apoyar-desarrollo
+titulo: CRE Art. 162 · puedeApoyarDesarrollo
+norma: CRE
+articulo: 162
+declaracion: definicion
+modulo: FuerzasArmadas
+firma: def puedeApoyarDesarrollo (previstoEnLaLey : Bool) : Bool
+
+Art. 162: "podrán aportar su contingente para apoyar el desarrollo nacional,
+de acuerdo con la ley". Este aporte no es una actividad económica.
+@@
+
+@nota cre-fuerzas-armadas-va-ajusticia-ordinaria
+titulo: CRE Art. 188 · vaAJusticiaOrdinaria
+norma: CRE
+articulo: 188
+declaracion: definicion
+modulo: FuerzasArmadas
+firma: def vaAJusticiaOrdinaria (faltaDisciplinaria : Bool) : Bool
+rel: interpretada_por @(i-39)
+
+Art. 188: "los miembros de las Fuerzas Armadas y de la Policía Nacional serán
+juzgados por la justicia ordinaria". Las faltas disciplinarias o administrativas
+"serán sometidas a sus propias normas de procedimiento" (I-39).
+@@
+
+@nota cre-fuerzas-armadas-economia-fuera-de-defensa-no-permitida
+titulo: CRE Art. 162 · economia_fuera_de_defensa_no_permitida
+norma: CRE
+articulo: 162
+declaracion: teorema
+modulo: FuerzasArmadas
+firma: theorem economia_fuera_de_defensa_no_permitida : puedeActividadEconomica false = false
+
+La actividad económica no relacionada con la defensa queda excluida, sin
+excepción por ley: el Art. 162 solo agrega la ley al aporte de contingente.
+@@

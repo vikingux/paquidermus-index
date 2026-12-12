@@ -1,0 +1,387 @@
+# Organización territorial (Constitución, Arts. 243 a 256 y 269)
+Módulo Lean «Territorio» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-territorio · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-territorio
+titulo: Organización territorial (Constitución, Arts. 243 a 256 y 269)
+norma: CRE
+modulo: Territorio
+declaraciones: 29
+fuente_lean: LeyesEcuador/Constitucion/Territorio.lean
+
+Cuándo pueden formarse mancomunidades y regiones autónomas, cuánto duran los
+consejos regionales, y quién preside los consejos provinciales y los concejos
+cantonales con voto dirimente.
+@@
+
+@nota cre-territorio-puede-mancomunarse
+titulo: CRE Art. 243 · puedeMancomunarse
+norma: CRE
+articulo: 243
+declaracion: definicion
+modulo: Territorio
+firma: def puedeMancomunarse (unidadesContiguas : Nat) : Bool
+
+Art. 243: "Dos o más regiones, provincias, cantones o parroquias contiguas
+podrán agruparse y formar mancomunidades".
+@@
+
+@nota cre-territorio-puede-formar-region
+titulo: CRE Art. 244 · puedeFormarRegion
+norma: CRE
+articulo: 244
+declaracion: definicion
+modulo: Territorio
+firma: def puedeFormarRegion (provincias superficieKm2 habitantes poblacionNacional : Nat) (continuidad : Bool) : Bool
+
+Art. 244: "Dos o más provincias con continuidad territorial, superficie regional
+mayor a veinte mil kilómetros cuadrados y un número de habitantes que en conjunto
+sea superior al cinco por ciento de la población nacional, formarán regiones
+autónomas de acuerdo con la ley." La superficie es estrictamente mayor, y el
+cinco por ciento es estrictamente menor que la población de la región.
+@@
+
+@nota cre-territorio-anios-consejo-regional
+titulo: CRE Art. 251 · aniosConsejoRegional
+norma: CRE
+articulo: 251
+declaracion: definicion
+modulo: Territorio
+firma: def aniosConsejoRegional : Nat
+
+Art. 251: los consejeros regionales se eligen "por un período de cuatro años".
+@@
+
+@nota cre-territorio-resuelve-con-dirimente
+titulo: CRE Art. 252 · resuelveConDirimente
+norma: CRE
+articulo: 252
+declaracion: definicion
+modulo: Territorio
+firma: def resuelveConDirimente (votosSi votosNo : Nat) (votoDeQuienPreside : Bool) : Bool
+
+Art. 252: "La prefecta o prefecto será la máxima autoridad administrativa, que
+presidirá el Consejo con voto dirimente". Art. 253: "y lo presidirá con voto
+dirimente". Art. 251: el gobernador regional "lo presidirá y tendrá voto dirimente".
+El voto dirimente solo se usa en los empates.
+@@
+
+@nota cre-territorio-empate-decide-quien-preside
+titulo: CRE · empate_decide_quien_preside
+norma: CRE
+declaracion: teorema
+modulo: Territorio
+firma: theorem empate_decide_quien_preside (votos : Nat) (voto : Bool) : resuelveConDirimente votos votos voto = voto
+
+En un empate decide quien preside.
+@@
+
+@nota cre-territorio-puede-formar-distrito-metropolitano
+titulo: CRE Art. 247 · puedeFormarDistritoMetropolitano
+norma: CRE
+articulo: 247
+declaracion: definicion
+modulo: Territorio
+firma: def puedeFormarDistritoMetropolitano (habitantes poblacionNacional : Nat) : Bool
+
+Art. 247: "El cantón o conjunto de cantones contiguos en los que existan
+conurbaciones, con un número de habitantes mayor al siete por ciento de la
+población nacional podrán constituir un distrito metropolitano".
+@@
+
+@nota cre-territorio-atencion-preferencial-frontera
+titulo: CRE Art. 249 · atencionPreferencialFrontera
+norma: CRE
+articulo: 249
+declaracion: definicion
+modulo: Territorio
+firma: def atencionPreferencialFrontera (distanciaMinimaAFronteraKm : Nat) : Bool
+
+Art. 249: los cantones con territorio "dentro de una franja fronteriza de
+cuarenta kilómetros" reciben "atención preferencial". Basta que parte del
+territorio esté dentro de la franja.
+@@
+
+@nota cre-territorio-preside-la-junta
+titulo: CRE Art. 255 · presideLaJunta
+norma: CRE
+articulo: 255
+declaracion: definicion
+modulo: Territorio
+firma: def presideLaJunta (votosVocal votosOtroVocal : Nat) : Bool
+rel: interpretada_por @(i-43)
+
+Art. 255: "cuyo vocal más votado la presidirá". Solo el de más votos preside
+la junta; un empate no lo define el texto (I-43).
+@@
+
+@nota cre-territorio-es-miembro-gabinete-territorial
+titulo: CRE Art. 256 · esMiembroGabineteTerritorial
+norma: CRE
+articulo: 256
+declaracion: definicion
+modulo: Territorio
+firma: def esMiembroGabineteTerritorial (gobernacion alcaldiaMetropolitana : Bool) : Bool
+
+Art. 256: "Quienes ejerzan la gobernación territorial y las alcaldías
+metropolitanas, serán miembros de un gabinete territorial de consulta".
+@@
+
+@nota cre-territorio-plazo-asamblea-region
+titulo: CRE Art. 245 · plazoAsambleaRegion
+norma: CRE
+articulo: 245
+declaracion: definicion
+seccion: Arts. 245 y 269: iniciativa de regiones y organismo técnico de competencias
+modulo: Territorio
+firma: def plazoAsambleaRegion : Nat
+
+Art. 245: la Asamblea aprueba el proyecto de ley de regionalización "en un plazo máximo
+de ciento veinte días"; en caso de no pronunciarse "se considerará aprobado".
+@@
+
+@nota cre-territorio-puede-negar-proyecto-region
+titulo: CRE Art. 245 · puedeNegarProyectoRegion
+norma: CRE
+articulo: 245
+declaracion: definicion
+seccion: Arts. 245 y 269: iniciativa de regiones y organismo técnico de competencias
+modulo: Territorio
+firma: def puedeNegarProyectoRegion (votos miembros : Nat) : Bool
+
+Art. 245: para negar o archivar el proyecto, la Asamblea "requerirá de los votos de las
+dos terceras partes de sus integrantes".
+@@
+
+@nota cre-territorio-aprobado-por-silencio
+titulo: CRE Art. 245 · aprobadoPorSilencio
+norma: CRE
+articulo: 245
+declaracion: definicion
+seccion: Arts. 245 y 269: iniciativa de regiones y organismo técnico de competencias
+modulo: Territorio
+firma: def aprobadoPorSilencio (dias : Nat) (huboDecision : Bool) : Bool
+
+Art. 245: el proyecto queda aprobado si pasan 120 días sin que la Asamblea decida.
+@@
+
+@nota cre-territorio-sin-silencio-antes-de-120-dias
+titulo: CRE · sin_silencio_antes_de_120_dias
+norma: CRE
+declaracion: teorema
+seccion: Arts. 245 y 269: iniciativa de regiones y organismo técnico de competencias
+modulo: Territorio
+firma: theorem sin_silencio_antes_de_120_dias (dias : Nat) (h : dias ≤ 120) (hv : Bool) : aprobadoPorSilencio dias hv = false
+
+Mientras la Asamblea no decida dentro de los 120 días, el silencio no aprueba nada.
+@@
+
+@nota cre-territorio-consulta-aprobada-en-provincia
+titulo: CRE Art. 245 · consultaAprobadaEnProvincia
+norma: CRE
+articulo: 245
+declaracion: definicion
+seccion: Arts. 245 y 269: iniciativa de regiones y organismo técnico de competencias
+modulo: Territorio
+firma: def consultaAprobadaEnProvincia (votosSi votosValidos : Nat) : Bool
+
+Art. 245: "Si la consulta fuera aprobada por la mayoría absoluta de los votos válidamente
+emitidos en cada provincia".
+@@
+
+@nota cre-territorio-asigna-residual-agad
+titulo: CRE Art. 269 · asignaResidualAGAD
+norma: CRE
+articulo: 269
+declaracion: definicion
+seccion: Arts. 245 y 269: iniciativa de regiones y organismo técnico de competencias
+modulo: Territorio
+firma: def asignaResidualAGAD (noTransferible : Bool) : Bool
+
+Art. 269, numeral 4: se asignan a los gobiernos autónomos las competencias residuales,
+"excepto aquellas que por su naturaleza no sean susceptibles de transferencia".
+@@
+
+@nota cre-territorio-aproba-regimen-indigena
+titulo: CRE Art. 257 · aprobaRegimenIndigena
+norma: CRE
+articulo: 257
+declaracion: definicion
+seccion: Art. 257: circunscripciones territoriales indígenas o afroecuatorianas
+modulo: Territorio
+firma: def aprobaRegimenIndigena (votosSi votosValidos : Nat) : Bool
+
+Art. 257: un territorio adopta el régimen "luego de una consulta aprobada por al menos las
+dos terceras partes de los votos válidos".
+@@
+
+@nota cre-territorio-es-gad
+titulo: CRE Art. 238 · esGAD
+norma: CRE
+articulo: 238
+declaracion: definicion
+seccion: Art. 238: gobiernos autónomos descentralizados
+modulo: Territorio
+firma: def esGAD : EntidadTerritorial → Bool | .gobiernoCentral => false | _ => true
+
+Art. 238: "Constituyen gobiernos autónomos descentralizados las juntas parroquiales rurales, los
+concejos municipales, los concejos metropolitanos, los consejos provinciales y los consejos regionales".
+@@
+
+@nota cre-territorio-permite-secesion
+titulo: CRE Art. 238 · permiteSecesion
+norma: CRE
+articulo: 238
+declaracion: definicion
+seccion: Art. 238: gobiernos autónomos descentralizados
+modulo: Territorio
+firma: def permiteSecesion : Bool
+
+Art. 238: "En ningún caso el ejercicio de la autonomía permitirá la secesión del territorio nacional".
+@@
+
+@nota cre-territorio-preside-por-representante-presidencial
+titulo: CRE Art. 258 · presidePorRepresentantePresidencial
+norma: CRE
+articulo: 258
+declaracion: definicion
+seccion: Arts. 258 y 273: Galápagos y transferencia de competencias
+modulo: Territorio
+firma: def presidePorRepresentantePresidencial (representanteDeLaPresidencia : Bool) : Bool
+
+Art. 258: "Su administración estará a cargo de un Consejo de Gobierno presidido por el representante
+de la Presidencia de la República".
+@@
+
+@nota cre-territorio-puede-transferir-competencia
+titulo: CRE Art. 273 · puedeTransferirCompetencia
+norma: CRE
+articulo: 273
+declaracion: definicion
+seccion: Arts. 258 y 273: Galápagos y transferencia de competencias
+modulo: Territorio
+firma: def puedeTransferirCompetencia (recursosSuficientes aceptacionExpresa : Bool) : Bool
+
+Art. 273: "No habrá transferencia de competencias sin la transferencia de recursos suficientes, salvo
+expresa aceptación de la entidad que asuma las competencias".
+@@
+
+@nota cre-territorio-delegados-en-partes-iguales
+titulo: CRE Art. 273 · delegadosEnPartesIguales
+norma: CRE
+articulo: 273
+declaracion: definicion
+seccion: Arts. 258 y 273: Galápagos y transferencia de competencias
+modulo: Territorio
+firma: def delegadosEnPartesIguales (delegadosEjecutivo delegadosGAD : Nat) : Bool
+
+Art. 273: el organismo técnico "se integrará en partes iguales por delegados del Ejecutivo y de cada
+uno de los gobiernos autónomos descentralizados".
+@@
+
+@nota cre-territorio-facultad-normativa
+titulo: CRE · FacultadNormativa
+norma: CRE
+declaracion: tipo
+seccion: Arts. 240 y 246: facultades de los gobiernos autónomos y estatuto regional
+modulo: Territorio
+firma: inductive FacultadNormativa
+
+Qué clase de normas puede dictar un gobierno autónomo.
+@@
+
+@nota cre-territorio-facultad-normativa-2
+titulo: CRE Art. 240 · facultadNormativa
+norma: CRE
+articulo: 240
+declaracion: definicion
+seccion: Arts. 240 y 246: facultades de los gobiernos autónomos y estatuto regional
+modulo: Territorio
+firma: def facultadNormativa : EntidadTerritorial → FacultadNormativa | .juntaParroquialRural => .reglamentaria | .gobiernoCentral => .ninguna | _ => .legislativa
+
+Art. 240: los gobiernos autónomos "de las regiones, distritos metropolitanos, provincias y
+cantones tendrán facultades legislativas en el ámbito de sus competencias y jurisdicciones
+territoriales. Las juntas parroquiales rurales tendrán facultades reglamentarias."
+@@
+
+@nota cre-territorio-tiene-facultad-ejecutiva
+titulo: CRE Art. 240 · tieneFacultadEjecutiva
+norma: CRE
+articulo: 240
+declaracion: definicion
+seccion: Arts. 240 y 246: facultades de los gobiernos autónomos y estatuto regional
+modulo: Territorio
+firma: def tieneFacultadEjecutiva (e : EntidadTerritorial) : Bool
+
+Art. 240: "Todos los gobiernos autónomos descentralizados ejercerán facultades ejecutivas en
+el ámbito de sus competencias y jurisdicciones territoriales."
+@@
+
+@nota cre-territorio-gad-con-facultad-normativa
+titulo: CRE · gad_con_facultad_normativa
+norma: CRE
+declaracion: teorema
+seccion: Arts. 240 y 246: facultades de los gobiernos autónomos y estatuto regional
+modulo: Territorio
+firma: theorem gad_con_facultad_normativa (e : EntidadTerritorial) (h : esGAD e = true) : facultadNormativa e ≠ .ninguna ∧ (facultadNormativa e = .reglamentaria ↔ e =…
+
+Todo gobierno autónomo tiene alguna facultad normativa, y las juntas parroquiales son las
+únicas que no legislan.
+@@
+
+@nota cre-territorio-reforma-de-estatuto-valida
+titulo: CRE Art. 246 · reformaDeEstatutoValida
+norma: CRE
+articulo: 246
+declaracion: definicion
+seccion: Arts. 240 y 246: facultades de los gobiernos autónomos y estatuto regional
+modulo: Territorio
+firma: def reformaDeEstatutoValida (sigueSuProceso dictamenFavorableDeLaCorte : Bool) : Bool
+
+Art. 246: "Las reformas al estatuto se realizarán con sujeción al proceso en él establecido y
+requerirán de dictamen favorable de la Corte Constitucional."
+@@
+
+@nota cre-territorio-debe-incorporar-gestion-de-riesgo
+titulo: CRE Art. 389 · debeIncorporarGestionDeRiesgo
+norma: CRE
+articulo: 389
+declaracion: definicion
+seccion: Arts. 389 y 390: gestión de riesgos
+modulo: Territorio
+firma: def debeIncorporarGestionDeRiesgo (_institucionPublica : Bool) : Bool
+
+Art. 389, numeral 3: el sistema debe "Asegurar que todas las instituciones públicas y
+privadas incorporen obligatoriamente, y en forma transversal, la gestión de riesgo en su
+planificación y gestión".
+@@
+
+@nota cre-territorio-gestion-de-riesgo
+titulo: CRE Art. 390 · GestionDeRiesgo
+norma: CRE
+articulo: 390
+declaracion: tipo
+seccion: Arts. 389 y 390: gestión de riesgos
+modulo: Territorio
+firma: structure GestionDeRiesgo
+
+Art. 390: los riesgos se gestionan por "descentralización subsidiaria". "Cuando sus
+capacidades para la gestión del riesgo sean insuficientes, las instancias de mayor ámbito
+territorial y mayor capacidad técnica y financiera brindarán el apoyo necesario con respeto a su
+autoridad en el territorio y sin relevarlos de su responsabilidad."
+@@
+
+@nota cre-territorio-apoyo-sin-relevar
+titulo: CRE · apoyo_sin_relevar
+norma: CRE
+declaracion: teorema
+seccion: Arts. 389 y 390: gestión de riesgos
+modulo: Territorio
+firma: theorem apoyo_sin_relevar (c : Bool) : (gestionSubsidiaria c).responsableDirectoEsLaInstitucionLocal = true
+
+El apoyo del nivel superior no traslada la responsabilidad: la institución local sigue
+siendo la responsable directa, tenga o no capacidad.
+@@

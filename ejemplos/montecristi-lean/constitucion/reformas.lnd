@@ -1,0 +1,198 @@
+# Vías de reforma de la Constitución (Arts. 441 a 444)
+Módulo Lean «Reformas» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-reformas · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-reformas
+titulo: Vías de reforma de la Constitución (Arts. 441 a 444)
+norma: CRE
+modulo: Reformas
+declaraciones: 13
+fuente_lean: LeyesEcuador/Constitucion/Reformas.lean
+
+La Constitución tiene tres vías para cambiarse: la enmienda (Art. 441, por
+referéndum o por la Asamblea), la reforma parcial (Art. 442) y la asamblea
+constituyente (Art. 444). Cada vía admite cambios de distinto alcance y tiene
+sus propios plazos. Este módulo modela qué cambio admite cada vía, compara los
+plazos entre debates y revisa los resultados del referéndum de 2024 con la
+regla de aprobación.
+
+`Participacion.lean` ya tiene las firmas y las mayorías que inician cada vía.
+@@
+
+@nota cre-reformas-via-reforma
+titulo: CRE · ViaReforma
+norma: CRE
+declaracion: tipo
+modulo: Reformas
+firma: inductive ViaReforma
+
+Las cuatro vías. La enmienda tiene dos formas de iniciarse y se tratan por
+separado porque sus plazos no son los mismos.
+@@
+
+@nota cre-reformas-cambio-constitucional
+titulo: CRE Art. 441 · CambioConstitucional
+norma: CRE
+articulo: 441
+declaracion: tipo
+modulo: Reformas
+firma: structure CambioConstitucional
+
+Lo que un cambio hace a la Constitución, en los términos de los Arts. 441
+y 442. Qué hace un cambio concreto lo califica la Corte Constitucional; el
+modelo recibe esa calificación como dato.
+
+Art. 443: "La Corte Constitucional calificará cual de los procedimientos
+previstos en este capítulo corresponde en cada caso."
+@@
+
+@nota cre-reformas-admite
+titulo: CRE Art. 441 · admite
+norma: CRE
+articulo: 441
+declaracion: definicion
+modulo: Reformas
+firma: def admite : ViaReforma → CambioConstitucional → Bool | .enmiendaReferendum, c | .enmiendaAsamblea, c => !c.alteraEstructura && !c.restringeDerechos && !c.camb…
+rel: interpretada_por @(i-61)
+
+Qué cambio admite cada vía.
+
+* Art. 441: la enmienda vale para un cambio "que no altere su estructura
+  fundamental", "que no establezca restricciones a los derechos y garantías",
+  "o que no modifique el procedimiento de reforma de la Constitución". Las
+  tres condiciones se exigen juntas (I-61).
+* Art. 442: "La reforma parcial que no suponga una restricción en los derechos
+  y garantías constitucionales, ni modifique el procedimiento de reforma de la
+  Constitución".
+* Art. 444: la constituyente no tiene límite de contenido en el texto.
+@@
+
+@nota cre-reformas-enmienda-incluida-en-reforma
+titulo: CRE · enmienda_incluida_en_reforma
+norma: CRE
+declaracion: teorema
+modulo: Reformas
+firma: theorem enmienda_incluida_en_reforma (c : CambioConstitucional) (h : admite .enmiendaReferendum c = true) : admite .reformaParcial c = true
+
+Lo que admite la enmienda lo admite la reforma parcial.
+@@
+
+@nota cre-reformas-todo-cambio-tiene-via
+titulo: CRE · todo_cambio_tiene_via
+norma: CRE
+declaracion: teorema
+modulo: Reformas
+firma: theorem todo_cambio_tiene_via (c : CambioConstitucional) : admite .constituyente c = true
+
+Todo cambio tiene una vía: la constituyente.
+@@
+
+@nota cre-reformas-restringir-derechos-solo-constituyente
+titulo: CRE · restringir_derechos_solo_constituyente
+norma: CRE
+declaracion: teorema
+modulo: Reformas
+firma: theorem restringir_derechos_solo_constituyente (c : CambioConstitucional) (v : ViaReforma) (h : c.restringeDerechos = true ∨ c.cambiaProcedimiento = true) (hv…
+
+Un cambio que restringe derechos, o que cambia el procedimiento de reforma,
+solo cabe en una constituyente.
+@@
+
+@nota cre-reformas-admite-enmienda-literal
+titulo: CRE Art. 441 · admiteEnmiendaLiteral
+norma: CRE
+articulo: 441
+declaracion: definicion
+modulo: Reformas
+firma: def admiteEnmiendaLiteral (c : CambioConstitucional) : Bool
+rel: interpretada_por @(i-61)
+
+La lectura literal del Art. 441 une las condiciones con "o". Leída como
+disyunción, bastaría cumplir una: una enmienda que no altera la estructura
+podría restringir derechos. El modelo no la usa (I-61); este ejemplo muestra
+por qué.
+@@
+
+@nota cre-reformas-segundo-debate-enmienda-valido
+titulo: CRE Art. 441 · segundoDebateEnmiendaValido
+norma: CRE
+articulo: 441
+declaracion: definicion
+seccion: Plazos entre debates
+modulo: Reformas
+firma: def segundoDebateEnmiendaValido (dias : Nat) : Bool
+rel: interpretada_por @(i-02)
+rel: interpretada_por @(i-62)
+
+Art. 441, numeral 2: "el segundo debate se realizará de modo impostergable
+en los treinta días siguientes al año de realizado el primero". Con un año de
+365 días (I-02), el segundo debate cae entre el día 366 y el 395 después del
+primero (I-62).
+@@
+
+@nota cre-reformas-segundo-debate-reforma-valido
+titulo: CRE Art. 442 · segundoDebateReformaValido
+norma: CRE
+articulo: 442
+declaracion: definicion
+seccion: Plazos entre debates
+modulo: Reformas
+firma: def segundoDebateReformaValido (dias : Nat) : Bool
+
+Art. 442: "El segundo debate se realizará al menos noventa días después del
+primero."
+@@
+
+@nota cre-reformas-plazo-enmienda-dentro-de-reforma
+titulo: CRE · plazo_enmienda_dentro_de_reforma
+norma: CRE
+declaracion: teorema
+seccion: Plazos entre debates
+modulo: Reformas
+firma: theorem plazo_enmienda_dentro_de_reforma (dias : Nat) (h : segundoDebateEnmiendaValido dias = true) : segundoDebateReformaValido dias = true
+
+La enmienda por la Asamblea es la vía de menor alcance, pero su segundo
+debate espera más: todo día válido para la enmienda es válido para la reforma
+parcial, y no al revés.
+@@
+
+@nota cre-reformas-convocatoria-reforma-atiempo
+titulo: CRE Art. 442 · convocatoriaReformaATiempo
+norma: CRE
+articulo: 442
+declaracion: definicion
+seccion: Plazos entre debates
+modulo: Reformas
+firma: def convocatoriaReformaATiempo (dias : Nat) : Bool
+
+Art. 442: "se convocará a referéndum dentro de los cuarenta y cinco días
+siguientes" a la aprobación, y aprobada la reforma, "dentro de los siete días
+siguientes, el Consejo Nacional Electoral dispondrá su publicación".
+@@
+
+@nota cre-reformas-casillero
+titulo: CRE · Casillero
+norma: CRE
+declaracion: tipo
+seccion: Plazos entre debates
+modulo: Reformas
+firma: structure Casillero
+
+Un casillero del referéndum, con sus votos por el sí y por el no.
+@@
+
+@nota cre-reformas-referendum2024-aprobados
+titulo: CRE Art. 442 · referendum2024_aprobados
+norma: CRE
+articulo: 442
+declaracion: teorema
+seccion: Plazos entre debates
+modulo: Reformas
+firma: theorem referendum2024_aprobados : (referendum2024.filter aprobado).map (·.letra) = ['A', 'B', 'C']
+
+Con la regla del Art. 442, los casilleros A, B y C se aprueban y los D y E
+no, como proclamó el Consejo Nacional Electoral.
+@@

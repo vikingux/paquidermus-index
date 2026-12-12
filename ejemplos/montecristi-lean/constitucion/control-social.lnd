@@ -1,0 +1,245 @@
+# Consejo de Participación Ciudadana y Control Social (Constitución, Arts. 207 a 210)
+Módulo Lean «ControlSocial» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-control-social · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-control-social
+titulo: Consejo de Participación Ciudadana y Control Social (Constitución, Arts. 207 a 210)
+norma: CRE
+modulo: ControlSocial
+declaraciones: 18
+fuente_lean: LeyesEcuador/Constitucion/ControlSocial.lean
+
+Cuántos consejeros tiene el Consejo, cuánto dura su presidencia, quién puede ser
+consejero, cómo decide una comisión ciudadana de selección y quién queda
+designado tras un concurso.
+@@
+
+@nota cre-control-social-consejeros-principales
+titulo: CRE Art. 207 · consejerosPrincipales
+norma: CRE
+articulo: 207
+declaracion: definicion
+modulo: ControlSocial
+firma: def consejerosPrincipales : Nat
+
+Art. 207: "El Consejo se integrará por siete consejeras o consejeros
+principales y siete suplentes".
+@@
+
+@nota cre-control-social-anios-consejo-participacion
+titulo: CRE Art. 207 · aniosConsejoParticipacion
+norma: CRE
+articulo: 207
+declaracion: definicion
+modulo: ControlSocial
+firma: def aniosConsejoParticipacion : Nat
+
+Art. 207: los consejeros son elegidos "cada cuatro años coincidiendo con las
+elecciones a las autoridades de los gobiernos autónomos descentralizados".
+@@
+
+@nota cre-control-social-anios-presidencia-participacion
+titulo: CRE Art. 207 · aniosPresidenciaParticipacion
+norma: CRE
+articulo: 207
+declaracion: definicion
+modulo: ControlSocial
+firma: def aniosPresidenciaParticipacion : Nat
+
+Art. 207: la Presidencia "por un tiempo que se extenderá a la mitad de su
+período".
+@@
+
+@nota cre-control-social-anios-sin-afiliacion-partidista
+titulo: CRE Art. 207 · aniosSinAfiliacionPartidista
+norma: CRE
+articulo: 207
+declaracion: definicion
+modulo: ControlSocial
+firma: def aniosSinAfiliacionPartidista : Nat
+rel: interpretada_por @(i-40)
+
+Art. 207: los consejeros "no podrán ser afiliados, adherentes o dirigentes de
+partidos o movimientos políticos, durante los últimos cinco años". La trayectoria
+y el prestigio que pide el mismo artículo no se modelan (I-40).
+@@
+
+@nota cre-control-social-funciones-del-estado
+titulo: CRE Art. 209 · funcionesDelEstado
+norma: CRE
+articulo: 209
+declaracion: definicion
+modulo: ControlSocial
+firma: def funcionesDelEstado : Nat
+
+Art. 209: las comisiones ciudadanas de selección se integran "por una delegada
+o delegado por cada Función del Estado e igual número de representantes por las
+organizaciones sociales y la ciudadanía". Las funciones son cinco (Art. 225).
+@@
+
+@nota cre-control-social-aprobacion-comision
+titulo: CRE Art. 209 · aprobacionComision
+norma: CRE
+articulo: 209
+declaracion: definicion
+modulo: ControlSocial
+firma: def aprobacionComision (votosSi votosNo : Nat) (votoDeQuienDirige : Bool) : Bool
+rel: interpretada_por @(i-41)
+
+Art. 209: "Las comisiones serán dirigidas por uno de los representantes de la
+ciudadanía, que tendrá voto dirimente". Se aplica solo a los empates (I-41).
+@@
+
+@nota cre-control-social-empate-decide-quien-dirige
+titulo: CRE · empate_decide_quien_dirige
+norma: CRE
+declaracion: teorema
+modulo: ControlSocial
+firma: theorem empate_decide_quien_dirige (votos : Nat) (voto : Bool) : aprobacionComision votos votos voto = voto
+
+En un empate decide la persona que dirige, que es de la ciudadanía.
+@@
+
+@nota cre-control-social-puede-postular-areemplazo
+titulo: CRE Art. 210 · puedePostularAReemplazo
+norma: CRE
+articulo: 210
+declaracion: definicion
+modulo: ControlSocial
+firma: def puedePostularAReemplazo (enEjercicio : Bool) : Bool
+
+Art. 210: en los concursos para designar sus reemplazos, quienes se encuentran
+"en ejercicio de sus funciones no podrán presentarse".
+@@
+
+@nota cre-control-social-anios-transparencia
+titulo: CRE Art. 205 · aniosTransparencia
+norma: CRE
+articulo: 205
+declaracion: definicion
+seccion: Art. 205: Función de Transparencia y Control Social
+modulo: ControlSocial
+firma: def aniosTransparencia : Nat
+
+Art. 205: los representantes "ejercerán sus funciones durante un periodo de cinco años,
+a excepción de los miembros del Consejo de Participación Ciudadana y Control Social cuyo
+mandato será de cuatro años".
+@@
+
+@nota cre-control-social-reemplazo
+titulo: CRE Art. 205 · Reemplazo
+norma: CRE
+articulo: 205
+declaracion: tipo
+seccion: Art. 205: Función de Transparencia y Control Social
+modulo: ControlSocial
+firma: inductive Reemplazo
+
+Art. 205: si se destituye a un enjuiciado, "se deberá realizar un nuevo proceso de
+designación". Para los miembros del Consejo de Participación, "en cuyo caso se
+principalizará el correspondiente suplente hasta la finalización de ese período".
+@@
+
+@nota cre-control-social-puede-ser-superintendente
+titulo: CRE Art. 213 · puedeSerSuperintendente
+norma: CRE
+articulo: 213
+declaracion: definicion
+seccion: Art. 205: Función de Transparencia y Control Social
+modulo: ControlSocial
+firma: def puedeSerSuperintendente (ternaDeLaPresidencia nombradoPorElConsejo : Bool) : Bool
+
+Art. 213: "Las superintendentas o los superintendentes serán nombrados por el Consejo de
+Participación Ciudadana y Control Social de una terna que enviará la Presidenta o Presidente de la
+República".
+@@
+
+@nota cre-control-social-anios-presidencia-funcion
+titulo: CRE Art. 206 · aniosPresidenciaFuncion
+norma: CRE
+articulo: 206
+declaracion: definicion
+seccion: Art. 206: instancia de coordinación de la Función de Transparencia
+modulo: ControlSocial
+firma: def aniosPresidenciaFuncion : Nat
+
+Art. 206: "elegirán de entre ellos, cada año, a la Presidenta o Presidente de la Función".
+@@
+
+@nota cre-control-social-informa-anualmente
+titulo: CRE Art. 206 · informaAnualmente
+norma: CRE
+articulo: 206
+declaracion: definicion
+seccion: Art. 206: instancia de coordinación de la Función de Transparencia
+modulo: ControlSocial
+firma: def informaAnualmente : Bool
+
+Art. 206, numeral 5: "Informar anualmente a la Asamblea Nacional de las actividades relativas al
+cumplimiento de sus funciones".
+@@
+
+@nota cre-control-social-presidencia-vigente
+titulo: CRE · presidenciaVigente
+norma: CRE
+declaracion: definicion
+seccion: Art. 206: instancia de coordinación de la Función de Transparencia
+modulo: ControlSocial
+firma: def presidenciaVigente (anioDeEleccion anioActual : Nat) : Bool
+
+La presidencia elegida en un año deja de estar vigente al año siguiente.
+@@
+
+@nota cre-control-social-determina-responsabilidad
+titulo: CRE Art. 212 · determinaResponsabilidad
+norma: CRE
+articulo: 212
+declaracion: definicion
+seccion: Art. 212: funciones de la Contraloría General del Estado
+modulo: ControlSocial
+firma: def determinaResponsabilidad (administrativaOCivilCulposa indicioPenal sujetaAControl : Bool) : Bool
+
+Art. 212, numeral 2: "Determinar responsabilidades administrativas y civiles culposas e indicios de
+responsabilidad penal, relacionadas con los aspectos y gestiones sujetas a su control".
+@@
+
+@nota cre-control-social-cargo-designado
+titulo: CRE Art. 208.10 · CargoDesignado
+norma: CRE
+articulo: 208
+numeral: 10
+declaracion: tipo
+seccion: Art. 212: funciones de la Contraloría General del Estado
+modulo: ControlSocial
+firma: inductive CargoDesignado
+
+Cargos que el Consejo designa (Art. 208, numerales 10 a 12).
+@@
+
+@nota cre-control-social-requiere-terna-presidencial
+titulo: CRE Art. 208 · requiereTernaPresidencial
+norma: CRE
+articulo: 208
+declaracion: definicion
+seccion: Art. 212: funciones de la Contraloría General del Estado
+modulo: ControlSocial
+firma: def requiereTernaPresidencial : CargoDesignado → Bool | .procuradorOSuperintendente => true | _ => false
+
+Art. 208, numeral 10: la primera autoridad de la Procuraduría y de las
+superintendencias se designa "de entre las ternas propuestas por la Presidenta o
+Presidente de la República". Los demás cargos no pasan por terna.
+@@
+
+@nota cre-control-social-solo-procuraduria-y-superintendencias-por-terna
+titulo: CRE · solo_procuraduria_y_superintendencias_por_terna
+norma: CRE
+declaracion: teorema
+seccion: Art. 212: funciones de la Contraloría General del Estado
+modulo: ControlSocial
+firma: theorem solo_procuraduria_y_superintendencias_por_terna (c : CargoDesignado) (h : requiereTernaPresidencial c = true) : c = .procuradorOSuperintendente
+
+Solo la Procuraduría y las superintendencias llegan por terna de la Presidencia.
+@@

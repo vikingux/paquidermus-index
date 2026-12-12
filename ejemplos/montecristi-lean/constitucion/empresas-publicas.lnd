@@ -1,0 +1,79 @@
+# Empresas mixtas y delegación (Constitución, Art. 316)
+Módulo Lean «EmpresasPublicas» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-empresas-publicas · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-empresas-publicas
+titulo: Empresas mixtas y delegación (Constitución, Art. 316)
+norma: CRE
+modulo: EmpresasPublicas
+declaraciones: 5
+fuente_lean: LeyesEcuador/Constitucion/EmpresasPublicas.lean
+
+Cuándo el Estado puede delegar sectores estratégicos y servicios públicos a empresas
+mixtas, y cuándo puede delegar a la iniciativa privada.
+@@
+
+@nota cre-empresas-publicas-puede-delegar-en-mixta
+titulo: CRE Art. 316 · puedeDelegarEnMixta
+norma: CRE
+articulo: 316
+declaracion: definicion
+modulo: EmpresasPublicas
+firma: def puedeDelegarEnMixta (accionesDelEstado accionesTotales : Nat) : Bool
+
+Art. 316: el Estado "podrá delegar la participación en los sectores estratégicos y
+servicios públicos a empresas mixtas en las cuales tenga mayoría accionaria". Mayoría es
+más de la mitad de las acciones.
+@@
+
+@nota cre-empresas-publicas-delegacion-excepcional-privada
+titulo: CRE Art. 316 · delegacionExcepcionalPrivada
+norma: CRE
+articulo: 316
+declaracion: definicion
+modulo: EmpresasPublicas
+firma: def delegacionExcepcionalPrivada (casoPrevistoEnLaLey : Bool) : Bool
+
+Art. 316: el Estado puede "de forma excepcional, delegar a la iniciativa privada y a la
+economía popular y solidaria" el ejercicio de estas actividades, "en los casos que
+establezca la ley".
+@@
+
+@nota cre-empresas-publicas-sin-ley-no-hay-delegacion-privada
+titulo: CRE · sin_ley_no_hay_delegacion_privada
+norma: CRE
+declaracion: teorema
+modulo: EmpresasPublicas
+firma: theorem sin_ley_no_hay_delegacion_privada : delegacionExcepcionalPrivada false = false
+
+Sin un caso previsto en la ley no hay delegación a la iniciativa privada.
+@@
+
+@nota cre-empresas-publicas-estado-siempre-mayoritario
+titulo: CRE Art. 315 · estadoSiempreMayoritario
+norma: CRE
+articulo: 315
+declaracion: definicion
+modulo: EmpresasPublicas
+firma: def estadoSiempreMayoritario (accionesDelEstado accionesTotales : Nat) : Bool
+
+Art. 315: en las empresas mixtas "el Estado siempre tendrá la mayoría accionaria". Es la
+misma condición del Art. 316: más de la mitad de las acciones.
+@@
+
+@nota cre-empresas-publicas-es-sector-estrategico
+titulo: CRE Art. 313 · esSectorEstrategico
+norma: CRE
+articulo: 313
+declaracion: definicion
+seccion: Art. 313: sectores estratégicos
+modulo: EmpresasPublicas
+firma: def esSectorEstrategico (listadoEnLaConstitucion determinadoPorLaLey : Bool) : Bool
+
+Art. 313: "Se consideran sectores estratégicos la energía en todas sus formas, las telecomunicaciones,
+los recursos naturales no renovables, el transporte y la refinación de hidrocarburos, la biodiversidad y el
+patrimonio genético, el espectro radioeléctrico, el agua, y los demás que determine la ley".
+@@

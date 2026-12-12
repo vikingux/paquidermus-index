@@ -1,0 +1,379 @@
+# Supremacía, jerarquía normativa y tratados (Constitución, Arts. 417, 419, 420, 422, 424, 425, 426 y 438)
+Módulo Lean «Jerarquia» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-jerarquia · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-jerarquia
+titulo: Supremacía, jerarquía normativa y tratados (Constitución, Arts. 417, 419, 420, 422, 424, 425, 426 y 438)
+norma: CRE
+modulo: Jerarquia
+declaraciones: 27
+fuente_lean: LeyesEcuador/Constitucion/Jerarquia.lean
+
+Este módulo da al proyecto su columna vertebral: cada norma formalizada tiene
+un rango, y la Constitución está arriba de todas. El Art. 424 dice además que
+las normas inferiores deben "mantener conformidad con las disposiciones
+constitucionales; en caso contrario carecerán de eficacia jurídica". En los
+módulos del Código del Trabajo esa conformidad se escribe como teoremas
+(`*_conforme_*`) que Lean comprueba.
+
+Fuente: Constitución de la República del Ecuador, R.O. 449, 20-X-2008,
+texto consolidado con última reforma del 30-V-2024 (ver `docs/fuentes.md`).
+@@
+
+@nota cre-jerarquia-rango
+titulo: CRE Art. 425 · Rango
+norma: CRE
+articulo: 425
+declaracion: tipo
+modulo: Jerarquia
+firma: inductive Rango
+
+Los niveles del orden jerárquico, en el orden en que los enumera el
+Art. 425, inciso primero:
+
+> El orden jerárquico de aplicación de las normas será el siguiente: La
+> Constitución; los tratados y convenios internacionales; las leyes orgánicas;
+> las leyes ordinarias; las normas regionales y las ordenanzas distritales; los
+> decretos y reglamentos; las ordenanzas; los acuerdos y las resoluciones; y
+> los demás actos y decisiones de los poderes públicos.
+@@
+
+@nota cre-jerarquia-lugar
+titulo: CRE Art. 425 · lugar
+norma: CRE
+articulo: 425
+declaracion: definicion
+modulo: Jerarquia
+firma: def lugar : Rango → Nat | constitucion => 0 | tratado => 1 | leyOrganica => 2
+
+Lugar de cada rango en la enumeración del Art. 425; `0` es el más alto.
+@@
+
+@nota cre-jerarquia-superior
+titulo: CRE · superior
+norma: CRE
+declaracion: definicion
+modulo: Jerarquia
+firma: def superior (a b : Rango) : Prop
+
+`a` es de jerarquía superior a `b`.
+@@
+
+@nota cre-jerarquia-superior-irrefl
+titulo: CRE · superior_irrefl
+norma: CRE
+declaracion: teorema
+modulo: Jerarquia
+firma: theorem superior_irrefl (a : Rango) : ¬ superior a a
+
+Ningún rango es superior a sí mismo.
+@@
+
+@nota cre-jerarquia-superior-asimetrico
+titulo: CRE · superior_asimetrico
+norma: CRE
+declaracion: teorema
+modulo: Jerarquia
+firma: theorem superior_asimetrico {a b : Rango} (h : superior a b) : ¬ superior b a
+
+Si `a` está sobre `b`, `b` no está sobre `a`.
+@@
+
+@nota cre-jerarquia-superior-trans
+titulo: CRE · superior_trans
+norma: CRE
+declaracion: teorema
+modulo: Jerarquia
+firma: theorem superior_trans {a b c : Rango} (hab : superior a b) (hbc : superior b c) : superior a c
+
+La jerarquía es transitiva.
+@@
+
+@nota cre-jerarquia-superior-total
+titulo: CRE Art. 425 · superior_total
+norma: CRE
+articulo: 425
+declaracion: teorema
+modulo: Jerarquia
+firma: theorem superior_total {a b : Rango} (h : a ≠ b) : superior a b ∨ superior b a
+
+El Art. 425 ordena todos los rangos: entre dos rangos distintos, uno
+siempre está sobre el otro.
+@@
+
+@nota cre-jerarquia-constitucion-superior
+titulo: CRE Art. 424 · constitucion_superior
+norma: CRE
+articulo: 424
+declaracion: teorema
+modulo: Jerarquia
+firma: theorem constitucion_superior {r : Rango} (h : r ≠ constitucion) : superior constitucion r
+
+Art. 424, inciso primero: "La Constitución es la norma suprema y
+prevalece sobre cualquier otra del ordenamiento jurídico."
+@@
+
+@nota cre-jerarquia-norma
+titulo: CRE Art. 424 · Norma
+norma: CRE
+articulo: 424
+declaracion: tipo
+modulo: Jerarquia
+firma: structure Norma
+
+Una norma del ordenamiento.
+
+El campo `ddhhMasFavorable` marca un tratado internacional de derechos
+humanos ratificado por el Ecuador que reconoce derechos más favorables que la
+Constitución (Art. 424, inciso segundo).
+@@
+
+@nota cre-jerarquia-constitucion
+titulo: CRE · constitucion
+norma: CRE
+declaracion: definicion
+modulo: Jerarquia
+firma: def constitucion : Norma
+
+La Constitución de 2008.
+@@
+
+@nota cre-jerarquia-prevaleciente
+titulo: CRE Art. 424 · prevaleciente
+norma: CRE
+articulo: 424
+declaracion: definicion
+modulo: Jerarquia
+firma: def prevaleciente (a b : Norma) : Option Norma
+rel: interpretada_por @(i-03)
+
+La norma que se aplica cuando `a` y `b` entran en conflicto.
+
+1. Art. 424, inciso segundo: un tratado de derechos humanos más favorable
+   prevalece "sobre cualquier otra norma jurídica" (I-03).
+2. Art. 425, inciso segundo: "En caso de conflicto entre normas de distinta
+   jerarquía, [...] lo resolverán mediante la aplicación de la norma
+   jerárquica superior."
+
+Devuelve `none` cuando estos dos artículos no deciden el conflicto: normas del
+mismo rango, o dos tratados de derechos humanos. Esos casos se resuelven con
+otros criterios (norma posterior, norma especial, competencia) que todavía no
+están formalizados.
+@@
+
+@nota cre-jerarquia-prevaleciente-comm
+titulo: CRE · prevaleciente_comm
+norma: CRE
+declaracion: teorema
+modulo: Jerarquia
+firma: theorem prevaleciente_comm (a b : Norma) : prevaleciente a b = prevaleciente b a
+
+El resultado no depende del orden en que se presenten las dos normas.
+@@
+
+@nota cre-jerarquia-prevaleciente-existe
+titulo: CRE · prevaleciente_existe
+norma: CRE
+declaracion: teorema
+modulo: Jerarquia
+firma: theorem prevaleciente_existe (a b : Norma) (h : a.rango ≠ b.rango) (ha : a.ddhhMasFavorable = false) (hb : b.ddhhMasFavorable = false) : ∃ n, prevaleciente a b…
+
+Entre normas de rango distinto, y sin tratados de derechos humanos de por
+medio, el conflicto siempre tiene solución.
+@@
+
+@nota cre-jerarquia-constitucion-prevalece
+titulo: CRE Art. 424 · constitucion_prevalece
+norma: CRE
+articulo: 424
+declaracion: teorema
+modulo: Jerarquia
+firma: theorem constitucion_prevalece (n : Norma) (hr : n.rango ≠ .constitucion) (hd : n.ddhhMasFavorable = false) : prevaleciente constitucion n = some constitucion
+
+Art. 424: la Constitución prevalece sobre cualquier norma de rango
+inferior que no sea un tratado de derechos humanos más favorable.
+@@
+
+@nota cre-jerarquia-casos-tratado
+titulo: CRE Art. 419 · CasosTratado
+norma: CRE
+articulo: 419
+declaracion: tipo
+seccion: Arts. 419 y 438: tratados internacionales
+modulo: Jerarquia
+firma: structure CasosTratado
+
+Los ocho casos del Art. 419 en que la ratificación de un tratado requiere
+antes la aprobación de la Asamblea Nacional.
+@@
+
+@nota cre-jerarquia-requiere-aprobacion-asamblea
+titulo: CRE Art. 419 · requiereAprobacionAsamblea
+norma: CRE
+articulo: 419
+declaracion: definicion
+seccion: Arts. 419 y 438: tratados internacionales
+modulo: Jerarquia
+firma: def requiereAprobacionAsamblea (c : CasosTratado) : Bool
+
+Art. 419: "La ratificación o denuncia de los tratados internacionales
+requerirá la aprobación previa de la Asamblea Nacional en los casos que" tengan
+uno de los ocho efectos del artículo. Por ejemplo: "Comprometan al país en
+acuerdos de integración y de comercio". Basta uno de los ocho casos.
+@@
+
+@nota cre-jerarquia-casos-dictamen
+titulo: CRE Art. 438 · CasosDictamen
+norma: CRE
+articulo: 438
+declaracion: tipo
+seccion: Arts. 419 y 438: tratados internacionales
+modulo: Jerarquia
+firma: structure CasosDictamen
+
+Art. 438: la Corte emite "dictamen previo y vinculante de constitucionalidad"
+en tres casos: "Tratados internacionales, previamente a su ratificación por parte
+de la Asamblea Nacional", las consultas populares y las objeciones de
+inconstitucionalidad del Presidente.
+@@
+
+@nota cre-jerarquia-puede-ratificar-tratado
+titulo: CRE Art. 418 · puedeRatificarTratado
+norma: CRE
+articulo: 418
+declaracion: definicion
+seccion: Art. 418: ratificación de tratados
+modulo: Jerarquia
+firma: def puedeRatificarTratado (diasDesdeLaNotificacion : Nat) : Bool
+
+Art. 418: "Un tratado sólo podrá ser ratificado, para su posterior canje o depósito, diez
+días después de que la Asamblea haya sido notificada sobre el mismo."
+@@
+
+@nota cre-jerarquia-aplica-instrumento-internacional
+titulo: CRE Art. 417 · aplicaInstrumentoInternacional
+norma: CRE
+articulo: 417
+declaracion: definicion
+seccion: Arts. 417, 420, 422 y 426: tratados y aplicación directa
+modulo: Jerarquia
+firma: def aplicaInstrumentoInternacional (favorConstitucion favorInstrumento : Nat) : Bool
+
+Art. 417: en los tratados de derechos humanos "se aplicarán los principios pro ser humano,
+de no restricción de derechos, de aplicabilidad directa y de cláusula abierta". Art. 426: los
+jueces y servidores aplicarán "directamente las normas constitucionales y las previstas en los
+instrumentos internacionales de derechos humanos siempre que sean más favorables a las
+establecidas en la Constitución".
+
+Cada norma se representa por lo que da a la persona; se aplica el instrumento internacional
+solo si da más.
+@@
+
+@nota cre-jerarquia-proteccion-aplicada
+titulo: CRE · proteccionAplicada
+norma: CRE
+declaracion: definicion
+seccion: Arts. 417, 420, 422 y 426: tratados y aplicación directa
+modulo: Jerarquia
+firma: def proteccionAplicada (favorConstitucion favorInstrumento : Nat) : Nat
+
+Lo que recibe la persona: lo más favorable de las dos fuentes.
+@@
+
+@nota cre-jerarquia-tratado-no-restringe
+titulo: CRE · tratado_no_restringe
+norma: CRE
+declaracion: teorema
+seccion: Arts. 417, 420, 422 y 426: tratados y aplicación directa
+modulo: Jerarquia
+firma: theorem tratado_no_restringe (c i : Nat) : c ≤ proteccionAplicada c i
+
+Un tratado nunca deja a la persona con menos de lo que da la Constitución (no restricción de
+derechos).
+@@
+
+@nota cre-jerarquia-falta-de-ley-es-excusa
+titulo: CRE Art. 426 · faltaDeLeyEsExcusa
+norma: CRE
+articulo: 426
+declaracion: definicion
+seccion: Arts. 417, 420, 422 y 426: tratados y aplicación directa
+modulo: Jerarquia
+firma: def faltaDeLeyEsExcusa : Bool
+
+Art. 426: "No podrá alegarse falta de ley o desconocimiento de las normas para justificar la
+vulneración de los derechos y garantías establecidos en la Constitución".
+@@
+
+@nota cre-jerarquia-procedimiento-tratado
+titulo: CRE · ProcedimientoTratado
+norma: CRE
+declaracion: tipo
+seccion: Arts. 417, 420, 422 y 426: tratados y aplicación directa
+modulo: Jerarquia
+firma: inductive ProcedimientoTratado
+
+Quién decide sobre un tratado.
+@@
+
+@nota cre-jerarquia-procedimiento-de-denuncia
+titulo: CRE Art. 420 · procedimientoDeDenuncia
+norma: CRE
+articulo: 420
+declaracion: definicion
+seccion: Arts. 417, 420, 422 y 426: tratados y aplicación directa
+modulo: Jerarquia
+firma: def procedimientoDeDenuncia (aprobadoEnReferendum : Bool) : ProcedimientoTratado
+
+Art. 420: "La denuncia de un tratado aprobado corresponderá a la Presidenta o Presidente de
+la República. En caso de denuncia de un tratado aprobado por la ciudadanía en referéndum se
+requerirá el mismo procedimiento que lo aprobó."
+@@
+
+@nota cre-jerarquia-solicitante-ratificacion
+titulo: CRE Art. 420 · SolicitanteRatificacion
+norma: CRE
+articulo: 420
+declaracion: tipo
+seccion: Arts. 417, 420, 422 y 426: tratados y aplicación directa
+modulo: Jerarquia
+firma: inductive SolicitanteRatificacion
+
+Art. 420: "La ratificación de tratados se podrá solicitar por referéndum, por iniciativa
+ciudadana o por la Presidenta o Presidente de la República."
+@@
+
+@nota cre-jerarquia-tratado-de-arbitraje-permitido
+titulo: CRE Art. 422 · tratadoDeArbitrajePermitido
+norma: CRE
+articulo: 422
+declaracion: definicion
+seccion: Arts. 417, 420, 422 y 426: tratados y aplicación directa
+modulo: Jerarquia
+firma: def tratadoDeArbitrajePermitido (cedeJurisdiccionAArbitrajeInternacional controversiaContractualConPrivados instanciaRegionalLatinoamericana : Bool) : Bool
+
+Art. 422: "No se podrá celebrar tratados o instrumentos internacionales en los que el Estado
+ecuatoriano ceda jurisdicción soberana a instancias de arbitraje internacional, en controversias
+contractuales o de índole comercial, entre el Estado y personas naturales o jurídicas privadas."
+Se exceptúan los que establezcan "la solución de controversias entre Estados y ciudadanos en
+Latinoamérica por instancias arbitrales regionales o por órganos jurisdiccionales de
+designación de los países signatarios". La Corte Constitucional interpretó este artículo
+(Resolución 1, Registro Oficial Suplemento 549, 16 de marzo de 2009); el modelo sigue el
+texto.
+@@
+
+@nota cre-jerarquia-juez-puede-intervenir
+titulo: CRE Art. 422 · juezPuedeIntervenir
+norma: CRE
+articulo: 422
+declaracion: definicion
+seccion: Arts. 417, 420, 422 y 426: tratados y aplicación directa
+modulo: Jerarquia
+firma: def juezPuedeIntervenir (suEstadoOSusNacionalesSonParte : Bool) : Bool
+
+Art. 422: "No podrán intervenir jueces de los Estados que como tales o sus nacionales sean
+parte de la controversia."
+@@

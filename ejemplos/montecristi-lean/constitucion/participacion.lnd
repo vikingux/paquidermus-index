@@ -1,0 +1,246 @@
+# Iniciativa ciudadana, silla vacía y reforma de la Constitución (Arts. 101, 103, 104, 441, 442 y 444)
+Módulo Lean «Participacion» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-participacion · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-participacion
+titulo: Iniciativa ciudadana, silla vacía y reforma de la Constitución (Arts. 101, 103, 104, 441, 442 y 444)
+norma: CRE
+modulo: Participacion
+declaraciones: 17
+fuente_lean: LeyesEcuador/Constitucion/Participacion.lean
+
+Cuántas firmas necesita la ciudadanía para cada pedido, como fracción del
+registro electoral, y qué mayorías necesitan la Asamblea y los gobiernos
+autónomos descentralizados para lo mismo.
+
+Los porcentajes se escriben en centésimas de punto: 25 es 0,25 % y 1200 es
+12 %. Así la comparación es exacta, sin redondeo.
+@@
+
+@nota cre-participacion-pedido-ciudadano
+titulo: CRE · PedidoCiudadano
+norma: CRE
+declaracion: tipo
+modulo: Participacion
+firma: inductive PedidoCiudadano
+
+Lo que la ciudadanía puede pedir con firmas.
+@@
+
+@nota cre-participacion-respaldo-minimo
+titulo: CRE Art. 103 · respaldoMinimo
+norma: CRE
+articulo: 103
+declaracion: definicion
+modulo: Participacion
+firma: def respaldoMinimo : PedidoCiudadano → Nat | .iniciativaNormativa => 25 | .consultaNacional => 500 | .consultaLocal => 1000
+
+Respaldo mínimo, en centésimas de punto porcentual del registro electoral
+que corresponde.
+
+* Art. 103: "un número no inferior al cero punto veinte y cinco por ciento de
+  las personas inscritas en el registro electoral de la jurisdicción
+  correspondiente".
+* Art. 104: "cuando sea de carácter local el respaldo será de un número no
+  inferior al diez por ciento del correspondiente registro electoral"; cinco
+  por ciento para la consulta nacional y para la del exterior.
+* Art. 442: "a solicitud de la ciudadanía con el respaldo de al menos el uno
+  por ciento de ciudadanas y ciudadanos inscritos en el registro electoral".
+* Art. 441.1: "por la ciudadanía con el respaldo de al menos el ocho por
+  ciento de las personas inscritas en el registro electoral".
+* Art. 444: "por el doce por ciento de las personas inscritas en el registro
+  electoral".
+@@
+
+@nota cre-participacion-alcanza
+titulo: CRE · alcanza
+norma: CRE
+declaracion: definicion
+modulo: Participacion
+firma: def alcanza (p : PedidoCiudadano) (firmas registro : Nat) : Bool
+
+Las firmas alcanzan si son al menos el porcentaje del registro. "No
+inferior a" y "al menos" incluyen la igualdad.
+@@
+
+@nota cre-participacion-firmas-necesarias
+titulo: CRE · firmasNecesarias
+norma: CRE
+declaracion: definicion
+modulo: Participacion
+firma: def firmasNecesarias (p : PedidoCiudadano) (registro : Nat) : Nat
+
+El menor número de firmas que alcanza: el porcentaje del registro,
+redondeado hacia arriba.
+@@
+
+@nota cre-participacion-alcanza-iff
+titulo: CRE · alcanza_iff
+norma: CRE
+declaracion: teorema
+modulo: Participacion
+firma: theorem alcanza_iff (p : PedidoCiudadano) (firmas registro : Nat) : alcanza p firmas registro = true ↔ firmasNecesarias p registro ≤ firmas
+
+`firmasNecesarias` es exactamente el umbral de `alcanza`.
+@@
+
+@nota cre-participacion-mas-profundo-mas-firmas
+titulo: CRE · mas_profundo_mas_firmas
+norma: CRE
+declaracion: teorema
+modulo: Participacion
+firma: theorem mas_profundo_mas_firmas : respaldoMinimo .iniciativaNormativa < respaldoMinimo .reformaParcial ∧ respaldoMinimo .reformaParcial < respaldoMinimo .consu…
+
+Mientras más profundo el cambio, más firmas: proponer una norma, reformar
+parcialmente la Constitución, pedir una consulta nacional, enmendarla por
+referéndum y convocar una constituyente.
+@@
+
+@nota cre-participacion-constituyente-alcanza-todo
+titulo: CRE · constituyente_alcanza_todo
+norma: CRE
+declaracion: teorema
+modulo: Participacion
+firma: theorem constituyente_alcanza_todo (firmas registro : Nat) (h : alcanza .asambleaConstituyente firmas registro = true) (p : PedidoCiudadano) : alcanza p firmas…
+
+Las firmas que alcanzan para pedir una constituyente alcanzan para
+cualquier otro pedido en el mismo registro.
+@@
+
+@nota cre-participacion-reforma-constitucional-art103
+titulo: CRE Art. 103 · reformaConstitucionalArt103
+norma: CRE
+articulo: 103
+declaracion: definicion
+modulo: Participacion
+firma: def reformaConstitucionalArt103 : Nat
+
+Art. 103: "Para la presentación de propuestas de reforma constitucional
+se requerirá el respaldo de un número no inferior al uno por ciento de las
+personas inscritas en el registro electoral."
+@@
+
+@nota cre-participacion-art103-coincide-art442
+titulo: CRE Art. 103 · art103_coincide_art442
+norma: CRE
+articulo: 103
+declaracion: teorema
+modulo: Participacion
+firma: theorem art103_coincide_art442 : reformaConstitucionalArt103 = respaldoMinimo .reformaParcial
+
+El Art. 103 y el Art. 442 piden el mismo uno por ciento.
+@@
+
+@nota cre-participacion-omitido-art103
+titulo: CRE Art. 103 · omitidoArt103
+norma: CRE
+articulo: 103
+declaracion: definicion
+modulo: Participacion
+firma: def omitidoArt103 : Nat
+
+Art. 103: si la Asamblea no trata la propuesta en un año, se puede pedir
+la consulta "sin necesidad de presentar el ocho por ciento de respaldo de los
+inscritos en el registro electoral". Ese ocho por ciento es el del Art.
+441.1.
+@@
+
+@nota cre-participacion-gad-puede-pedir-consulta
+titulo: CRE Art. 104 · gadPuedePedirConsulta
+norma: CRE
+articulo: 104
+declaracion: definicion
+seccion: Mayorías de órganos
+modulo: Participacion
+firma: def gadPuedePedirConsulta (votos integrantes : Nat) : Bool
+
+Art. 104: los gobiernos autónomos descentralizados piden una consulta
+"con la decisión de las tres cuartas partes de sus integrantes".
+@@
+
+@nota cre-participacion-inicia-enmienda
+titulo: CRE Art. 441.2 · iniciaEnmienda
+norma: CRE
+articulo: 441
+numeral: 2
+declaracion: definicion
+seccion: Mayorías de órganos
+modulo: Participacion
+firma: def iniciaEnmienda (firmantes miembros : Nat) : Bool
+
+Art. 441.2: la enmienda la inicia "un número no inferior a la tercera
+parte de los miembros de la Asamblea Nacional" y "sólo se aprobará si obtiene
+el respaldo de las dos terceras partes de los miembros de la Asamblea
+Nacional".
+@@
+
+@nota cre-participacion-inicia-reforma-parcial
+titulo: CRE Art. 442 · iniciaReformaParcial
+norma: CRE
+articulo: 442
+declaracion: definicion
+seccion: Mayorías de órganos
+modulo: Participacion
+firma: def iniciaReformaParcial (votos miembros : Nat) : Bool
+
+Art. 442: la reforma parcial puede iniciarse "mediante resolución
+aprobada por la mayoría de los integrantes de la Asamblea Nacional".
+@@
+
+@nota cre-participacion-asamblea-pide-constituyente
+titulo: CRE Art. 444 · asambleaPideConstituyente
+norma: CRE
+articulo: 444
+declaracion: definicion
+seccion: Mayorías de órganos
+modulo: Participacion
+firma: def asambleaPideConstituyente (votos miembros : Nat) : Bool
+
+Art. 444: la consulta para una constituyente la pueden pedir "las dos
+terceras partes de la Asamblea Nacional".
+@@
+
+@nota cre-participacion-enmienda-basta-para-reforma
+titulo: CRE · enmienda_basta_para_reforma
+norma: CRE
+declaracion: teorema
+seccion: Mayorías de órganos
+modulo: Participacion
+firma: theorem enmienda_basta_para_reforma (votos miembros : Nat) (hm : 0 < miembros) (h : apruebaEnmienda votos miembros = true) : iniciaReformaParcial votos miembro…
+
+La Asamblea que puede aprobar una enmienda puede también iniciar una
+reforma parcial.
+@@
+
+@nota cre-participacion-aprueba-referendum
+titulo: CRE Art. 442 · apruebaReferendum
+norma: CRE
+articulo: 442
+declaracion: definicion
+seccion: Mayorías de órganos
+modulo: Participacion
+firma: def apruebaReferendum (si validos : Nat) : Bool
+rel: interpretada_por @(i-17)
+
+Arts. 442 y 444: en el referéndum se aprueba con "la mitad más uno de los
+votos válidos". Se lee como más de la mitad (I-17).
+@@
+
+@nota cre-participacion-votantes-con-silla-vacia
+titulo: CRE Art. 101 · votantesConSillaVacia
+norma: CRE
+articulo: 101
+declaracion: definicion
+seccion: Art. 101: silla vacía
+modulo: Participacion
+firma: def votantesConSillaVacia (integrantes : Nat) (sillaOcupada : Bool) : Nat
+rel: interpretada_por @(i-55)
+
+Art. 101: en las sesiones de los gobiernos autónomos descentralizados "existirá la silla
+vacía que ocupará una representante o un representante ciudadano en función de los temas a
+tratarse, con el propósito de participar en su debate y en la toma de decisiones". El modelo
+cuenta el voto de quien ocupa la silla vacía como uno más en la votación (I-55).
+@@

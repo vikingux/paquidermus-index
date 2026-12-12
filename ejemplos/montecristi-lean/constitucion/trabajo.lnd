@@ -1,0 +1,183 @@
+# Trabajo en la Constitución (Arts. 33, 46.2, 326, 327 y 328)
+Módulo Lean «Trabajo» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-trabajo · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-trabajo
+titulo: Trabajo en la Constitución (Arts. 33, 46.2, 326, 327 y 328)
+norma: CRE
+modulo: Trabajo
+declaraciones: 12
+fuente_lean: LeyesEcuador/Constitucion/Trabajo.lean
+
+Estos artículos fijan los pisos que el Código del Trabajo debe respetar. El
+Art. 33 es una declaración de principio ("El trabajo es un derecho y un deber
+social [...]") y no tiene una regla que se pueda calcular; queda citado aquí
+como fundamento. Los demás se formalizan como funciones y teoremas.
+@@
+
+@nota cre-trabajo-trabajo-infantil-prohibido
+titulo: CRE Art. 46.2 · trabajoInfantilProhibido
+norma: CRE
+articulo: 46
+numeral: 2
+declaracion: definicion
+seccion: Art. 46, numeral 2: trabajo infantil
+modulo: Trabajo
+firma: def trabajoInfantilProhibido (edad : Nat) : Bool
+
+Art. 46.2: "Se prohíbe el trabajo de menores de quince años, y se
+implementarán políticas de erradicación progresiva del trabajo infantil."
+`edad` son los años cumplidos.
+@@
+
+@nota cre-trabajo-valor-efectivo
+titulo: CRE Art. 326.2 · valorEfectivo
+norma: CRE
+articulo: 326
+numeral: 2
+declaracion: definicion
+seccion: Art. 326, numeral 2: irrenunciabilidad
+modulo: Trabajo
+firma: def valorEfectivo (pactado minimo : Centavos) : Centavos
+
+Art. 326.2: "Los derechos laborales son irrenunciables e intangibles.
+Será nula toda estipulación en contrario."
+
+Si un contrato pacta `pactado` por un derecho que la ley garantiza en
+`minimo`, la cláusula inferior es nula y rige el mínimo legal. Una cláusula
+que mejora el mínimo sí vale.
+@@
+
+@nota cre-trabajo-minimo-le-valor-efectivo
+titulo: CRE · minimo_le_valorEfectivo
+norma: CRE
+declaracion: teorema
+seccion: Art. 326, numeral 2: irrenunciabilidad
+modulo: Trabajo
+firma: theorem minimo_le_valorEfectivo (pactado minimo : Centavos) : minimo ≤ valorEfectivo pactado minimo
+
+Nada que se pacte deja al trabajador bajo el mínimo legal.
+@@
+
+@nota cre-trabajo-valor-efectivo-de-mejora
+titulo: CRE · valorEfectivo_de_mejora
+norma: CRE
+declaracion: teorema
+seccion: Art. 326, numeral 2: irrenunciabilidad
+modulo: Trabajo
+firma: theorem valorEfectivo_de_mejora {pactado minimo : Centavos} (h : minimo ≤ pactado) : valorEfectivo pactado minimo = pactado
+
+Las mejoras pactadas se respetan.
+@@
+
+@nota cre-trabajo-mas-favorable
+titulo: CRE Art. 326.3 · masFavorable
+norma: CRE
+articulo: 326
+numeral: 3
+declaracion: definicion
+seccion: Art. 326, numeral 3: in dubio pro operario
+modulo: Trabajo
+firma: def masFavorable (lecturas : List Centavos) : Centavos
+
+Art. 326.3: "En caso de duda sobre el alcance de las disposiciones
+legales, reglamentarias o contractuales en materia laboral, estas se
+aplicarán en el sentido más favorable a las personas trabajadoras."
+
+Cada lectura posible de una norma se representa por lo que pagaría al
+trabajador; se aplica la que paga más.
+@@
+
+@nota cre-trabajo-le-mas-favorable
+titulo: CRE · le_masFavorable
+norma: CRE
+declaracion: teorema
+seccion: Art. 326, numeral 3: in dubio pro operario
+modulo: Trabajo
+firma: theorem le_masFavorable {x : Centavos} {lecturas : List Centavos} (h : x ∈ lecturas) : x ≤ masFavorable lecturas
+
+La lectura aplicada da al menos lo que da cualquier otra.
+@@
+
+@nota cre-trabajo-mas-favorable-mem
+titulo: CRE · masFavorable_mem
+norma: CRE
+declaracion: teorema
+seccion: Art. 326, numeral 3: in dubio pro operario
+modulo: Trabajo
+firma: theorem masFavorable_mem {lecturas : List Centavos} (h : lecturas ≠ []) : masFavorable lecturas ∈ lecturas
+
+La lectura aplicada es una de las lecturas posibles: el principio elige
+entre ellas, no inventa una nueva.
+@@
+
+@nota cre-trabajo-acreedor
+titulo: CRE · Acreedor
+norma: CRE
+declaracion: tipo
+seccion: Art. 328: remuneración y utilidades
+modulo: Trabajo
+firma: inductive Acreedor
+
+Quién pretende embargar una remuneración.
+@@
+
+@nota cre-trabajo-remuneracion-embargable
+titulo: CRE Art. 328 · remuneracionEmbargable
+norma: CRE
+articulo: 328
+declaracion: definicion
+seccion: Art. 328: remuneración y utilidades
+modulo: Trabajo
+firma: def remuneracionEmbargable : Acreedor → Bool | .pensionAlimenticia => true | .otro => false
+
+Art. 328, inciso primero: la remuneración "será inembargable, salvo para
+el pago de pensiones por alimentos."
+@@
+
+@nota cre-trabajo-derecho-utilidades
+titulo: CRE Art. 328 · derechoUtilidades
+norma: CRE
+articulo: 328
+declaracion: definicion
+seccion: Art. 328: remuneración y utilidades
+modulo: Trabajo
+firma: def derechoUtilidades (sectorPrivado estadoMayoritario : Bool) : Bool
+
+Art. 328, último inciso: "Las personas trabajadoras del sector privado
+tienen derecho a participar de las utilidades líquidas de las empresas, de
+acuerdo con la ley. [...] En las empresas en las cuales el Estado tenga
+participación mayoritaria, no habrá pago de utilidades."
+@@
+
+@nota cre-trabajo-forma-de-contratacion
+titulo: CRE · FormaDeContratacion
+norma: CRE
+declaracion: tipo
+seccion: Art. 327: relación laboral directa
+modulo: Trabajo
+firma: inductive FormaDeContratacion
+
+Cómo se contrata a una persona trabajadora.
+@@
+
+@nota cre-trabajo-contratacion-permitida
+titulo: CRE Art. 327 · contratacionPermitida
+norma: CRE
+articulo: 327
+declaracion: definicion
+seccion: Art. 327: relación laboral directa
+modulo: Trabajo
+firma: def contratacionPermitida : FormaDeContratacion → Bool | .directa => true | .tercerizacionEnActividadComplementaria => true | _ => false
+rel: interpretada_por @(i-57)
+
+Art. 327: "La relación laboral entre personas trabajadoras y empleadoras será bilateral y
+directa." Y: "Se prohíbe toda forma de precarización, como la intermediación laboral y la
+tercerización en las actividades propias y habituales de la empresa o persona empleadora, la
+contratación laboral por horas, o cualquiera otra que afecte los derechos de las personas
+trabajadoras". El texto prohíbe la tercerización solo en las actividades propias y habituales;
+el modelo deja permitida la de actividades complementarias (I-57).
+@@

@@ -1,0 +1,88 @@
+# Vacaciones anuales (Código del Trabajo, Art. 69)
+Módulo Lean «Vacaciones» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-ct-vacaciones · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota ct-vacaciones
+titulo: Vacaciones anuales (Código del Trabajo, Art. 69)
+norma: CT
+modulo: Vacaciones
+declaraciones: 6
+fuente_lean: LeyesEcuador/CodigoTrabajo/Vacaciones.lean
+
+> Todo trabajador tendrá derecho a gozar anualmente de un período
+> ininterrumpido de quince días de descanso, incluidos los días no laborables.
+> Los trabajadores que hubieren prestado servicios por más de cinco años en la
+> misma empresa o al mismo empleador, tendrán derecho a gozar adicionalmente
+> de un día de vacaciones por cada uno de los años excedentes [...]
+> Los trabajadores menores de dieciséis años tendrán derecho a veinte días de
+> vacaciones y los mayores de dieciséis y menores de dieciocho, lo tendrán a
+> dieciocho días de vacaciones anuales.
+> Los días de vacaciones adicionales por antigüedad no excederán de quince,
+> salvo que las partes, mediante contrato individual o colectivo, convinieren
+> en ampliar tal beneficio.
+@@
+
+@nota ct-vacaciones-vacaciones-base
+titulo: CT · vacacionesBase
+norma: CT
+declaracion: definicion
+modulo: Vacaciones
+firma: def vacacionesBase (edad : Nat) : Nat
+
+Días de vacaciones base según la edad.
+@@
+
+@nota ct-vacaciones-vacaciones-antiguedad
+titulo: CT · vacacionesAntiguedad
+norma: CT
+declaracion: definicion
+modulo: Vacaciones
+firma: def vacacionesAntiguedad (aniosServicio : Nat) : Nat
+rel: interpretada_por @(i-10)
+
+Días adicionales por antigüedad: uno por cada año completo de servicio
+después del quinto, hasta quince (I-10).
+@@
+
+@nota ct-vacaciones-dias-vacaciones
+titulo: CT · diasVacaciones
+norma: CT
+declaracion: definicion
+modulo: Vacaciones
+firma: def diasVacaciones (edad aniosServicio : Nat) : Nat
+
+Días de vacaciones que corresponden en el año.
+@@
+
+@nota ct-vacaciones-vacaciones-minimas
+titulo: CT · vacaciones_minimas
+norma: CT
+declaracion: teorema
+modulo: Vacaciones
+firma: theorem vacaciones_minimas (edad anios : Nat) : 15 ≤ diasVacaciones edad anios
+
+Nadie tiene menos de quince días.
+@@
+
+@nota ct-vacaciones-vacaciones-maximas
+titulo: CT · vacaciones_maximas
+norma: CT
+declaracion: teorema
+modulo: Vacaciones
+firma: theorem vacaciones_maximas (edad anios : Nat) (h : 18 ≤ edad) : diasVacaciones edad anios ≤ 30
+
+Por ley, un adulto no pasa de treinta días; más solo por contrato.
+@@
+
+@nota ct-vacaciones-vacaciones-monotonas
+titulo: CT · vacaciones_monotonas
+norma: CT
+declaracion: teorema
+modulo: Vacaciones
+firma: theorem vacaciones_monotonas (edad : Nat) {a b : Nat} (h : a ≤ b) : diasVacaciones edad a ≤ diasVacaciones edad b
+
+Más antigüedad nunca da menos vacaciones.
+@@

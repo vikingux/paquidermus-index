@@ -1,0 +1,76 @@
+# Salud (Constitución, Arts. 362 y 366)
+Módulo Lean «Salud» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-salud · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-salud
+titulo: Salud (Constitución, Arts. 362 y 366)
+norma: CRE
+modulo: Salud
+declaraciones: 5
+fuente_lean: LeyesEcuador/Constitucion/Salud.lean
+
+La gratuidad de los servicios estatales de salud y las condiciones para que el Estado apoye a
+instituciones autónomas y privadas.
+@@
+
+@nota cre-salud-prestador-de-salud
+titulo: CRE · PrestadorDeSalud
+norma: CRE
+declaracion: tipo
+modulo: Salud
+firma: inductive PrestadorDeSalud
+
+Quién presta el servicio de salud.
+@@
+
+@nota cre-salud-costo-para-el-paciente
+titulo: CRE Art. 362 · costoParaElPaciente
+norma: CRE
+articulo: 362
+declaracion: definicion
+modulo: Salud
+firma: def costoParaElPaciente (p : PrestadorDeSalud) (precio : Nat) : Nat
+
+Art. 362: "Los servicios públicos estatales de salud serán universales y gratuitos en todos
+los niveles de atención y comprenderán los procedimientos de diagnóstico, tratamiento,
+medicamentos y rehabilitación necesarios." El texto garantiza la gratuidad solo en los
+servicios estatales.
+@@
+
+@nota cre-salud-costo-no-excede-el-precio
+titulo: CRE · costo_no_excede_el_precio
+norma: CRE
+declaracion: teorema
+modulo: Salud
+firma: theorem costo_no_excede_el_precio (p : PrestadorDeSalud) (precio : Nat) : costoParaElPaciente p precio ≤ precio
+
+Nunca se paga más que el precio.
+@@
+
+@nota cre-salud-puede-recibir-apoyo-en-salud
+titulo: CRE Art. 366 · puedeRecibirApoyoEnSalud
+norma: CRE
+articulo: 366
+declaracion: definicion
+modulo: Salud
+firma: def puedeRecibirApoyoEnSalud (sinFinesDeLucro gratuidad cumplePoliticas aseguraCalidad : Bool) : Bool
+
+Art. 366: el Estado "podrá apoyar financieramente a las autónomas y privadas siempre que no
+tengan fines de lucro, que garanticen gratuidad en las prestaciones, cumplan las políticas
+públicas y aseguren calidad, seguridad y respeto a los derechos".
+@@
+
+@nota cre-salud-con-lucro-sin-fondos-publicos
+titulo: CRE Art. 348 · con_lucro_sin_fondos_publicos
+norma: CRE
+articulo: 348
+declaracion: teorema
+modulo: Salud
+firma: theorem con_lucro_sin_fondos_publicos (g c q : Bool) : puedeRecibirApoyoEnSalud false g c q = false ∧ lucroPermitido false true = false
+
+En salud como en educación (Art. 348), una institución con fines de lucro no recibe fondos
+públicos.
+@@

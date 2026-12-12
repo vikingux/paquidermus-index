@@ -1,0 +1,245 @@
+# Logistics ontology pack
+Experimental pack for the lnd-1.4 draft (§6, ontology packs): shipments, containers, Incoterms, customs and milestones. English canonical names, Spanish aliases; no Chinese names until a reviewed name exists (d-idiomas-1111). Opt in with `paquidermus schema install logistics`, then `paquidermus schema lock`.
+
+// profile: lnd-1.4 · scope: paquidermus/packs · id: pack-logistics
+
+---
+
+@pack logistics
+id: logistics
+alias: logistica
+version: 0.1.0
+precedence: 50
+status: experimental
+spec: lnd-1.4-draft
+fields: title, note, status, source, date, rel, assumed
+hash: f3f553f14d843f05d72a4d5cb8b6b80f363c33ec73e53bfad89faa6a7470237a
+@@
+
+---
+
+@type shipment
+name: shipment
+family: logistics
+alias: embarque
+fields: origin, destination, port_of_loading, port_of_discharge, route, carrier, transport, equipment, incoterm, etd, atd, eta, eta_original, ata, delay_days, containers, goods_value, currency, freight_rate, alert
+facet: transport
+@@
+
+@type container
+name: container
+family: logistics
+alias: contenedor
+fields: number, size, seal, shipment
+@@
+
+@type incoterm
+name: incoterm
+family: logistics
+fields: code, place, shipment
+facet: code
+@@
+
+@type customs
+name: customs
+family: logistics
+alias: aduana
+fields: shipment, regime, declaration, broker, date
+@@
+
+@type milestone
+name: milestone
+alias: hito
+fields: shipment, event, date, location, evidence, next
+facet: event
+@@
+
+---
+
+@field destination
+name: destination
+alias: destino
+@@
+
+@field carrier
+name: carrier
+alias: transportista
+alias: naviera
+@@
+
+@field transport
+name: transport
+alias: transporte
+closed: yes
+value: sea | maritimo
+value: air | aereo
+value: road | terrestre
+value: rail | ferroviario
+value: multimodal
+@@
+
+@field incoterm
+name: incoterm
+closed: first-word
+value: EXW
+value: FCA
+value: CPT
+value: CIP
+value: DAP
+value: DPU
+value: DDP
+value: FAS
+value: FOB
+value: CFR
+value: CIF
+@@
+
+@field code
+name: code
+alias: codigo
+closed: yes
+value: EXW
+value: FCA
+value: CPT
+value: CIP
+value: DAP
+value: DPU
+value: DDP
+value: FAS
+value: FOB
+value: CFR
+value: CIF
+@@
+
+@field port_of_loading
+name: port_of_loading
+alias: puerto_carga
+@@
+
+@field port_of_discharge
+name: port_of_discharge
+alias: puerto_descarga
+@@
+
+@field route
+name: route
+alias: ruta
+@@
+
+@field equipment
+name: equipment
+alias: equipo
+@@
+
+@field etd
+name: etd
+@@
+
+@field atd
+name: atd
+@@
+
+@field eta_original
+name: eta_original
+alias: eta_inicial
+@@
+
+@field ata
+name: ata
+@@
+
+@field delay_days
+name: delay_days
+alias: dias_retraso
+@@
+
+@field goods_value
+name: goods_value
+alias: valor_mercancia
+@@
+
+@field freight_rate
+name: freight_rate
+alias: tarifa_flete
+@@
+
+@field alert
+name: alert
+alias: alerta
+@@
+
+@field next
+name: next
+alias: siguiente
+@@
+
+@field eta
+name: eta
+@@
+
+@field containers
+name: containers
+alias: contenedores
+relation: contains
+mode: lista
+@@
+
+@field shipment
+name: shipment
+alias: embarque
+relation: shipment
+mode: id
+@@
+
+@field number
+name: number
+alias: numero
+@@
+
+@field size
+name: size
+alias: tamano
+@@
+
+@field seal
+name: seal
+alias: precinto
+alias: sello
+@@
+
+@field place
+name: place
+alias: lugar
+@@
+
+@field regime
+name: regime
+alias: regimen
+@@
+
+@field declaration
+name: declaration
+alias: declaracion
+@@
+
+@field broker
+name: broker
+alias: agente
+@@
+
+@field event
+name: event
+alias: evento
+@@
+
+@field location
+name: location
+alias: ubicacion
+@@
+
+@field evidence
+name: evidence
+alias: evidencia
+relation: evidence
+mode: ref
+@@

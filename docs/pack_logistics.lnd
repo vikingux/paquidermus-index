@@ -1,0 +1,193 @@
+# Logistics ontology pack (experimental, lnd-1.4 draft)
+An opt-in ontology pack for shipments, containers, Incoterms, customs and milestones, plus the index features a logistics demo uses: per-shipment timeline, change feed, stale citations and optional git authorship. **Verified** on this branch with the synthetic fixtures in `internal/indice/testdata/logistics/` (generic ports, carriers and container numbers). The pack is experimental: names and codes may change before 1.4 closes.
+
+// profile: lnd-1.1 · scope: docs/pack-logistics · id: pack-logistics-doc · suggested_views: web, slides
+
+---
+
+@heading h-pack
+text: What the pack adds
+level: 1
+@@
+
+@table t-tipos
+title: Types (English canonical, Spanish alias)
+
+| Type | Spanish alias | Declared fields (besides title, note, status, source, date, rel, assumed) |
+|---|---|---|
+| shipment | embarque | origin, destination, port_of_loading, port_of_discharge, route, carrier, transport, equipment, incoterm, etd, atd, eta, eta_original, ata, delay_days, containers, goods_value, currency, freight_rate, alert |
+| container | contenedor | number, size, seal, shipment |
+| incoterm | incoterm | code, place, shipment |
+| customs | aduana | shipment, regime, declaration, broker, date |
+| milestone | hito | shipment, event, date, location, evidence, next |
+@@
+
+@features f-reglas
+title: Rules
+item: Spanish field aliases resolve to the English key: destino, transportista or naviera, transporte, contenedores, numero, tamano, precinto or sello, embarque, codigo, lugar, regimen, declaracion, agente, evento, ubicacion, evidencia, puerto_carga, puerto_descarga, ruta, equipo, eta_inicial, dias_retraso, valor_mercancia, tarifa_flete, alerta, siguiente
+item: No Chinese names: the lexicon has no per-pack zh entries, and zh names need a review first (d-idiomas-1111)
+item: Relations: `shipment:` on a container, customs, incoterm or milestone points to its shipment (relation `shipment`); `containers:` on a shipment lists its containers (relation `contains`); `evidence:` takes `@(id)` references
+item: Incoterms: `code:` must be one of the 11 Incoterms 2020 rules (EXW, FCA, CPT, CIP, DAP, DPU, DDP, FAS, FOB, CFR, CIF), case-insensitive. `incoterm:` on a shipment is checked on its first word, so «FOB Port A» is valid
+item: `transport:` is a closed set: sea, air, road, rail, multimodal (Spanish values maritimo, aereo, terrestre, ferroviario)
+item: A field not declared for its type gives LND-ESQ-020; a value outside a closed set gives LND-ESQ-021. Both are warnings: the block is indexed anyway
+item: Pack integrity: the pack carries its own `hash:` and `schema lock` pins its sha256 in `.paquidermus/packs/pack.lock`. A pack edited without updating its `hash:` does not load; a pack whose `hash:` was recomputed but no longer matches the lock is indexed and searched but not validated. Both report LND-PACK-002
+item: Scope: types the pack owns (shipment, container, incoterm, customs) are validated everywhere. `milestone` already exists in the registry (family productividad), so the pack only extends it: a milestone is validated against the pack's fields only when it carries `shipment:` (alias `embarque:`), that is, when it belongs to a shipment. Ordinary project milestones elsewhere get no LND-ESQ-020/021
+item: Scope rule, in general: for a type a pack extends but does not own, the scope fields are the pack's relation fields named after one of its own types. No paths or folders: the rule follows the data, so moving a file never changes its diagnostics
+@@
+
+@note n-pack-keys
+type: reference
+
+Pack files use two new schema keys, both in the lexicon with Spanish aliases: `fields:` (alias `campos:`) on `@type` lists the keys a type declares, and on `@pack` the keys common to all its types; `closed:` (alias `cerrado:`) on `@field` is `yes` (the whole value must be one of its `value:` lines) or `first-word`.
+@@
+
+---
+
+@heading h-demo
+text: Demo script
+level: 1
+sub: exact commands and outputs on a copy of the synthetic fixtures (2026-11-11, UTC-5)
+@@
+
+@code c-setup
+title: Opt in to the pack
+code_lang: sh
+
+$ cp -r internal/indice/testdata/logistics ~/demo-pack && cd ~/demo-pack
+$ git init -q && git add . && git commit -qm "demo data"
+$ paquidermus init .
+$ paquidermus schema packs
+logistics@0.1.0 · experimental · lnd-1.4-draft · alias logistica · types shipment,container,incoterm,customs,milestone
+$ paquidermus schema install logistica
+written .paquidermus/packs/logistics.lnd (logistics@0.1.0, experimental)
+next: `paquidermus schema lock` to pin its sha256 in pack.lock
+$ paquidermus schema lock
+written .paquidermus/packs/pack.lock
+  logistics@0.1.0  sha256:f3f553f14d843f05d72a4d5cb8b6b80f363c33ec73e53bfad89faa6a7470237a
+$ paquidermus schema check
+pack logistics@0.1.0 · precedence 50 · lock ok · validated · types shipment,container,incoterm,customs,milestone
+0 diagnostics
+$ paquidermus stats
+files 3 · blocks 18 (with id 18) · relations 20 (0 dangling) · facets 15 · events 3
+families: logistics 10 · productividad 8 ·
+types: milestone 6 · container 4 · shipment 3 · customs 2 · timeline 2 · incoterm 1 ·
+@@
+
+@note n-stats
+type: explanation
+
+Before `schema install`, `stats` ends with «types outside the schema (indexed anyway): container … shipment … embarque …». After it that line is gone, and the Spanish `@embarque`, `@contenedor`, `@aduana` and `@hito` count as shipment, container, customs and milestone. `schema check` exits 1 when there are diagnostics or a pack error, so it can gate CI.
+@@
+
+@code c-timeline
+title: Timeline of one shipment
+code_lang: sh
+
+$ paquidermus timeline shp-001
+ @shipment shp-001 · Machine parts, Port A to Port B  [shipments.lnd:8]
+2026-10-25        milestone booked · Booking confirmed @ Warehouse C  (ms-001)
+2026-10-30        milestone gate_in · Gate in at origin @ Port A  (ms-002)
+2026-10-31        customs   · Export declaration for shp-001  (cus-001)
+2026-11-02        field     etd
+2026-11-02        milestone loaded · Loaded on vessel @ Port A  (ms-003)
+2026-12-04        field     eta
+(no date)         container · Container 1 of shp-001  (cnt-001)
+(no date)         container · Container 2 of shp-001  (cnt-002)
+(no date)         incoterm  · Terms of shp-001  (inc-001)
+@@
+
+@note n-timeline
+type: explanation
+
+The timeline mixes the shipment's own date fields (etd, atd, eta, eta_original, ata), every block that points to it with a relation, and each «event: DATE — text» line of a `@timeline` that points to it (Spanish `evento:` too). `--changes` adds the index's change events; `--json` gives the same entries with file, line and anchor. MCP has the same as the `timeline` tool.
+@@
+
+@code c-trace
+title: Edit, change feed and a stale citation
+code_lang: sh
+
+$ paquidermus get shp-001 --json | grep anchor
+    "anchor": "shipments.lnd#shp-001@016c88ade7f1"
+$ paquidermus changes
+#1 2026-11-11 08:57 file_added embarque-003.lnd
+#2 2026-11-11 08:57 file_added milestones.lnd
+#3 2026-11-11 08:57 file_added shipments.lnd
+cursor: 3
+$ sed -i 's/^eta: 2026-12-04$/eta: 2026-12-11/' shipments.lnd
+$ paquidermus changes --since 3
+#4 2026-11-11 08:57 changed shipments.lnd shp-001
+cursor: 4
+$ paquidermus resolve shipments.lnd#shp-001@016c88ade7f1
+stale   shipments.lnd#shp-001@016c88ade7f1 -> shipments.lnd#shp-001@18dc36f419d9
+$ echo $?
+5
+@@
+
+@code c-stale-live
+title: Live: a cited block changes, the offline viewer sees it stale
+code_lang: sh
+
+$ cp -r demo-logistica ~/demo-cit && cd ~/demo-cit
+$ paquidermus init && paquidermus schema install logistica && paquidermus schema lock && paquidermus scan
+$ paquidermus schema check
+pack logistics@0.1.0 · precedence 50 · lock ok · validated · types shipment,container,incoterm,customs,milestone
+0 diagnostics
+$ paquidermus export citations
+decisiones/d-naviera.lnd: 1 citations → decisiones/d-naviera.citations.json (written)
+embarques/emb-2026-006.lnd: 1 citations → embarques/emb-2026-006.citations.json (written)
+embarques/emb-2026-016.lnd: 1 citations → embarques/emb-2026-016.citations.json (written)
+$ paquidermus export citations --check; echo $?
+0
+$ sed -i "s/con 7 días de retraso/con 9 días de retraso/" embarques/emb-2026-013.lnd
+$ paquidermus scan
+27 files · 26 unchanged · 0 new · 1 changed · 0 deleted · 6 blocks reindexed · 1 events (6ms)
+  #28 changed embarques/emb-2026-013.lnd emb-2026-013-alerta
+$ paquidermus export citations
+decisiones/d-naviera.lnd: 1 citations → decisiones/d-naviera.citations.json (written)
+embarques/emb-2026-006.lnd: 1 citations → embarques/emb-2026-006.citations.json (unchanged)
+embarques/emb-2026-016.lnd: 1 citations → embarques/emb-2026-016.citations.json (unchanged)
+$ jq -c '.citations[] | {status, current_anchor}' decisiones/d-naviera.citations.json
+{"status":"stale","current_anchor":"embarques/emb-2026-013.lnd#emb-2026-013-alerta@3f57db1baadb"}
+$ paquidermus export citations --check; echo $?
+stale   decisiones/d-naviera.lnd:34:37 embarques/emb-2026-013.lnd#emb-2026-013-alerta@839a9c5c5a27
+5
+@@
+
+@note n-stale-live
+type: explanation
+
+Runs on the generated demo dataset (not in the repo), which carries 3 citations in `PATH#ID@HASH` form: a decision citing a shipment's delay alert, an alert citing a container, and an alert citing a freight rate entry. Before the edit all 3 are `ok`. Editing the cited alert changes its anchor hash; after `scan`, the re-export rewrites only the citing file's sidecar, and that entry turns `stale` with `current_anchor` pointing to the block as it is now. The citing text is not rewritten. `export citations --check` writes nothing and exits like `resolve`: 5 when a citation is stale or missing, so it can gate CI.
+@@
+
+@code c-autor
+title: Who changed it (git, opt-in)
+code_lang: sh
+
+$ git commit -qam "eta moved"
+$ paquidermus scan --git-blame
+3 files · 3 unchanged · 0 new · 0 changed · 0 deleted · 0 blocks reindexed · 0 events (12ms)
+$ paquidermus changes --since 3
+#4 2026-11-11 08:57 changed shipments.lnd shp-001 · last commit d113990 by Analyst A
+cursor: 4
+$ paquidermus get shp-001 --json | grep -A4 '"author"'
+    "author": {
+      "commit": "d113990b9c2a",
+      "name": "Analyst A",
+      "date": "2026-11-11T08:57:38-05:00"
+    }
+@@
+
+@features f-autor
+title: Git authorship
+item: Off by default. Turn it on per scan with `scan --git-blame`, or for every scan (also the automatic refresh before reads) with `git_blame: yes` in `.paquidermus/config.lnd`
+item: Per block, not per file: the commit, author name and author date of the block's most recent line, from `git blame --porcelain`. A block with lines not committed yet reads `uncommitted`
+item: Privacy: author e-mails identify people, so they are not stored unless `git_blame_email: yes` (or `--git-email`). The author name is stored; use a role name in git config when that matters
+item: Outside git, or before the first commit, the scan carries one `git-blame` warning and stores nothing; it never fails
+item: Shown in `get --json`, `changes` (text and JSON) and the MCP `get` and `changes` tools. `changes` shows the block's current last commit, not the author of that specific change event
+@@
+
+@note n-alcance
+type: limits
+
+`fmt --canonical` also rewrites the names of the packs installed in the file's workspace (the nearest `.paquidermus/` above the file) to their English canonical names: `@embarque` → `@shipment`, `destino:` → `destination:`. The shared lexicon always wins, and pack field aliases apply in every block, as the reader already reads them once the pack is installed (`ruta:` → `route:`). Outside a workspace, or with no pack installed, only the lexicon is used. Values are never translated. Field validation runs only on types that declare `fields:`; other types are never flagged.
+@@

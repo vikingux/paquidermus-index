@@ -1,0 +1,215 @@
+{
+ "version": 1,
+ "profile": "lnd-1.4",
+ "cases": [
+  {
+   "id": "L0-01-lineas",
+   "level": "L0",
+   "source": "﻿# Líneas\r\n@nota n-uno\r\ntitulo: Uno​\r\nCuerpo con espacios   \r\n",
+   "expect": {
+    "title": "Líneas",
+    "blocks": 1,
+    "ids": [
+     "n-uno"
+    ],
+    "diagnostics": [],
+    "props": {
+     "n-uno": {
+      "titulo": "Uno"
+     }
+    }
+   }
+  },
+  {
+   "id": "L0-02-multilinea",
+   "level": "L0",
+   "source": "# Multi\n@code c-uno\ntitulo: Ejemplo\nfuente::\nlínea uno\nlínea dos\n::\n",
+   "expect": {
+    "blocks": 1,
+    "ids": [
+     "c-uno"
+    ],
+    "diagnostics": [],
+    "props": {
+     "c-uno": {
+      "fuente": [
+       "línea uno",
+       "línea dos"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "L0-03-ids",
+   "level": "L0",
+   "source": "# Ids\n@receta #lentejas\ntitulo: Lentejas\n@receta guiso\ntitulo: Guiso\n@receta\ntitulo: Sin id\n",
+   "expect": {
+    "blocks": 3,
+    "ids": [
+     "lentejas",
+     "guiso",
+     "receta-3"
+    ],
+    "diagnostics": []
+   }
+  },
+  {
+   "id": "L0-04-desconocido",
+   "level": "L0",
+   "source": "# Desconocido\n@x-org-fantasma f-1\ncampo_raro: valor\nTexto que debe conservarse.\n",
+   "expect": {
+    "blocks": 1,
+    "ids": [
+     "f-1"
+    ],
+    "diagnostics": [],
+    "props": {
+     "f-1": {
+      "campo_raro": "valor"
+     }
+    }
+   }
+  },
+  {
+   "id": "L0-05-sin-cerrar",
+   "level": "L0",
+   "source": "# Truncado\n@code c-uno\nfuente::\nlínea uno\n",
+   "expect": {
+    "blocks": 1,
+    "ids": [
+     "c-uno"
+    ],
+    "diagnostics": [
+     "LND-STR-003"
+    ]
+   }
+  },
+  {
+   "id": "L0-06-cualificado",
+   "level": "L0",
+   "source": "# Cualificado\n@legal.contrato c-01\npartes: A / B\n",
+   "expect": {
+    "blocks": 1,
+    "ids": [
+     "c-01"
+    ],
+    "diagnostics": []
+   }
+  },
+  {
+   "id": "L0-07-duplicado",
+   "level": "L0",
+   "source": "# Duplicado\n@nota dup\ntitulo: Uno\n@nota dup\ntitulo: Dos\n",
+   "expect": {
+    "blocks": 2,
+    "ids": [
+     "dup",
+     "dup"
+    ],
+    "diagnostics": [
+     "LND-ESQ-010"
+    ]
+   }
+  },
+  {
+   "id": "L3-01-anclas",
+   "level": "L3",
+   "source": "# Anclas\n@nota n-uno\ntitulo: Uno\nCuerpo de la nota.\n@tarea t-uno\ntitulo: Hacer\nestado: hecho\n@decision d-uno\npregunta: ¿Sí?\nelegida: sí\n",
+   "expect": {
+    "blocks": 3,
+    "hashes": {
+     "n-uno": "d3363b2d8e4e",
+     "t-uno": "3e78df44c30e",
+     "d-uno": "4fb299959726"
+    }
+   }
+  },
+  {
+   "id": "L3-02-citas",
+   "level": "L3",
+   "source": "# Anclas\n@nota n-uno\ntitulo: Uno\nCuerpo de la nota.\n",
+   "expect": {
+    "resolve": {
+     "@nota n-uno · h:d3363b2d8e4e": "ok",
+     "@nota n-uno · h:000000000000": "stale",
+     "@nota n-dos · h:d3363b2d8e4e": "missing",
+     "@nota n-uno": "address"
+    }
+   }
+  },
+  {
+   "id": "L3-03-tumbas",
+   "level": "L3",
+   "source": "# Tumbas\n@tumba t-uno\nhash: 3e78df44c30e\nfecha: 2026-11-10\nmotivo: duplicado de t-02\nreemplazado_por: t-02\n",
+   "expect": {
+    "blocks": 1,
+    "ids": [
+     "t-uno"
+    ],
+    "resolve": {
+     "@tarea t-uno · h:3e78df44c30e": "tombstone"
+    }
+   }
+  },
+  {
+   "id": "L4-01-herencia",
+   "level": "L4",
+   "verify": false,
+   "packs": [
+    {
+     "name": "base",
+     "source": "# base\n@pack base\nid: base\nversion: 1\nprecedencia: 10\nhash: skip\n@@\n@tipo nota\nnombre: nota\nfamilia: prueba\nejemplo_valido::\n@nota x-1\n::\n@@\n"
+    },
+    {
+     "name": "legal",
+     "source": "# legal\n@pack legal\nid: legal\nversion: 1\nprecedencia: 20\nhash: skip\n@@\n@tipo nota\nnombre: nota\nfamilia: prueba\nejemplo_valido::\n@nota x-1\n::\n@@\n@tipo legal.contrato\nnombre: legal.contrato\nfamilia: prueba\nejemplo_valido::\n@legal.contrato x-1\n::\n@@\n"
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "tipos": {
+     "nota": "legal",
+     "legal.contrato": "legal"
+    }
+   }
+  },
+  {
+   "id": "L4-02-ambiguo",
+   "level": "L4",
+   "verify": false,
+   "packs": [
+    {
+     "name": "uno",
+     "source": "# uno\n@pack uno\nid: uno\nversion: 1\nprecedencia: 10\nhash: skip\n@@\n@tipo nota\nnombre: nota\nfamilia: prueba\nejemplo_valido::\n@nota x-1\n::\n@@\n"
+    },
+    {
+     "name": "dos",
+     "source": "# dos\n@pack dos\nid: dos\nversion: 1\nprecedencia: 10\nhash: skip\n@@\n@tipo nota\nnombre: nota\nfamilia: prueba\nejemplo_valido::\n@nota x-1\n::\n@@\n"
+    }
+   ],
+   "expect": {
+    "errors": [
+     "LND-ESQ-010"
+    ]
+   }
+  },
+  {
+   "id": "L4-03-hash",
+   "level": "L4",
+   "verify": true,
+   "packs": [
+    {
+     "name": "roto",
+     "source": "# roto\n@pack roto\nid: roto\nversion: 1\nprecedencia: 10\nhash: 0000000000000000000000000000000000000000000000000000000000000000\n@@\n@tipo nota\nnombre: nota\nfamilia: prueba\nejemplo_valido::\n@nota x-1\n::\n@@\n"
+    }
+   ],
+   "expect": {
+    "errors": [
+     "LND-PACK-002"
+    ],
+    "tipos": {}
+   }
+  }
+ ]
+}

@@ -1,0 +1,628 @@
+# Derechos y garantías (Constitución, Arts. 42, 51, 66, 76, 79, 80, 84, 86, 88 a 91, 93 y 94)
+Módulo Lean «Garantias» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-garantias · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-garantias
+titulo: Derechos y garantías (Constitución, Arts. 42, 51, 66, 76, 79, 80, 84, 86, 88 a 91, 93 y 94)
+norma: CRE
+modulo: Garantias
+declaraciones: 47
+fuente_lean: LeyesEcuador/Constitucion/Garantias.lean
+
+Los plazos del hábeas corpus, la presunción de ciertos los hechos que la entidad pública
+no desvirtúa, y la destitución de servidores que incumplen una sentencia. También los
+derechos de libertad con una condición que se puede comprobar (Art. 66), la extradición, los
+delitos imprescriptibles, y cuándo proceden las acciones de protección, por incumplimiento y
+extraordinaria de protección.
+
+El Art. 79 vigente es el que aprobó el referéndum del 21 de abril de 2024 (texto en el Anexo 1
+del Registro Oficial, Suplemento 508, 29 de febrero de 2024; resultado en el Suplemento 554,
+9 de mayo de 2024). El texto de 2008 prohibía extraditar a ecuatorianos.
+@@
+
+@nota cre-garantias-horas-para-audiencia
+titulo: CRE Art. 89 · horasParaAudiencia
+norma: CRE
+articulo: 89
+declaracion: definicion
+modulo: Garantias
+firma: def horasParaAudiencia : Nat
+
+Art. 89: "Inmediatamente de interpuesta la acción, la jueza o juez convocará a una
+audiencia que deberá realizarse en las veinticuatro horas siguientes".
+@@
+
+@nota cre-garantias-horas-para-resolver
+titulo: CRE Art. 89 · horasParaResolver
+norma: CRE
+articulo: 89
+declaracion: definicion
+modulo: Garantias
+firma: def horasParaResolver : Nat
+
+Art. 89: "La jueza o juez resolverá dentro de las veinticuatro horas siguientes a la
+finalización de la audiencia".
+@@
+
+@nota cre-garantias-habeas-en-plazo
+titulo: CRE · habeasEnPlazo
+norma: CRE
+declaracion: definicion
+modulo: Garantias
+firma: def habeasEnPlazo (horasHastaAudiencia horasHastaResolucion : Nat) : Bool
+
+El hábeas corpus cumple los plazos si la audiencia llega dentro de 24 horas y la
+resolución dentro de 24 horas más.
+@@
+
+@nota cre-garantias-ordena-libertad
+titulo: CRE Art. 89 · ordenaLibertad
+norma: CRE
+articulo: 89
+declaracion: definicion
+modulo: Garantias
+firma: def ordenaLibertad (ilegitimaOArbitraria : Bool) : Bool
+
+Art. 89: "En caso de privación ilegítima o arbitraria, se dispondrá la libertad". Sin
+privación ilegítima no se ordena la libertad por este camino.
+@@
+
+@nota cre-garantias-son-ciertos
+titulo: CRE Art. 86 · sonCiertos
+norma: CRE
+articulo: 86
+declaracion: definicion
+modulo: Garantias
+firma: def sonCiertos (entidadDemuestraLoContrario entidadSuministraInformacion : Bool) : Bool
+
+Art. 86, numeral 3: "Se presumirán ciertos los fundamentos alegados por la persona
+accionante cuando la entidad pública requerida no demuestre lo contrario o no suministre
+información."
+@@
+
+@nota cre-garantias-sin-informacion-presume-ciertos
+titulo: CRE · sin_informacion_presume_ciertos
+norma: CRE
+declaracion: teorema
+modulo: Garantias
+firma: theorem sin_informacion_presume_ciertos : sonCiertos true false = true
+
+No basta con demostrar lo contrario: si la entidad no suministra información, los
+fundamentos se presumen ciertos.
+@@
+
+@nota cre-garantias-debe-destituir
+titulo: CRE Art. 86 · debeDestituir
+norma: CRE
+articulo: 86
+declaracion: definicion
+modulo: Garantias
+firma: def debeDestituir (servidorPublico incumple : Bool) : Bool
+
+Art. 86, numeral 4: si la sentencia no se cumple "por parte de servidoras o servidores
+públicos, la jueza o juez ordenará su destitución del cargo o empleo". Un particular
+responde "en la ley".
+@@
+
+@nota cre-garantias-es-responsable
+titulo: CRE Art. 76 · esResponsable
+norma: CRE
+articulo: 76
+declaracion: definicion
+seccion: Art. 76: debido proceso
+modulo: Garantias
+firma: def esResponsable (resolucionFirme : Bool) : Bool
+
+Art. 76, numeral 2: "Se presumirá la inocencia de toda persona, y será tratada como tal,
+mientras no se declare su responsabilidad mediante resolución firme o sentencia ejecutoriada".
+@@
+
+@nota cre-garantias-prueba-valida
+titulo: CRE Art. 76 · pruebaValida
+norma: CRE
+articulo: 76
+declaracion: definicion
+seccion: Art. 76: debido proceso
+modulo: Garantias
+firma: def pruebaValida (violoConstitucionOLey : Bool) : Bool
+
+Art. 76, numeral 4: "Las pruebas obtenidas o actuadas con violación de la Constitución o la
+ley no tendrán validez alguna y carecerán de eficacia probatoria."
+@@
+
+@nota cre-garantias-sancion-aplicable
+titulo: CRE Art. 76 · sancionAplicable
+norma: CRE
+articulo: 76
+declaracion: definicion
+seccion: Art. 76: debido proceso
+modulo: Garantias
+firma: def sancionAplicable (sancionA sancionB : Nat) : Nat
+
+Art. 76, numeral 5: "se aplicará la menos rigurosa, aún cuando su promulgación sea posterior
+a la infracción". La sanción se mide en un número; la menos rigurosa es la menor.
+@@
+
+@nota cre-garantias-orden-irrelevante
+titulo: CRE · orden_irrelevante
+norma: CRE
+declaracion: teorema
+seccion: Art. 76: debido proceso
+modulo: Garantias
+firma: theorem orden_irrelevante (a b : Nat) : sancionAplicable a b = sancionAplicable b a
+
+El orden de las dos leyes no cambia cuál se aplica.
+@@
+
+@nota cre-garantias-puede-juzgarse-de-nuevo
+titulo: CRE Art. 76 · puedeJuzgarseDeNuevo
+norma: CRE
+articulo: 76
+declaracion: definicion
+seccion: Art. 76: debido proceso
+modulo: Garantias
+firma: def puedeJuzgarseDeNuevo (yaJuzgadoPorLaMismaCausa : Bool) : Bool
+
+Art. 76, numeral 7, letra i: "Nadie podrá ser juzgado más de una vez por la misma causa y
+materia."
+@@
+
+@nota cre-garantias-es-nulo
+titulo: CRE Art. 76 · esNulo
+norma: CRE
+articulo: 76
+declaracion: definicion
+seccion: Art. 76: debido proceso
+modulo: Garantias
+firma: def esNulo (motivado : Bool) : Bool
+
+Art. 76, numeral 7, letra l: "Los actos administrativos, resoluciones o fallos que no se
+encuentren debidamente motivados se considerarán nulos."
+@@
+
+@nota cre-garantias-grupo-asistencia
+titulo: CRE Art. 42 · GrupoAsistencia
+norma: CRE
+articulo: 42
+declaracion: tipo
+seccion: Arts. 42, 51 y 91: asistencia humanitaria, privados de libertad y acceso a la información
+modulo: Garantias
+firma: inductive GrupoAsistencia
+
+Art. 42: "Las niñas, niños, adolescentes, mujeres embarazadas, madres con hijas o hijos
+menores, personas adultas mayores y personas con discapacidad recibirán asistencia humanitaria
+preferente y especializada".
+@@
+
+@nota cre-garantias-aislamiento-disciplinario-permitido
+titulo: CRE Art. 51 · aislamientoDisciplinarioPermitido
+norma: CRE
+articulo: 51
+declaracion: definicion
+seccion: Arts. 42, 51 y 91: asistencia humanitaria, privados de libertad y acceso a la información
+modulo: Garantias
+firma: def aislamientoDisciplinarioPermitido : Bool
+
+Art. 51, numeral 1: "No ser sometidas a aislamiento como sanción disciplinaria."
+@@
+
+@nota cre-garantias-tratamiento-preferente-en-carcel
+titulo: CRE Art. 51 · tratamientoPreferenteEnCarcel
+norma: CRE
+articulo: 51
+declaracion: definicion
+seccion: Arts. 42, 51 y 91: asistencia humanitaria, privados de libertad y acceso a la información
+modulo: Garantias
+firma: def tratamientoPreferenteEnCarcel (embarazadaOLactancia adolescente adultoMayorOEnfermaODiscapacidad : Bool) : Bool
+
+Art. 51, numeral 6: tratamiento preferente para mujeres embarazadas o en lactancia,
+adolescentes, personas adultas mayores, enfermas o con discapacidad.
+@@
+
+@nota cre-garantias-reserva-oponible
+titulo: CRE Art. 91 · reservaOponible
+norma: CRE
+articulo: 91
+declaracion: definicion
+seccion: Arts. 42, 51 y 91: asistencia humanitaria, privados de libertad y acceso a la información
+modulo: Garantias
+firma: def reservaOponible (declaradaAntesDeLaPeticion porAutoridadCompetente : Bool) : Bool
+
+Art. 91: "El carácter reservado de la información deberá ser declarado con anterioridad a la
+petición, por autoridad competente y de acuerdo con la ley."
+@@
+
+@nota cre-garantias-pena-de-muerte-admitida
+titulo: CRE Art. 66 · penaDeMuerteAdmitida
+norma: CRE
+articulo: 66
+declaracion: definicion
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: def penaDeMuerteAdmitida : Bool
+
+Art. 66, numeral 1: "El derecho a la inviolabilidad de la vida. No habrá pena de muerte."
+@@
+
+@nota cre-garantias-obligacion
+titulo: CRE · Obligacion
+norma: CRE
+declaracion: tipo
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: inductive Obligacion
+
+Las obligaciones por las que alguien podría ser privado de libertad.
+@@
+
+@nota cre-garantias-prision-por-incumplimiento
+titulo: CRE Art. 66 · prisionPorIncumplimiento
+norma: CRE
+articulo: 66
+declaracion: definicion
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: def prisionPorIncumplimiento : Obligacion → Bool | .pensionAlimenticia => true | _ => false
+
+Art. 66, numeral 29, letra c: "Que ninguna persona pueda ser privada de su libertad por
+deudas, costas, multas, tributos, ni otras obligaciones, excepto el caso de pensiones
+alimenticias."
+@@
+
+@nota cre-garantias-unica-excepcion-es-alimentos
+titulo: CRE Art. 66 · unica_excepcion_es_alimentos
+norma: CRE
+articulo: 66
+declaracion: teorema
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: theorem unica_excepcion_es_alimentos (o : Obligacion) : prisionPorIncumplimiento o = true ↔ o = .pensionAlimenticia
+
+Las pensiones alimenticias son la única excepción en los tres artículos: prisión por deudas
+(Art. 66), embargo de la remuneración (Art. 328) y embargo de las prestaciones (Art. 371).
+@@
+
+@nota cre-garantias-prohibicion-de-salida-valida
+titulo: CRE Art. 66 · prohibicionDeSalidaValida
+norma: CRE
+articulo: 66
+declaracion: definicion
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: def prohibicionDeSalidaValida (ordenadaPorJuezCompetente : Bool) : Bool
+
+Art. 66, numeral 14: "La prohibición de salir del país sólo podrá ser ordenada por juez
+competente."
+@@
+
+@nota cre-garantias-expulsion-permitida
+titulo: CRE Art. 66 · expulsionPermitida
+norma: CRE
+articulo: 66
+declaracion: definicion
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: def expulsionPermitida (peligraEnElPaisDeDestino colectiva : Bool) : Bool
+
+Art. 66, numeral 14: "Las personas extranjeras no podrán ser devueltas o expulsadas a un
+país donde su vida, libertad, seguridad o integridad o la de sus familiares peligren" por las
+causas que enumera; y "Se prohíbe la expulsión de colectivos de extranjeros".
+@@
+
+@nota cre-garantias-tratamiento-de-datos-permitido
+titulo: CRE Art. 66 · tratamientoDeDatosPermitido
+norma: CRE
+articulo: 66
+declaracion: definicion
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: def tratamientoDeDatosPermitido (autorizacionDelTitular mandatoDeLaLey : Bool) : Bool
+
+Art. 66, numeral 19: la recolección o difusión de datos personales "requerirán la
+autorización del titular o el mandato de la ley".
+@@
+
+@nota cre-garantias-examen-de-correspondencia-permitido
+titulo: CRE Art. 66 · examenDeCorrespondenciaPermitido
+norma: CRE
+articulo: 66
+declaracion: definicion
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: def examenDeCorrespondenciaPermitido (casoPrevistoEnLaLey intervencionJudicial : Bool) : Bool
+
+Art. 66, numeral 21: la correspondencia "no podrá ser retenida, abierta ni examinada,
+excepto en los casos previstos en la ley, previa intervención judicial". Hacen falta las dos
+condiciones.
+@@
+
+@nota cre-garantias-ingreso-al-domicilio-permitido
+titulo: CRE Art. 66 · ingresoAlDomicilioPermitido
+norma: CRE
+articulo: 66
+declaracion: definicion
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: def ingresoAlDomicilioPermitido (autorizacion ordenJudicial delitoFlagrante : Bool) : Bool
+
+Art. 66, numeral 22: "No se podrá ingresar en el domicilio de una persona, ni realizar
+inspecciones o registros sin su autorización o sin orden judicial, salvo delito flagrante".
+@@
+
+@nota cre-garantias-domicilio-menos-estricto-que-correspondencia
+titulo: CRE · domicilio_menos_estricto_que_correspondencia
+norma: CRE
+declaracion: teorema
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: theorem domicilio_menos_estricto_que_correspondencia : ingresoAlDomicilioPermitido false true false = true ∧ examenDeCorrespondenciaPermitido false true = false
+
+El domicilio admite tres vías; la correspondencia exige ley y juez a la vez. Una orden
+judicial sola abre el domicilio pero no la correspondencia.
+@@
+
+@nota cre-garantias-peticion-admisible
+titulo: CRE Art. 66 · peticionAdmisible
+norma: CRE
+articulo: 66
+declaracion: definicion
+seccion: Art. 66: derechos de libertad
+modulo: Garantias
+firma: def peticionAdmisible (aNombreDelPueblo : Bool) : Bool
+
+Art. 66, numeral 23: "No se podrá dirigir peticiones a nombre del pueblo."
+@@
+
+@nota cre-garantias-delito-extradicion
+titulo: CRE · DelitoExtradicion
+norma: CRE
+declaracion: tipo
+seccion: Art. 79: extradición (texto de 2024)
+modulo: Garantias
+firma: inductive DelitoExtradicion
+
+La clase de delito por el que se pide la extradición.
+@@
+
+@nota cre-garantias-extradicion-concedible
+titulo: CRE Art. 79 · extradicionConcedible
+norma: CRE
+articulo: 79
+declaracion: definicion
+seccion: Art. 79: extradición (texto de 2024)
+modulo: Garantias
+firma: def extradicionConcedible (d : DelitoExtradicion) (tipificadoEnEcuador sinPenaDeMuerteNiInhumana solicitudDeAutoridadCompetente : Bool) : Bool
+
+Art. 79: "La extradición se concederá por los jueces establecidos en la Ley, a solicitud de
+autoridad competente, por delitos tipificados como tales por la legislación ecuatoriana y con la
+condición de no aplicarse la pena de muerte y otras inhumanas, crueles o degradantes. No se
+concederá la extradición por delitos políticos y conexos, con la exclusión del terrorismo, los
+delitos contra la humanidad y otros establecidos en los convenios internacionales."
+
+La nacionalidad de la persona no es un parámetro: desde 2024 un ecuatoriano puede ser
+extraditado.
+@@
+
+@nota cre-garantias-politico-no-se-extradita
+titulo: CRE · politico_no_se_extradita
+norma: CRE
+declaracion: teorema
+seccion: Art. 79: extradición (texto de 2024)
+modulo: Garantias
+firma: theorem politico_no_se_extradita (t p s : Bool) : extradicionConcedible .politicoOConexo t p s = false
+
+Un delito político nunca da lugar a extradición.
+@@
+
+@nota cre-garantias-terrorismo-se-extradita
+titulo: CRE · terrorismo_se_extradita
+norma: CRE
+declaracion: teorema
+seccion: Art. 79: extradición (texto de 2024)
+modulo: Garantias
+firma: theorem terrorismo_se_extradita : extradicionConcedible .terrorismo true true true = true
+
+El terrorismo sí, aunque tenga motivación política.
+@@
+
+@nota cre-garantias-sin-extradicion-hacia-pena-de-muerte
+titulo: CRE Art. 66 · sin_extradicion_hacia_pena_de_muerte
+norma: CRE
+articulo: 66
+declaracion: teorema
+seccion: Art. 79: extradición (texto de 2024)
+modulo: Garantias
+firma: theorem sin_extradicion_hacia_pena_de_muerte (d : DelitoExtradicion) (t s : Bool) : extradicionConcedible d t false s = false
+
+Si el Estado requirente aplicaría la pena de muerte, no hay extradición: es la misma
+garantía que el Art. 66, numeral 1, da dentro del país.
+@@
+
+@nota cre-garantias-delito-internacional
+titulo: CRE Art. 80 · DelitoInternacional
+norma: CRE
+articulo: 80
+declaracion: tipo
+seccion: Art. 80: delitos imprescriptibles
+modulo: Garantias
+firma: inductive DelitoInternacional
+
+Los delitos que enumera el Art. 80, y cualquier otro.
+@@
+
+@nota cre-garantias-imprescriptible
+titulo: CRE Art. 80 · imprescriptible
+norma: CRE
+articulo: 80
+declaracion: definicion
+seccion: Art. 80: delitos imprescriptibles
+modulo: Garantias
+firma: def imprescriptible : DelitoInternacional → Bool | .otro => false | _ => true
+
+Art. 80: "Las acciones y penas por delitos de genocidio, lesa humanidad, crímenes de guerra,
+desaparición forzada de personas o crímenes de agresión a un Estado serán imprescriptibles."
+@@
+
+@nota cre-garantias-no-amnistiable
+titulo: CRE Art. 80 · noAmnistiable
+norma: CRE
+articulo: 80
+declaracion: definicion
+seccion: Art. 80: delitos imprescriptibles
+modulo: Garantias
+firma: def noAmnistiable (d : DelitoInternacional) : Bool
+
+Art. 80: "Ninguno de estos casos será susceptible de amnistía."
+@@
+
+@nota cre-garantias-imprescriptible-sin-amnistia
+titulo: CRE Art. 80 · imprescriptible_sin_amnistia
+norma: CRE
+articulo: 80
+declaracion: teorema
+seccion: Art. 80: delitos imprescriptibles
+modulo: Garantias
+firma: theorem imprescriptible_sin_amnistia (d : DelitoInternacional) (h : imprescriptible d = true) : noAmnistiable d = true
+
+Los cinco delitos del Art. 80 no admiten amnistía. El texto no dice nada sobre otros delitos,
+así que el modelo no concluye que los demás sí la admitan.
+@@
+
+@nota cre-garantias-responde-penalmente
+titulo: CRE Art. 80 · respondePenalmente
+norma: CRE
+articulo: 80
+declaracion: definicion
+seccion: Art. 80: delitos imprescriptibles
+modulo: Garantias
+firma: def respondePenalmente (ordenoElDelito ejecutoElDelito : Bool) : Bool
+
+Art. 80: "El hecho de que una de estas infracciones haya sido cometida por un subordinado no
+eximirá de responsabilidad penal al superior que la ordenó ni al subordinado que la ejecutó."
+@@
+
+@nota cre-garantias-norma-admisible
+titulo: CRE Art. 84 · normaAdmisible
+norma: CRE
+articulo: 84
+declaracion: definicion
+seccion: Art. 84: garantía normativa
+modulo: Garantias
+firma: def normaAdmisible (atentaContraDerechos : Bool) : Bool
+
+Art. 84: "En ningún caso, la reforma de la Constitución, las leyes, otras normas jurídicas ni
+los actos del poder público atentarán contra los derechos que reconoce la Constitución."
+@@
+
+@nota cre-garantias-origen-vulneracion
+titulo: CRE · OrigenVulneracion
+norma: CRE
+declaracion: tipo
+seccion: Art. 88: acción de protección
+modulo: Garantias
+firma: inductive OrigenVulneracion
+
+De dónde viene la vulneración.
+@@
+
+@nota cre-garantias-procede-accion-de-proteccion
+titulo: CRE Art. 88 · procedeAccionDeProteccion
+norma: CRE
+articulo: 88
+declaracion: definicion
+seccion: Art. 88: acción de protección
+modulo: Garantias
+firma: def procedeAccionDeProteccion (o : OrigenVulneracion) (privaDelGoce condicionDelParticular : Bool) : Bool
+
+Art. 88: la acción de protección procede contra "actos u omisiones de cualquier autoridad
+pública no judicial; contra políticas públicas cuando supongan la privación del goce o
+ejercicio de los derechos constitucionales; y cuando la violación proceda de una persona
+particular, si la violación del derecho provoca daño grave, si presta servicios públicos
+impropios, si actúa por delegación o concesión, o si la persona afectada se encuentra en estado
+de subordinación, indefensión o discriminación".
+
+`privaDelGoce` se usa solo para las políticas públicas; `condicionDelParticular` agrupa las
+cuatro situaciones del particular. Contra una autoridad judicial la vía es la acción
+extraordinaria de protección (Art. 94).
+@@
+
+@nota cre-garantias-convoca-apolicia-yministro
+titulo: CRE Art. 90 · convocaAPoliciaYMinistro
+norma: CRE
+articulo: 90
+declaracion: definicion
+seccion: Art. 90: privación de libertad en lugar desconocido
+modulo: Garantias
+firma: def convocaAPoliciaYMinistro (lugarDesconocido indiciosDeAgenteEstatal indiciosDePersonasAutorizadas : Bool) : Bool
+
+Art. 90: "Cuando se desconozca el lugar de la privación de libertad y existan indicios sobre
+la intervención de algún funcionario público o cualquier otro agente del Estado, o de personas que
+actúen con su autorización, apoyo o aquiescencia", el juez convocará "al máximo representante de la
+Policía Nacional y al ministro competente".
+@@
+
+@nota cre-garantias-procede-incumplimiento
+titulo: CRE Art. 93 · procedeIncumplimiento
+norma: CRE
+articulo: 93
+declaracion: definicion
+seccion: Arts. 93 y 94: acciones ante la Corte Constitucional
+modulo: Garantias
+firma: def procedeIncumplimiento (clara expresa exigible : Bool) : Bool
+
+Art. 93: la acción por incumplimiento procede "cuando la norma o decisión cuyo cumplimiento
+se persigue contenga una obligación de hacer o no hacer clara, expresa y exigible".
+@@
+
+@nota cre-garantias-procede-extraordinaria
+titulo: CRE Art. 94 · procedeExtraordinaria
+norma: CRE
+articulo: 94
+declaracion: definicion
+seccion: Arts. 93 y 94: acciones ante la Corte Constitucional
+modulo: Garantias
+firma: def procedeExtraordinaria (sentenciaOAutoDefinitivo violoDerechos agotoLosRecursos faltaPorNegligenciaPropia : Bool) : Bool
+
+Art. 94: la acción extraordinaria de protección "procederá contra sentencias o autos
+definitivos en los que se haya violado por acción u omisión derechos reconocidos en la
+Constitución". Además: "El recurso procederá cuando se hayan agotado los recursos ordinarios y
+extraordinarios dentro del término legal, a menos que la falta de interposición de estos
+recursos no fuera atribuible a la negligencia de la persona titular del derecho constitucional
+vulnerado."
+@@
+
+@nota cre-garantias-negligencia-cierra-la-via
+titulo: CRE · negligencia_cierra_la_via
+norma: CRE
+declaracion: teorema
+seccion: Arts. 93 y 94: acciones ante la Corte Constitucional
+modulo: Garantias
+firma: theorem negligencia_cierra_la_via : procedeExtraordinaria true true false true = false
+
+Quien no agotó los recursos por su propia negligencia no puede acudir a la Corte.
+@@
+
+@nota cre-garantias-sin-negligencia-procede
+titulo: CRE · sin_negligencia_procede
+norma: CRE
+declaracion: teorema
+seccion: Arts. 93 y 94: acciones ante la Corte Constitucional
+modulo: Garantias
+firma: theorem sin_negligencia_procede : procedeExtraordinaria true true false false = true
+
+Si la falta de recursos no es culpa del titular, la vía sigue abierta.
+@@
+
+@nota cre-garantias-auto-no-definitivo
+titulo: CRE · auto_no_definitivo
+norma: CRE
+declaracion: teorema
+seccion: Arts. 93 y 94: acciones ante la Corte Constitucional
+modulo: Garantias
+firma: theorem auto_no_definitivo (v a n : Bool) : procedeExtraordinaria false v a n = false
+
+Un auto que no es definitivo nunca abre la acción extraordinaria.
+@@

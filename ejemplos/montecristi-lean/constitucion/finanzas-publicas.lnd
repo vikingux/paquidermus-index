@@ -1,0 +1,709 @@
+# Finanzas públicas (Constitución, Arts. 140, 286, 290, 295, 296, 298 y 301)
+Módulo Lean «FinanzasPublicas» de Montecristi.lean convertido a .lnd.
+
+// perfil: lnd-1.1 · ámbito: demo/montecristi · id: montecristi-cre-finanzas-publicas · fuente: https://github.com/dsanchezp18/leyes-ecuador-lean (MIT)
+
+---
+
+@nota cre-finanzas-publicas
+titulo: Finanzas públicas (Constitución, Arts. 140, 286, 290, 295, 296, 298 y 301)
+norma: CRE
+modulo: FinanzasPublicas
+declaraciones: 53
+fuente_lean: LeyesEcuador/Constitucion/FinanzasPublicas.lean
+
+Qué se puede financiar con qué ingresos, cuándo cabe endeudarse, el
+calendario y las mayorías del Presupuesto General del Estado, las
+preasignaciones y quién crea tributos.
+@@
+
+@nota cre-finanzas-publicas-presupuesto
+titulo: CRE Art. 286 · Presupuesto
+norma: CRE
+articulo: 286
+declaracion: tipo
+seccion: Art. 286: egresos permanentes
+modulo: FinanzasPublicas
+firma: structure Presupuesto
+
+Lo que el Art. 286 necesita saber de un presupuesto, en centavos.
+`prioritarios` es la parte de los egresos permanentes que va a salud,
+educación y justicia. Se usa `Nat` y no `Centavos` para que `omega` vea
+las cuentas.
+@@
+
+@nota cre-finanzas-publicas-regla-general286
+titulo: CRE Art. 286 · reglaGeneral286
+norma: CRE
+articulo: 286
+declaracion: definicion
+seccion: Art. 286: egresos permanentes
+modulo: FinanzasPublicas
+firma: def reglaGeneral286 (p : Presupuesto) : Bool
+
+Art. 286: "Los egresos permanentes se financiarán con ingresos
+permanentes."
+@@
+
+@nota cre-finanzas-publicas-cumple-art286
+titulo: CRE Art. 286 · cumpleArt286
+norma: CRE
+articulo: 286
+declaracion: definicion
+seccion: Art. 286: egresos permanentes
+modulo: FinanzasPublicas
+firma: def cumpleArt286 (p : Presupuesto) : Bool
+rel: interpretada_por @(i-59)
+
+Art. 286: "Los egresos permanentes para salud, educación y justicia serán
+prioritarios y, de manera excepcional, podrán ser financiados con ingresos no
+permanentes." Lo demás tiene que caber en los ingresos permanentes. No se
+modela cuándo una situación es excepcional (I-59).
+@@
+
+@nota cre-finanzas-publicas-excepcion-solo-prioritarios
+titulo: CRE · excepcion_solo_prioritarios
+norma: CRE
+declaracion: teorema
+seccion: Art. 286: egresos permanentes
+modulo: FinanzasPublicas
+firma: theorem excepcion_solo_prioritarios (p : Presupuesto) (h : p.ingresosPermanentes < p.egresosPermanentes - p.prioritarios) : cumpleArt286 p = false
+
+La excepción no alcanza al gasto permanente de otros sectores: si ese
+gasto solo ya supera los ingresos permanentes, el presupuesto incumple.
+@@
+
+@nota cre-finanzas-publicas-puede-endeudarse
+titulo: CRE Art. 290 · puedeEndeudarse
+norma: CRE
+articulo: 290
+declaracion: definicion
+seccion: Art. 290: endeudamiento
+modulo: FinanzasPublicas
+firma: def puedeEndeudarse (necesidades ingresosFiscales cooperacion : Centavos) : Bool
+
+Art. 290, numeral 1: "Se recurrirá al endeudamiento público solo cuando
+los ingresos fiscales y los recursos provenientes de cooperación internacional
+sean insuficientes."
+@@
+
+@nota cre-finanzas-publicas-destino-deuda
+titulo: CRE · DestinoDeuda
+norma: CRE
+declaracion: tipo
+seccion: Art. 290: endeudamiento
+modulo: FinanzasPublicas
+firma: inductive DestinoDeuda
+
+En qué se gasta un préstamo.
+@@
+
+@nota cre-finanzas-publicas-destino-permitido
+titulo: CRE Art. 290 · destinoPermitido
+norma: CRE
+articulo: 290
+declaracion: definicion
+seccion: Art. 290: endeudamiento
+modulo: FinanzasPublicas
+firma: def destinoPermitido : DestinoDeuda → Bool | .infraestructura | .inversionConCapacidadDePago => true | _ => false
+
+Art. 290, numeral 3: "Con endeudamiento público se financiarán
+exclusivamente programas y proyectos de inversión para infraestructura, o que
+tengan capacidad financiera de pago."
+@@
+
+@nota cre-finanzas-publicas-deuda-no-paga-gasto-corriente
+titulo: CRE · deuda_no_paga_gasto_corriente
+norma: CRE
+declaracion: teorema
+seccion: Art. 290: endeudamiento
+modulo: FinanzasPublicas
+firma: theorem deuda_no_paga_gasto_corriente : destinoPermitido .gastoCorriente = false
+
+Con deuda no se pagan sueldos ni otro gasto corriente.
+@@
+
+@nota cre-finanzas-publicas-puede-enviar-urgente
+titulo: CRE Art. 140 · puedeEnviarUrgente
+norma: CRE
+articulo: 140
+declaracion: definicion
+seccion: Art. 140: proyectos urgentes en materia económica
+modulo: FinanzasPublicas
+firma: def puedeEnviarUrgente (otroEnTramite estadoExcepcion : Bool) : Bool
+
+Art. 140: "Mientras se discuta un proyecto calificado de urgente, la
+Presidenta o Presidente de la República no podrá enviar otro, salvo que se
+haya decretado el estado de excepción."
+@@
+
+@nota cre-finanzas-publicas-se-vuelve-decreto-ley
+titulo: CRE Art. 140 · seVuelveDecretoLey
+norma: CRE
+articulo: 140
+declaracion: definicion
+seccion: Art. 140: proyectos urgentes en materia económica
+modulo: FinanzasPublicas
+firma: def seVuelveDecretoLey (dias : Nat) (asambleaSePronuncio : Bool) : Bool
+
+Art. 140: la Asamblea debe aprobar, modificar o negar el proyecto "dentro
+de un plazo máximo de treinta días a partir de su recepción"; si no lo hace,
+el Presidente "lo promulgará como decretoley". `dias` cuenta desde la
+recepción.
+@@
+
+@nota cre-finanzas-publicas-dias-para-presentar-primer-anio
+titulo: CRE Art. 295 · diasParaPresentarPrimerAnio
+norma: CRE
+articulo: 295
+declaracion: definicion
+seccion: Art. 295: aprobación del presupuesto
+modulo: FinanzasPublicas
+firma: def diasParaPresentarPrimerAnio : Nat
+
+Art. 295: la proforma se presenta "durante los primeros noventa días de
+su gestión y, en los años siguientes, sesenta días antes del inicio del año
+fiscal respectivo".
+@@
+
+@nota cre-finanzas-publicas-dias-maximos-tramite
+titulo: CRE Art. 295 · diasMaximosTramite
+norma: CRE
+articulo: 295
+declaracion: definicion
+seccion: Art. 295: aprobación del presupuesto
+modulo: FinanzasPublicas
+firma: def diasMaximosTramite : Nat
+
+Art. 295: la Asamblea se pronuncia "en los treinta días siguientes"; si
+observa, el Ejecutivo responde "en el plazo de diez días" y la Asamblea puede
+ratificar "en los diez días siguientes".
+@@
+
+@nota cre-finanzas-publicas-presupuesto-antes-del-anio
+titulo: CRE · presupuesto_antes_del_anio
+norma: CRE
+declaracion: teorema
+seccion: Art. 295: aprobación del presupuesto
+modulo: FinanzasPublicas
+firma: theorem presupuesto_antes_del_anio : diasAntesDelAnioFiscal - diasMaximosTramite = 10
+
+En los años que no son el primero, el presupuesto queda definido al
+menos diez días antes de que empiece el año fiscal.
+@@
+
+@nota cre-finanzas-publicas-dia-posesion
+titulo: CRE Art. 120 · diaPosesion
+norma: CRE
+articulo: 120
+declaracion: definicion
+seccion: Art. 295: aprobación del presupuesto
+modulo: FinanzasPublicas
+firma: def diaPosesion : Nat
+
+Art. 120, numeral 1: la posesión del Presidente "tendrá lugar el
+veinticuatro de mayo del año de su elección". El 24 de mayo es el día 144 de
+un año no bisiesto.
+@@
+
+@nota cre-finanzas-publicas-presupuesto-anterior-hasta-octubre
+titulo: CRE Art. 295 · presupuesto_anterior_hasta_octubre
+norma: CRE
+articulo: 295
+declaracion: teorema
+seccion: Art. 295: aprobación del presupuesto
+modulo: FinanzasPublicas
+firma: theorem presupuesto_anterior_hasta_octubre : diaPosesion + diasParaPresentarPrimerAnio + diasMaximosTramite = 284
+
+Art. 295: "Hasta que se apruebe el presupuesto del año en que se posesiona
+la Presidenta o Presidente de la República, regirá el presupuesto anterior."
+Si todos los plazos se agotan, el presupuesto nuevo rige desde el día 284 del
+año (11 de octubre): más de nueve meses con el presupuesto anterior. No
+aplica cuando la posesión es en otra fecha, como tras el Art. 148.
+@@
+
+@nota cre-finanzas-publicas-tramite-proforma
+titulo: CRE · TramiteProforma
+norma: CRE
+declaracion: tipo
+seccion: Art. 295: aprobación del presupuesto
+modulo: FinanzasPublicas
+firma: structure TramiteProforma
+
+Lo que hacen la Asamblea y el Ejecutivo con la proforma.
+@@
+
+@nota cre-finanzas-publicas-prevalecen-observaciones
+titulo: CRE Art. 295 · prevalecenObservaciones
+norma: CRE
+articulo: 295
+declaracion: definicion
+seccion: Art. 295: aprobación del presupuesto
+modulo: FinanzasPublicas
+firma: def prevalecenObservaciones (t : TramiteProforma) : Bool
+
+Art. 295: "Si transcurrido este plazo la Asamblea Nacional no se
+pronuncia, entrarán en vigencia la proforma y la programación elaboradas por
+la Función Ejecutiva." Si observa, la Asamblea "podrá ratificar sus
+observaciones, en un solo debate, con el voto de dos tercios de sus
+integrantes. De lo contrario, entrarán en vigencia la programación o proforma
+enviadas en segunda instancia por la Función Ejecutiva."
+@@
+
+@nota cre-finanzas-publicas-sin-dos-tercios-gana-el-ejecutivo
+titulo: CRE · sin_dos_tercios_gana_el_ejecutivo
+norma: CRE
+declaracion: teorema
+seccion: Art. 295: aprobación del presupuesto
+modulo: FinanzasPublicas
+firma: theorem sin_dos_tercios_gana_el_ejecutivo (t : TramiteProforma) (ha : t.ejecutivoAcepta = false) (hv : alMenos 2 3 t.votosRatificar t.integrantes = false) : pr…
+
+Sin dos tercios y sin el acuerdo del Ejecutivo, rige el presupuesto del
+Ejecutivo.
+@@
+
+@nota cre-finanzas-publicas-observacion-valida
+titulo: CRE Art. 295 · observacionValida
+norma: CRE
+articulo: 295
+declaracion: definicion
+seccion: Art. 295: aprobación del presupuesto
+modulo: FinanzasPublicas
+firma: def observacionValida (proforma observada : List Centavos) : Bool
+
+Art. 295: "Las observaciones de la Asamblea Nacional serán sólo por
+sectores de ingresos y gastos, sin alterar el monto global de la proforma."
+Cada lista tiene el monto de cada sector, en el mismo orden.
+@@
+
+@nota cre-finanzas-publicas-destino-preasignacion
+titulo: CRE · DestinoPreasignacion
+norma: CRE
+declaracion: tipo
+seccion: Art. 298: preasignaciones
+modulo: FinanzasPublicas
+firma: inductive DestinoPreasignacion
+
+Destinos de una preasignación presupuestaria.
+@@
+
+@nota cre-finanzas-publicas-preasignacion-permitida
+titulo: CRE Art. 298 · preasignacionPermitida
+norma: CRE
+articulo: 298
+declaracion: definicion
+seccion: Art. 298: preasignaciones
+modulo: FinanzasPublicas
+firma: def preasignacionPermitida : DestinoPreasignacion → Bool | .otro => false | _ => true
+
+Art. 298: hay preasignaciones "destinadas a los gobiernos autónomos
+descentralizados, al sector salud, al sector educación, a la educación
+superior; y a la investigación, ciencia, tecnología e innovación" y "Se
+prohíbe crear otras preasignaciones presupuestarias."
+@@
+
+@nota cre-finanzas-publicas-instrumento
+titulo: CRE · Instrumento
+norma: CRE
+declaracion: tipo
+seccion: Art. 301: quién crea tributos
+modulo: FinanzasPublicas
+firma: inductive Instrumento
+
+Cómo se intenta crear o cambiar un tributo.
+@@
+
+@nota cre-finanzas-publicas-instrumento-valido
+titulo: CRE Art. 301 · instrumentoValido
+norma: CRE
+articulo: 301
+declaracion: definicion
+seccion: Art. 301: quién crea tributos
+modulo: FinanzasPublicas
+firma: def instrumentoValido : Tributo → Instrumento → Bool | .impuesto, .leyIniciativaEjecutivo => true | .impuesto, _ => false | _, _ => true
+rel: interpretada_por @(i-22)
+
+Art. 301: "Sólo por iniciativa de la Función Ejecutiva y mediante ley
+sancionada por la Asamblea Nacional se podrá establecer, modificar, exonerar o
+extinguir impuestos. Sólo por acto normativo de órgano competente se podrán
+establecer, modificar, exonerar y extinguir tasas y contribuciones." Una ley
+es un acto normativo de órgano competente (I-22).
+@@
+
+@nota cre-finanzas-publicas-impuesto-requiere-ejecutivo
+titulo: CRE · impuesto_requiere_ejecutivo
+norma: CRE
+declaracion: teorema
+seccion: Art. 301: quién crea tributos
+modulo: FinanzasPublicas
+firma: theorem impuesto_requiere_ejecutivo : instrumentoValido .impuesto .leyOtraIniciativa = false
+
+La Asamblea no puede crear ni subir un impuesto por su cuenta.
+@@
+
+@nota cre-finanzas-publicas-ordenanza-tasa-no-impuesto
+titulo: CRE · ordenanza_tasa_no_impuesto
+norma: CRE
+declaracion: teorema
+seccion: Art. 301: quién crea tributos
+modulo: FinanzasPublicas
+firma: theorem ordenanza_tasa_no_impuesto : instrumentoValido .impuesto .actoNormativoCompetente = false ∧ instrumentoValido .tasa .actoNormativoCompetente = true
+
+Un municipio no puede crear impuestos por ordenanza, pero sí tasas.
+@@
+
+@nota cre-finanzas-publicas-meses-por-semestre
+titulo: CRE Art. 296 · mesesPorSemestre
+norma: CRE
+articulo: 296
+declaracion: definicion
+seccion: Art. 296: informes semestrales de ejecución presupuestaria
+modulo: FinanzasPublicas
+firma: def mesesPorSemestre : Nat
+rel: interpretada_por @(i-45)
+
+Art. 296: la Función Ejecutiva "presentará cada semestre a la Asamblea Nacional el
+informe sobre la ejecución presupuestaria". Un semestre son seis meses (I-45).
+@@
+
+@nota cre-finanzas-publicas-informe-al-dia
+titulo: CRE · informeAlDia
+norma: CRE
+declaracion: definicion
+seccion: Art. 296: informes semestrales de ejecución presupuestaria
+modulo: FinanzasPublicas
+firma: def informeAlDia (mesesDesdeElUltimo : Nat) : Bool
+
+Un informe presentado a más de seis meses del anterior llega tarde.
+@@
+
+@nota cre-finanzas-publicas-norma-valida-sin-fuente
+titulo: CRE Art. 287 · normaValidaSinFuente
+norma: CRE
+articulo: 287
+declaracion: definicion
+seccion: Arts. 287, 288, 291, 292 y 293: fuentes de financiamiento, compras, endeudamiento y presupuesto
+modulo: FinanzasPublicas
+firma: def normaValidaSinFuente (creaObligacionConRecursosPublicos fuenteEstablecida : Bool) : Bool
+
+Art. 287: "Toda norma que cree una obligación financiada con recursos públicos establecerá la fuente
+de financiamiento correspondiente".
+@@
+
+@nota cre-finanzas-publicas-puede-cobrar-tasas
+titulo: CRE Art. 287 · puedeCobrarTasas
+norma: CRE
+articulo: 287
+declaracion: definicion
+seccion: Arts. 287, 288, 291, 292 y 293: fuentes de financiamiento, compras, endeudamiento y presupuesto
+modulo: FinanzasPublicas
+firma: def puedeCobrarTasas (derechoPublico : Bool) : Bool
+
+Art. 287, segunda frase: "Solamente las instituciones de derecho público podrán financiarse con tasas
+y contribuciones especiales establecidas por ley".
+@@
+
+@nota cre-finanzas-publicas-prioridad-en-compras
+titulo: CRE Art. 288 · prioridadEnCompras
+norma: CRE
+articulo: 288
+declaracion: definicion
+seccion: Arts. 287, 288, 291, 292 y 293: fuentes de financiamiento, compras, endeudamiento y presupuesto
+modulo: FinanzasPublicas
+firma: def prioridadEnCompras (nacional economiaPopularOSolidaria : Bool) : Bool
+
+Art. 288: "Se priorizarán los productos y servicios nacionales, en particular los provenientes de la
+economía popular y solidaria".
+@@
+
+@nota cre-finanzas-publicas-endeudamiento-con-analisis
+titulo: CRE Art. 291 · endeudamientoConAnalisis
+norma: CRE
+articulo: 291
+declaracion: definicion
+seccion: Arts. 287, 288, 291, 292 y 293: fuentes de financiamiento, compras, endeudamiento y presupuesto
+modulo: FinanzasPublicas
+firma: def endeudamientoConAnalisis (analisisPrevioRealizado : Bool) : Bool
+
+Art. 291: "realizarán análisis financieros, sociales y ambientales previos del impacto de los
+proyectos que impliquen endeudamiento público".
+@@
+
+@nota cre-finanzas-publicas-en-presupuesto-general
+titulo: CRE Art. 292 · enPresupuestoGeneral
+norma: CRE
+articulo: 292
+declaracion: definicion
+seccion: Arts. 287, 288, 291, 292 y 293: fuentes de financiamiento, compras, endeudamiento y presupuesto
+modulo: FinanzasPublicas
+firma: def enPresupuestoGeneral (seguridadSocial bancaPublica empresaPublica gobiernoAutonomo : Bool) : Bool
+
+Art. 292: el Presupuesto General del Estado incluye "todos los ingresos y egresos del sector público,
+con excepción de los pertenecientes a la seguridad social, la banca pública, las empresas públicas y los
+gobiernos autónomos descentralizados".
+@@
+
+@nota cre-finanzas-publicas-presupuesto-ajustado-aplan
+titulo: CRE Art. 293 · presupuestoAjustadoAPlan
+norma: CRE
+articulo: 293
+declaracion: definicion
+seccion: Arts. 287, 288, 291, 292 y 293: fuentes de financiamiento, compras, endeudamiento y presupuesto
+modulo: FinanzasPublicas
+firma: def presupuestoAjustadoAPlan (planDelMismoNivel : Bool) : Bool
+
+Art. 293: "se ajustarán a los planes regionales, provinciales, cantonales y parroquiales".
+@@
+
+@nota cre-finanzas-publicas-puede-invertir-en-exterior
+titulo: CRE Art. 299 · puedeInvertirEnExterior
+norma: CRE
+articulo: 299
+declaracion: definicion
+seccion: Arts. 299, 300, 303, 305 y 307: cuenta única, tributación, política monetaria, aranceles y renuncia diplomática
+modulo: FinanzasPublicas
+firma: def puedeInvertirEnExterior (autorizacionLegal : Bool) : Bool
+
+Art. 299: "Se prohíbe a las entidades del sector público invertir sus recursos en el exterior sin
+autorización legal".
+@@
+
+@nota cre-finanzas-publicas-prioridad-impuesto-directo-progresivo
+titulo: CRE Art. 300 · prioridadImpuestoDirectoProgresivo
+norma: CRE
+articulo: 300
+declaracion: definicion
+seccion: Arts. 299, 300, 303, 305 y 307: cuenta única, tributación, política monetaria, aranceles y renuncia diplomática
+modulo: FinanzasPublicas
+firma: def prioridadImpuestoDirectoProgresivo (directoYProgresivo : Bool) : Bool
+
+Art. 300: "Se priorizarán los impuestos directos y progresivos".
+@@
+
+@nota cre-finanzas-publicas-funcion-del-estado
+titulo: CRE Art. 303 · FuncionDelEstado
+norma: CRE
+articulo: 303
+declaracion: tipo
+seccion: Arts. 299, 300, 303, 305 y 307: cuenta única, tributación, política monetaria, aranceles y renuncia diplomática
+modulo: FinanzasPublicas
+firma: inductive FuncionDelEstado
+
+Art. 303: "La formulación de las políticas monetaria, crediticia, cambiaria y financiera es facultad
+exclusiva de la Función Ejecutiva".
+@@
+
+@nota cre-finanzas-publicas-politica-monetaria-solo-ejecutiva
+titulo: CRE · politica_monetaria_solo_ejecutiva
+norma: CRE
+declaracion: teorema
+seccion: Arts. 299, 300, 303, 305 y 307: cuenta única, tributación, política monetaria, aranceles y renuncia diplomática
+modulo: FinanzasPublicas
+firma: theorem politica_monetaria_solo_ejecutiva (f : FuncionDelEstado) (h : formulaPoliticaMonetaria f = true) : f = .ejecutiva
+
+Si una función puede formular la política monetaria, es la Función Ejecutiva.
+@@
+
+@nota cre-finanzas-publicas-competencia-arancelaria
+titulo: CRE Art. 305 · competenciaArancelaria
+norma: CRE
+articulo: 305
+declaracion: definicion
+seccion: Arts. 299, 300, 303, 305 y 307: cuenta única, tributación, política monetaria, aranceles y renuncia diplomática
+modulo: FinanzasPublicas
+firma: def competenciaArancelaria (esFuncionEjecutiva : Bool) : Bool
+
+Art. 305: "La creación de aranceles y la fijación de sus niveles son competencia exclusiva de la Función
+Ejecutiva".
+@@
+
+@nota cre-finanzas-publicas-renuncia-reclamacion-diplomatica
+titulo: CRE Art. 307 · renunciaReclamacionDiplomatica
+norma: CRE
+articulo: 307
+declaracion: definicion
+seccion: Arts. 299, 300, 303, 305 y 307: cuenta única, tributación, política monetaria, aranceles y renuncia diplomática
+modulo: FinanzasPublicas
+firma: def renunciaReclamacionDiplomatica (contratoConExtranjero servicioDiplomatico : Bool) : Bool
+
+Art. 307: los contratos con extranjeros "llevarán implícita la renuncia de éstas a toda reclamación
+diplomática, salvo contrataciones que correspondan al servicio diplomático".
+@@
+
+@nota cre-finanzas-publicas-cobro-permitido
+titulo: CRE Art. 308 · cobroPermitido
+norma: CRE
+articulo: 308
+declaracion: definicion
+seccion: Arts. 308, 309, 311 y 312: sistema financiero
+modulo: FinanzasPublicas
+firma: def cobroPermitido (colusorioOAnatocismoOUsura : Bool) : Bool
+
+Art. 308: "Se prohíben las prácticas colusorias, el anatocismo y la usura".
+@@
+
+@nota cre-finanzas-publicas-garantia-estatal-de-solvencia
+titulo: CRE Art. 308 · garantiaEstatalDeSolvencia
+norma: CRE
+articulo: 308
+declaracion: definicion
+seccion: Arts. 308, 309, 311 y 312: sistema financiero
+modulo: FinanzasPublicas
+firma: def garantiaEstatalDeSolvencia : Bool
+
+Art. 308: "La regulación y el control del sector financiero privado no trasladarán la responsabilidad
+de la solvencia bancaria ni supondrán garantía alguna del Estado".
+@@
+
+@nota cre-finanzas-publicas-directivo-responsable
+titulo: CRE Art. 309 · directivoResponsable
+norma: CRE
+articulo: 309
+declaracion: definicion
+seccion: Arts. 308, 309, 311 y 312: sistema financiero
+modulo: FinanzasPublicas
+firma: def directivoResponsable (responsableDeSuDecision : Bool) : Bool
+
+Art. 309: "Los directivos de las entidades de control serán responsables administrativa, civil y
+penalmente por sus decisiones".
+@@
+
+@nota cre-finanzas-publicas-tratamiento-preferencial
+titulo: CRE Art. 311 · tratamientoPreferencial
+norma: CRE
+articulo: 311
+declaracion: definicion
+seccion: Arts. 308, 309, 311 y 312: sistema financiero
+modulo: FinanzasPublicas
+firma: def tratamientoPreferencial (impulsaEconomiaPopularYSolidaria : Bool) : Bool
+
+Art. 311: el sector popular y solidario recibe "un tratamiento diferenciado y preferencial del Estado",
+en la medida en que impulse la economía popular y solidaria.
+@@
+
+@nota cre-finanzas-publicas-puede-controlar-medios
+titulo: CRE Art. 312 · puedeControlarMedios
+norma: CRE
+articulo: 312
+declaracion: definicion
+seccion: Arts. 308, 309, 311 y 312: sistema financiero
+modulo: FinanzasPublicas
+firma: def puedeControlarMedios (entidadFinanciera : Bool) : Bool
+
+Art. 312: "Se prohíbe la participación en el control del capital, la inversión o el patrimonio de los
+medios de comunicación social, a entidades o grupos financieros, sus representantes legales, miembros de su
+directorio y accionistas".
+@@
+
+@nota cre-finanzas-publicas-observancia
+titulo: CRE · Observancia
+norma: CRE
+declaracion: tipo
+seccion: Arts. 280, 289, 294, 297 y 339: planificación, deuda, proforma y programas
+modulo: FinanzasPublicas
+firma: inductive Observancia
+
+Cómo obliga el Plan Nacional de Desarrollo.
+@@
+
+@nota cre-finanzas-publicas-observancia-del-plan
+titulo: CRE Art. 280 · observanciaDelPlan
+norma: CRE
+articulo: 280
+declaracion: definicion
+seccion: Arts. 280, 289, 294, 297 y 339: planificación, deuda, proforma y programas
+modulo: FinanzasPublicas
+firma: def observanciaDelPlan (sectorPublico : Bool) : Observancia
+
+Art. 280: la observancia del Plan Nacional de Desarrollo "será de carácter obligatorio para
+el sector público e indicativo para los demás sectores".
+@@
+
+@nota cre-finanzas-publicas-deuda-contratable
+titulo: CRE Art. 289 · deudaContratable
+norma: CRE
+articulo: 289
+declaracion: definicion
+seccion: Arts. 280, 289, 294, 297 y 339: planificación, deuda, proforma y programas
+modulo: FinanzasPublicas
+firma: def deudaContratable (sujetaAPlanificacionYPresupuesto autorizadaPorElComite : Bool) : Bool
+
+Art. 289: la contratación de deuda pública "se regirá por las directrices de la respectiva
+planificación y presupuesto, y será autorizada por un comité de deuda y financiamiento". Rige
+en todos los niveles del Estado.
+@@
+
+@nota cre-finanzas-publicas-anios-proforma
+titulo: CRE Art. 294 · aniosProforma
+norma: CRE
+articulo: 294
+declaracion: definicion
+seccion: Arts. 280, 289, 294, 297 y 339: planificación, deuda, proforma y programas
+modulo: FinanzasPublicas
+firma: def aniosProforma : Nat
+
+Art. 294: "La Función Ejecutiva elaborará cada año la proforma presupuestaria anual y la
+programación presupuestaria cuatrianual." Años que cubre cada instrumento.
+@@
+
+@nota cre-finanzas-publicas-decision-proforma
+titulo: CRE · DecisionProforma
+norma: CRE
+declaracion: tipo
+seccion: Arts. 280, 289, 294, 297 y 339: planificación, deuda, proforma y programas
+modulo: FinanzasPublicas
+firma: inductive DecisionProforma
+
+Lo que hace la Asamblea con la proforma.
+@@
+
+@nota cre-finanzas-publicas-decision-sobre-proforma
+titulo: CRE Art. 294 · decisionSobreProforma
+norma: CRE
+articulo: 294
+declaracion: definicion
+seccion: Arts. 280, 289, 294, 297 y 339: planificación, deuda, proforma y programas
+modulo: FinanzasPublicas
+firma: def decisionSobreProforma (seAdecuaALaConstitucion seAdecuaALaLey seAdecuaAlPlan : Bool) : DecisionProforma
+
+Art. 294: la Asamblea "controlará que la proforma anual y la programación cuatrianual se
+adecuen a la Constitución, a la ley y al Plan Nacional de Desarrollo y, en consecuencia, las
+aprobará u observará".
+@@
+
+@nota cre-finanzas-publicas-programa-bien-formulado
+titulo: CRE Art. 297 · programaBienFormulado
+norma: CRE
+articulo: 297
+declaracion: definicion
+seccion: Arts. 280, 289, 294, 297 y 339: planificación, deuda, proforma y programas
+modulo: FinanzasPublicas
+firma: def programaBienFormulado (objetivos metas plazoDeEvaluacion : Bool) : Bool
+
+Art. 297: "Todo programa financiado con recursos públicos tendrá objetivos, metas y un plazo
+predeterminado para ser evaluado".
+@@
+
+@nota cre-finanzas-publicas-origen-inversion
+titulo: CRE · OrigenInversion
+norma: CRE
+declaracion: tipo
+seccion: Arts. 280, 289, 294, 297 y 339: planificación, deuda, proforma y programas
+modulo: FinanzasPublicas
+firma: inductive OrigenInversion
+
+Origen de una inversión.
+@@
+
+@nota cre-finanzas-publicas-tiene-prioridad-sobre
+titulo: CRE Art. 339 · tienePrioridadSobre
+norma: CRE
+articulo: 339
+declaracion: definicion
+seccion: Arts. 280, 289, 294, 297 y 339: planificación, deuda, proforma y programas
+modulo: FinanzasPublicas
+firma: def tienePrioridadSobre (a b : OrigenInversion) : Bool
+
+Art. 339: el Estado promoverá las inversiones "otorgando prioridad a la inversión nacional".
+La inversión extranjera directa "será complementaria a la nacional".
+@@
