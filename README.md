@@ -1,8 +1,14 @@
+<p align="center">
+  <img src="assets/paquidermus-logo-800.png" alt="Paquito, el elefante de Paquidermus, dentro de un hexágono, con el texto Paquidermus" width="340">
+</p>
+
 # Paquidermus
 
-> **EN:** Paquidermus is the exact-context companion an AI needs to answer with evidence instead of guessing. It is a local index of `.lnd` notes and documents (SQLite FTS5 + optional vectors) with verifiable citations (`resolve` checks block hashes), an `inbox`, Memory Defense, Ed25519 integrity, an MCP server (stdio and HTTP) and a Docker server (`memoria-server`). Open source: Apache-2.0, with `memoria-server` under AGPL-3.0 or a Commercial License. Prebuilt Linux binaries: [v0.5.1](https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1). Interactive guide: <https://vikingux.github.io/paquidermus-index/>.
+### Memoria de contexto exacto para tu IA
 
-**Paquidermus es el complemento de contexto exacto que la IA necesita para responder con pruebas y sin inventar.**
+**Paquidermus no es la respuesta: es la fuente.** Le da a tu agente los datos exactos y le dice dónde encontrarlos (archivo, bloque y cita con hash). El agente redacta su propia respuesta, como siempre. Paquidermus no interviene en cómo trabajas con él.
+
+> **EN:** Paquidermus is exact-context memory for your AI: a source of citable data, not an answer engine. Your agent keeps answering the way it always does; Paquidermus only tells it where the precise information lives, so it can answer with evidence instead of guessing. It is a local index of `.lnd` notes and documents (SQLite FTS5 + optional vectors) with verifiable citations (`resolve` checks block hashes), an `inbox`, Memory Defense, Ed25519 integrity, an MCP server (stdio and HTTP) and a Docker server (`memoria-server`). Open source: Apache-2.0, with `memoria-server` under AGPL-3.0 or a Commercial License. Prebuilt Linux binaries: [v0.5.1](https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1). Interactive guide: <https://vikingux.github.io/paquidermus-index/>.
 
 - **Guía interactiva:** <https://vikingux.github.io/paquidermus-index/>
 - **Binarios v0.5.1 (Linux amd64):** <https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1>
@@ -11,7 +17,14 @@
 
 Paquidermus indexa tus notas y documentos escritos en LANDDY `.lnd` (texto plano con bloques) y deja que personas y agentes de IA encuentren y **citen un bloque concreto** en vez de releer carpetas enteras. El índice es un archivo SQLite derivado: se puede borrar y se reconstruye solo. Es un binario de Go, sin servicios externos.
 
-Cuando un agente cita `archivo · @tipo id · h:HASH`, `resolve` comprueba que ese bloque sigue igual (`ok`), cambió (`stale`) o desapareció (`missing`). La respuesta se apoya en contexto verificable.
+Cuando un agente cita `archivo · @tipo id · h:HASH`, `resolve` comprueba que ese bloque sigue igual (`ok`), cambió (`stale`) o desapareció (`missing`). Así el agente puede apoyar su respuesta en contexto verificable.
+
+### Cómo encaja con tu agente
+
+- **Es una fuente de consulta.** El agente busca en Paquidermus (`context`, `recall`, `get`), lee los bloques exactos y escribe su respuesta a su manera, citando de dónde salió cada dato.
+- **No cambia tu forma de trabajar.** Sigues hablando con tu agente igual que antes. Paquidermus no redacta respuestas, no decide por él y no se interpone en la conversación.
+- **Si no hay datos, lo dice.** Cuando el índice no tiene nada relevante, devuelve cero resultados y el agente debe decirlo en vez de inventar.
+- **Tus archivos no se tocan.** Paquidermus solo lee tus `.lnd` y genera su propio índice.
 
 ## Funciones
 
@@ -65,7 +78,7 @@ La imagen completa (vectores y `pdftotext`) se construye con el `Dockerfile` de 
 { "mcpServers": { "paquidermus": { "command": "paquidermus", "args": ["-C", "/ruta/a/mi-proyecto", "mcp"] } } }
 ```
 
-Por HTTP: `{ "url": "http://127.0.0.1:8080/mcp/alpha", "headers": { "Authorization": "Bearer ${PQ_TOKEN}" } }`. Las instrucciones para agentes están en [`README-AI.lnd`](README-AI.lnd) y la guía trae prompts listos para copiar.
+Por HTTP: `{ "url": "http://127.0.0.1:8080/mcp/alpha", "headers": { "Authorization": "Bearer ${PQ_TOKEN}" } }`. Las instrucciones para agentes están en [`README-AI.lnd`](README-AI.lnd) y la guía trae prompts listos para copiar, pensados para que el agente consulte Paquidermus como fuente y responda como siempre.
 
 ## Ejemplo: leyes del Ecuador
 

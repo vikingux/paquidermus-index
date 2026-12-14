@@ -4,8 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Paquidermus v0.5.1, código abierto: el complemento de contexto exacto que la IA necesita para responder con pruebas y sin inventar. Índice local en archivos .lnd para personas y agentes de IA. Qué es, todas las funciones, guías de uso por nivel y prompts listos para copiar.">
-<title>Paquidermus v0.5.1 · memoria e índice local en .lnd</title>
+<meta name="description" content="Memoria de contexto exacto para tu IA. Paquidermus v0.5.1, código abierto: un índice local en archivos .lnd que le dice a tu agente dónde está el dato exacto y con qué cita, para que redacte su propia respuesta. No cambia cómo trabajas con él.">
+<title>Paquidermus v0.5.1 · Memoria de contexto exacto para tu IA</title>
+<link rel="canonical" href="https://vikingux.github.io/paquidermus-index/">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paquidermus">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Paquidermus · Memoria de contexto exacto para tu IA">
+<meta property="og:description" content="Fuente de datos citables para tus agentes: un índice local en .lnd que dice dónde está el dato exacto. Tu agente responde como siempre, con pruebas.">
+<meta property="og:url" content="https://vikingux.github.io/paquidermus-index/">
+<meta property="og:image" content="https://vikingux.github.io/paquidermus-index/assets/og-paquidermus-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Paquito, el elefante de Paquidermus, y el lema Memoria de contexto exacto para tu IA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paquidermus · Memoria de contexto exacto para tu IA">
+<meta name="twitter:description" content="Fuente de datos citables para tus agentes: un índice local en .lnd que dice dónde está el dato exacto. Tu agente responde como siempre, con pruebas.">
+<meta name="twitter:image" content="https://vikingux.github.io/paquidermus-index/assets/og-paquidermus-1200x630.png">
+<meta name="twitter:image:alt" content="Paquito, el elefante de Paquidermus, y el lema Memoria de contexto exacto para tu IA">
 <style>
 :root{
   --paper:#F3EFE5; --paper-2:#EBE6D9; --surface:#FAF8F2;
@@ -93,6 +113,20 @@ html[data-theme="dark"] .btn.primary{color:#0E1A14}
 .lndcard .k{color:var(--accent-ink)}
 .lndcard .c{color:var(--muted)}
 
+/* logo */
+.brand img{display:block;width:28px;height:28px;border-radius:7px;background:#000}
+.logo-tile{position:relative;margin:0 auto 22px;width:min(100%,300px);aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#030303;border:1px solid var(--line-2);box-shadow:var(--shadow)}
+.logo-tile video,.logo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.logo-tile img{display:none}
+.logo-tile.still video{display:none}
+.logo-tile.still img{display:block}
+.tip b{color:var(--accent-ink)}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 4px}
+.scope>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;box-shadow:var(--shadow)}
+.scope h3{font-size:1.05rem;margin-bottom:6px}
+.scope ul{margin:.3em 0;padding-left:1.1em}
+.scope li{margin:.25em 0}
+@media (max-width:700px){.scope{grid-template-columns:1fr}}
 /* cifras */
 .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .fig{padding:18px 18px 18px 0}
@@ -218,6 +252,8 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
   .tabs button{padding:7px 11px}
 }
 @media (prefers-reduced-motion:reduce){
+  .logo-tile video{display:none}
+  .logo-tile img{display:block}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -245,7 +281,7 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#inicio" aria-label="Paquidermus, inicio">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 8h5M7 12h12M7 16h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 7v3M20 7v3" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <img src="assets/icon-96.png" width="28" height="28" alt="" decoding="async">
       Paquidermus <span class="ver">v0.5.1</span>
     </a>
     <nav aria-label="Secciones">
@@ -289,8 +325,8 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
       <div class="hero-grid">
         <div>
           <span class="tag"><b>@producto</b> paquidermus · v0.5.1</span>
-          <h1>Tu memoria de trabajo, en archivos <em>.lnd</em> que puedes leer.</h1>
-          <p class="lead">Paquidermus indexa notas y documentos escritos en LANDDY <code>.lnd</code>, texto plano con bloques, y deja que personas y agentes de IA encuentren y citen un bloque concreto en vez de releer carpetas enteras. El índice es un archivo SQLite local que se puede borrar y reconstruir. No hace falta nube.</p>
+          <h1>Memoria de contexto exacto para <em>tu IA</em>.</h1>
+          <p class="lead">Paquidermus indexa tus notas y documentos en LANDDY <code>.lnd</code>, texto plano con bloques, y le dice a tu agente dónde está el dato exacto: archivo, bloque y cita con hash. El agente lee esa fuente y redacta su propia respuesta, como siempre. El índice es un archivo SQLite local que se puede borrar y reconstruir. No hace falta nube.</p>
           <div class="actions">
             <a class="btn primary" href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1" rel="noopener">Descargar v0.5.1 para Linux</a>
             <a class="btn" href="#novato">Empezar desde cero</a>
@@ -298,7 +334,14 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
             <a class="btn" href="#prompts">Prompts para agentes</a>
             <a class="btn" href="https://github.com/vikingux/paquidermus-index" rel="noopener">Código abierto en GitHub</a>
           </div>
-          <p class="lead"><strong>Paquidermus es el complemento de contexto exacto que la IA necesita para responder con pruebas y sin inventar.</strong> Es código abierto: Apache-2.0 (especificación <code>.lnd</code>, CLI, MCP y demos) y AGPL-3.0 o Licencia Comercial para <code>memoria-server</code>.</p>
+          <p class="lead"><strong>Paquidermus no responde por tu agente ni cambia cómo hablas con él.</strong> Solo le da datos precisos y dónde encontrarlos, para que conteste con pruebas y sin inventar. Es código abierto: Apache-2.0 (especificación <code>.lnd</code>, CLI, MCP y demos) y AGPL-3.0 o Licencia Comercial para <code>memoria-server</code>.</p>
+        </div>
+        <div>
+        <div class="logo-tile" id="logo-tile">
+          <video autoplay muted loop playsinline preload="auto" poster="assets/paquito-poster.webp" width="560" height="560" aria-label="Paquito, el elefante de Paquidermus">
+            <source src="assets/paquito.mp4" type="video/mp4">
+          </video>
+          <img src="assets/paquidermus-logo-800.webp" width="800" height="800" alt="Paquito, el elefante de Paquidermus, dentro de un hexágono" decoding="async">
         </div>
         <figure class="lndcard" style="margin:0" aria-label="Ejemplo de bloque .lnd y su cita">
           <div class="hd"><span>notas/proyecto.lnd</span><span>lnd-1.1</span></div>
@@ -318,6 +361,7 @@ estado: aceptada
 <span class="c">// cita con hash, devuelta por la búsqueda:</span>
 <span class="c">// notas/proyecto.lnd#d-1@a88bd8c26a4c</span></pre>
         </figure>
+        </div>
       </div>
 
       <div class="figures" aria-label="Cifras de la v0.5.1">
@@ -333,7 +377,28 @@ estado: aceptada
     <section id="que-es">
       <span class="tag"><b>@seccion</b> que-es</span>
       <h2>Qué es Paquidermus</h2>
-      <p class="lead">Es un índice y una memoria portátil para proyectos que trabajan con IA. Lee tus archivos <code>.lnd</code>, los parte en bloques y guarda en <code>.paquidermus/index.db</code> el texto, los tipos, los estados y las relaciones de cada bloque.</p>
+      <p class="lead">Es un índice y una memoria portátil para proyectos que trabajan con IA. Lee tus archivos <code>.lnd</code>, los parte en bloques y guarda en <code>.paquidermus/index.db</code> el texto, los tipos, los estados y las relaciones de cada bloque. Es una fuente de consulta: el agente busca aquí el dato y después responde a su manera.</p>
+
+      <div class="scope">
+        <div>
+          <h3>Qué hace</h3>
+          <ul>
+            <li>Encuentra los bloques que importan y dice en qué archivo están.</li>
+            <li>Devuelve el texto exacto, con una cita <code>ruta#id@hash</code>.</li>
+            <li>Avisa si una cita ya no coincide con el archivo (<code>stale</code>).</li>
+            <li>Dice cuando no encuentra nada, para que el agente no rellene con suposiciones.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Qué no hace</h3>
+          <ul>
+            <li>No redacta la respuesta final ni decide por el agente.</li>
+            <li>No sustituye a tu agente ni se pone en medio de la conversación.</li>
+            <li>No cambia cómo trabajas con él: sigues hablándole igual.</li>
+            <li>No reescribe tus archivos.</li>
+          </ul>
+        </div>
+      </div>
 
       <div class="diagram" role="img" aria-label="Flujo: archivos .lnd y documentos entran por la bandeja, se indexan en SQLite FTS5 y se consultan desde la terminal o desde agentes por MCP">
         <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -387,7 +452,7 @@ estado: aceptada
         </div>
         <div>
           <h3>Hecho para agentes</h3>
-          <p>Un agente habla con Paquidermus por MCP, en local por stdio o por HTTP con el servidor. Pide solo los bloques que necesita, con un presupuesto de tokens, y sigue los cambios desde su última visita con <code>changes</code>.</p>
+          <p>Un agente consulta a Paquidermus por MCP, en local por stdio o por HTTP con el servidor, como quien abre un archivo de referencia. Pide solo los bloques que necesita, con un presupuesto de tokens, y sigue los cambios desde su última visita con <code>changes</code>. La respuesta sigue siendo suya.</p>
         </div>
       </div>
       <p class="fin" style="margin-top:28px">@@</p>
@@ -410,7 +475,7 @@ estado: aceptada
       <article class="feat">
         <div class="side"><span class="n">f-02</span><h3>Búsqueda, recall en 4 vías y contexto</h3></div>
         <div class="body">
-          <p><code>query</code> busca con filtros por tipo, estado, archivo, familia o faceta. <code>context</code> arma los bloques que responden una pregunta, más sus vecinos a una relación, dentro de un presupuesto de tokens.</p>
+          <p><code>query</code> busca con filtros por tipo, estado, archivo, familia o faceta. <code>context</code> reúne los bloques relevantes para una pregunta, más sus vecinos a una relación, dentro de un presupuesto de tokens. No redacta nada: entrega fuentes.</p>
           <p><code>recall</code> combina cuatro listas ordenadas con Reciprocal Rank Fusion (k = 60), sin LLM:</p>
           <ul>
             <li><code>bm25</code>: palabras clave con FTS5.</li>
@@ -418,7 +483,7 @@ estado: aceptada
             <li><code>graph</code>: bloques a una relación de los mejores resultados.</li>
             <li><code>temporal</code>: bloques con fecha dentro de una ventana, o los más recientes.</li>
           </ul>
-          <p>El resultado se recorta a <code>--max-tokens</code> (2.000 por defecto). No lee el reloj, así que la misma pregunta sobre el mismo índice da la misma respuesta.</p>
+          <p>El resultado se recorta a <code>--max-tokens</code> (2.000 por defecto). No lee el reloj, así que la misma pregunta sobre el mismo índice devuelve los mismos bloques.</p>
         </div>
       </article>
 
@@ -1040,8 +1105,9 @@ ledger: 1 blocks redacted · 0 blocked (not indexed)
 0 results · mode keyword · 9.4ms</code></pre></div>
 <h3 class="dh" id="cu-prompt">Prompt para un agente con un corpus jurídico o formal</h3>
 <p class="meta muted">Para pegar en cualquier asistente con MCP o terminal. Cambia la ruta del workspace.</p>
-<div class="code prompt"><div class="bar"><span>prompt · corpus jurídico o formal</span><button class="copy" type="button"></button></div><pre><code>Vas a trabajar con Paquidermus v0.5.1 sobre un corpus jurídico o formal (artículos, teoremas,
-interpretaciones y remisiones) convertido a .lnd.
+<div class="code prompt"><div class="bar"><span>prompt · corpus jurídico o formal</span><button class="copy" type="button"></button></div><pre><code>Tienes Paquidermus v0.5.1 como fuente de consulta sobre un corpus jurídico o formal (artículos,
+teoremas, interpretaciones y remisiones) convertido a .lnd. Te da los textos exactos y dónde están;
+tú redactas la respuesta como lo harías normalmente.
 El workspace está en: /ruta/a/mi-proyecto
 
 REGLAS
@@ -1052,11 +1118,12 @@ REGLAS
    (conforme_a, interpreta, interpretada_por, remite_desde, remite_a) con `rel ID` o con el grafo de recall.
    Menciona cada interpretación I-xx que use el artículo y di que es una decisión del proyecto,
    no un criterio de una autoridad.
-3. Escribe tus conclusiones en un archivo .lnd nuevo (por ejemplo agente/NOMBRE.lnd), con cada fuente
-   como cita ruta#id@hash. No edites los bloques de la ley ni de las interpretaciones sin que yo lo pida.
-4. Antes de entregar, ejecuta `paquidermus resolve --all`. Si alguna cita sale stale, lee el bloque actual
-   con `get`, di qué cambió y actualiza tu texto; no sigas apoyándote en el texto viejo. Si sale missing,
-   avísame.
+3. Responde a lo que te pida, con cada fuente como cita ruta#id@hash. Solo si te lo pido, guarda
+   el resultado en un archivo .lnd nuevo (por ejemplo agente/NOMBRE.lnd). No edites los bloques de la
+   ley ni de las interpretaciones sin que yo lo pida.
+4. Antes de entregar, verifica con `paquidermus resolve` las citas que usaste. Si alguna sale stale,
+   lee el bloque actual con `get`, di qué cambió y actualiza tu texto; no sigas apoyándote en el texto
+   viejo. Si sale missing, avísame.
 5. Si hay un manifiesto firmado, ejecuta `paquidermus integrity verify --pub CLAVE_PUBLICA` al empezar y
    al terminar. Si sale modified (código 4), dime qué archivos cambiaron antes de continuar.
 6. Respeta Memory Defense: [REDACTED:cedula_ec] o [REDACTED:ruc_ec] significa que ahí había un dato
@@ -1064,9 +1131,10 @@ REGLAS
 7. No inventes números de artículo ni citas textuales. Si no encuentras el artículo en el índice,
    dilo y propón qué buscar.
 
-RESPUESTA
-Termina con: fuentes citadas (ruta#id@hash), resultado de resolve --all, avisos que viste y
-lo que dejaste escrito en agente/.</code></pre></div>
+AL RESPONDER
+Contesta a tu manera habitual y cierra con las fuentes citadas (ruta#id@hash), el resultado de
+resolve sobre esas citas y los avisos que viste. Si guardaste algo en agente/ porque te lo pedí,
+indícalo.</code></pre></div>
       <p class="fin">@@</p>
     </section>
 
@@ -1074,7 +1142,7 @@ lo que dejaste escrito en agente/.</code></pre></div>
     <section id="ias">
       <span class="tag"><b>@seccion</b> guia-ias</span>
       <h2>Guía para IAs</h2>
-      <p class="lead">Cómo debe trabajar un agente con Paquidermus. La referencia completa viene en <code>README-AI.lnd</code>, dentro del zip de la versión.</p>
+      <p class="lead">Cómo debe usar un agente a Paquidermus: como una fuente de datos exactos que consulta mientras trabaja con la persona de la forma habitual. La referencia completa viene en <code>README-AI.lnd</code>, dentro del zip de la versión.</p>
 
       <div class="cols">
         <div>
@@ -1089,6 +1157,7 @@ lo que dejaste escrito en agente/.</code></pre></div>
       </div>
 
       <ol class="rules">
+        <li><div><strong>Paquidermus es la fuente, no la respuesta.</strong> Consúltalo para obtener datos exactos y saber dónde están; después redacta tu respuesta como lo harías normalmente, sin cambiar el trato con la persona. Si no devuelve nada relevante, dilo y no inventes.</div></li>
         <li><div><strong>Empieza por <code>context</code> o <code>recall</code>.</strong> Pide un presupuesto (<code>budget</code> o <code>max_tokens</code>) acorde a lo que vas a leer. Usa <code>summaries: true</code> si solo necesitas orientarte.</div></li>
         <li><div><strong>Lee bloques, no archivos.</strong> <code>search</code> encuentra, <code>get</code> trae el texto exacto de un bloque por id, <code>doc#id</code> o cita.</div></li>
         <li><div><strong>Cita con hash.</strong> Guarda el <code>anchor</code> de cada bloque que uses (<code>ruta#id@hash</code>) y pásalo por <code>resolve</code> antes de apoyarte en él. Si sale <code>stale</code>, lee el bloque actual con <code>current_anchor</code>.</div></li>
@@ -1109,7 +1178,9 @@ lo que dejaste escrito en agente/.</code></pre></div>
       <div class="prompt-block">
         <h3>1. Prompt principal, todo en uno</h3>
         <p class="meta">Para pegar en Cursor, Claude, ChatGPT, un agente local o cualquier asistente que pueda usar MCP o la terminal. Sirve para empezar desde cero.</p>
-        <div class="code prompt"><div class="bar"><span>prompt · todo en uno</span><button class="copy" type="button"></button></div><pre><code>Vas a trabajar con Paquidermus v0.5.1, un índice y memoria local en archivos .lnd.
+        <div class="code prompt"><div class="bar"><span>prompt · todo en uno</span><button class="copy" type="button"></button></div><pre><code>Tienes a tu disposición Paquidermus v0.5.1, un índice local en archivos .lnd.
+Úsalo como fuente de consulta: te entrega datos exactos y te dice dónde están.
+No responde por ti: tú sigues contestándome como siempre.
 El workspace está en: /ruta/a/mi-proyecto
 
 PREPARACIÓN
@@ -1141,20 +1212,28 @@ REGLAS
   ejecuta `paquidermus inbox`.
 - Si existe README-AI.lnd en el workspace o junto al binario, léelo antes de tareas avanzadas.
 
-Responde citando los bloques que uses, por ejemplo: notas/proyecto.lnd#d-1@a88bd8c26a4c.
+CÓMO RESPONDER
+- Cuando mi pregunta dependa de lo que hay en el workspace, consulta primero Paquidermus y
+  después redacta tu respuesta a tu manera, apoyándote en lo que leíste.
+- Cita los bloques que uses, por ejemplo: notas/proyecto.lnd#d-1@a88bd8c26a4c.
+- Si Paquidermus no devuelve nada relevante, dímelo («no lo encontré en el índice») en vez
+  de rellenar con suposiciones. Si aun así me ayudas con otra cosa, aclara que no sale del índice.
+- Si mi pregunta no tiene que ver con el workspace, no hace falta consultarlo.
+
 Cuando estés listo, dime cuántos archivos y bloques hay (`stats`) y espera mi pregunta.</code></pre></div>
       </div>
 
       <div class="prompt-block">
         <h3>2. Prompt corto para cada sesión</h3>
         <p class="meta">Para añadir a las instrucciones del agente en el día a día.</p>
-        <div class="code prompt"><div class="bar"><span>prompt · sesión diaria</span><button class="copy" type="button"></button></div><pre><code>Antes de responder, consulta la memoria de Paquidermus del workspace:
-usa `context` o `recall` con la pregunta, lee con `get` solo los bloques útiles
-y cita cada uno con su anchor (ruta#id@hash). Si una cita sale stale en `resolve`,
-usa el bloque actual. Revisa `changes` desde el último cursor si lo tienes.
+        <div class="code prompt"><div class="bar"><span>prompt · sesión diaria</span><button class="copy" type="button"></button></div><pre><code>Cuando mi pregunta dependa de los archivos del workspace, consulta Paquidermus como fuente:
+usa `context` o `recall` con la pregunta y lee con `get` solo los bloques útiles.
+Después responde como siempre, a tu manera, citando cada bloque con su anchor (ruta#id@hash).
+Si una cita sale stale en `resolve`, usa el bloque actual. Si no hay nada relevante, dímelo.
+Revisa `changes` desde el último cursor si lo tienes.
 Respeta Memory Defense y no pidas bloques ocultos.
-Al cerrar la sesión, propón en .lnd las decisiones tomadas y las tareas nuevas,
-y espera mi confirmación antes de escribirlas.</code></pre></div>
+No guardes nada en mis .lnd por tu cuenta: si crees que vale la pena anotar una decisión
+o una tarea, proponme el bloque y espera mi confirmación.</code></pre></div>
       </div>
 
       <div class="prompt-block">
@@ -1196,6 +1275,20 @@ y espera mi confirmación antes de escribirlas.</code></pre></div>
 (function(){
   'use strict';
   var root = document.documentElement;
+
+  /* logo animado: imagen fija si la persona prefiere menos movimiento */
+  (function(){
+    var tile = document.getElementById('logo-tile');
+    if (!tile) return;
+    var v = tile.querySelector('video');
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function sync(){
+      if (mq.matches) { tile.classList.add('still'); if (v) v.pause(); }
+      else { tile.classList.remove('still'); if (v && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){ tile.classList.add('still'); }); } }
+    }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+  })();
 
   /* tema */
   var themeBtn = document.getElementById('theme');
