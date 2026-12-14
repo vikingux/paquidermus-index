@@ -112,7 +112,7 @@ var Rechazados = map[string]string{"L0-03-ids": "lnd: 2 (@tipo #id y clave sint�
 //	LND-ESQ-010 (fixture L0-07, id duplicado)          ≡ LND-ESQ-001 (1.3)
 //
 // En 1.4 §5.2 ESQ-010 es «nombre ambiguo entre packs» y en 1.4 §22 ESQ-001 es «bloque
-// desconocido»: los dos códigos chocan con 1.3. Ver NOTAS_crimeo_1111.lnd.
+// desconocido»: los dos códigos chocan con 1.3.
 var Equivalencias = map[string]string{"LND-STR-003": "LND-SYN-002", "LND-ESQ-010": "LND-ESQ-001"}
 
 // codigosParseo: lo que un caso L0 (parseo, 1.3 §1–§5) puede exigir en modo equivalente.

@@ -65,7 +65,7 @@ func (d *Doc) Estructura() []Diag {
 // fixtures L3 (y el parser del kit): líneas del bloque sin espacios finales, sin líneas en
 // blanco fuera de valores «::», sin «@@» y sin el «::» de cierre. OJO: no es el hash que hoy
 // guarda el índice (bloque.hash = sha256 de Texto(b), que incluye «@@» y líneas en blanco);
-// cambiar el índice a esta definición deja «stale» las anclas ya emitidas. Ver NOTAS_crimeo_1111.
+// cambiar el índice a esta definición deja «stale» las anclas ya emitidas.
 func (d *Doc) HashAncla(b *Bloque) string {
 	ls := make([]string, 0, len(b.lineasAncla))
 	for _, n := range b.lineasAncla {
