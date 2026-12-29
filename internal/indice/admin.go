@@ -175,6 +175,9 @@ func (w *Workspace) StartupWarnings() []string {
 	if w.MCPAuthWrite == AuthNone {
 		out = append(out, "warning: mcp_auth_write is «none»: any MCP client can run admin tools (scan, embed, schema_update, index, verify)")
 	}
+	if w.MCPToken != "" && !strings.HasPrefix(w.MCPToken, "vault://") {
+		out = append(out, "warning: LND-DEP-001: «mcp_token:» is deprecated in lnd-1.2; migrate to an encrypted @baul block with handle_id: vault://...")
+	}
 	return out
 }
 
