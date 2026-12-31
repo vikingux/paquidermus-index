@@ -83,3 +83,9 @@ type: info
 
 `go test ./...` runs everything; the vec build needs `-tags "vec sqlite_fts5"` and the CGO flags from tools/build.sh. TestParidad needs a local lnd-format checkout; without it, it is skipped. Bench: `go test -run x -bench . ./internal/indice`. Status and decisions in @(bitacora-paquidermus#h-avance).
 @@
+
+@note n-locomo
+type: info
+
+Measured on LoCoMo (snap-research/locomo, 2026-12-31): Recall@5 81,8 % with `--keyword` (FTS5/BM25), 87,2 % @10, 47 ms, reading 1,8 % of the corpus; hybrid (BM25 + e5-small 384d) 79,1 % — it is LOWER here because one 384d vector per whole session flattens it. Baselines: naive BM25 79,9 %, chance 1,8 %. NOT comparable with answer accuracy graded by an LLM judge (Mem0 ~92,5 %, Zep ~94,7 %, agentmemory 89,5 %): Paquidermus does not answer, it retrieves. Harness and results in `bench/` and `bench/RESULTADOS-LOCOMO.lnd`.
+@@
