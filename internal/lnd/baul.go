@@ -156,4 +156,24 @@ func validateBaulBlock(b *Bloque, hmacKey []byte, add func(linea, col int, id, n
 	if !strings.HasPrefix(body, ageArmorBegin) || !strings.HasSuffix(body, ageArmorEnd) {
 		add(b.Linea, 1, b.ID, "error", "LND-BAUL-005", fmt.Sprintf("@%s %s: el cuerpo debe ir cifrado en ASCII armor (%s)", b.TipoCrudo, b.ID, ageArmorBegin))
 	}
+	// Fase 2 del plan: agilidad criptografica. Un @baul con kid (clave
+	// identificada) tiene que declarar con que perfil se cifro y en que epoca
+	// de rotacion, o no se puede migrar a hibrido ni detectar un downgrade.
+	perfil := strings.TrimSpace(b.Get("perfil_cripto"))
+	kid := strings.TrimSpace(b.Get("kid"))
+	epoch := strings.TrimSpace(b.Get("rot_epoch"))
+	if kid != "" && perfil == "" {
+		add(b.Linea, 1, b.ID, "error", "LND-BAUL-006", fmt.Sprintf("@%s %s: «kid:» sin «perfil_cripto:» (age-x25519-v1 o age-hybrid-x25519mlkem-v1): no se puede verificar el algoritmo", b.TipoCrudo, b.ID))
+	}
+	if perfil == "age-hybrid-x25519mlkem-v1" && epoch == "" {
+		add(b.Linea, 1, b.ID, "aviso", "LND-BAUL-007", fmt.Sprintf("@%s %s: perfil hibrido sin «rot_epoch:»: no se sabe a que epoca de rotacion pertenece", b.TipoCrudo, b.ID))
+	}
+	// Downgrade silencioso: el perfil dice hibrido pero politica_aad/aad_binding
+	// no lo atan. Se detecta por la marca del perfil en el AAD.
+	if perfil == "age-hybrid-x25519mlkem-v1" {
+		ata := strings.TrimSpace(b.Get("aad_binding")) + " " + pol
+		if !strings.Contains(strings.ToLower(ata), "perfil=age-hybrid-x25519mlkem-v1") {
+			add(b.Linea, 1, b.ID, "error", "LND-BAUL-008", fmt.Sprintf("@%s %s: downgrade: perfil_cripto es hibrido pero «aad_binding:»/«politica_aad:» no ata perfil=age-hybrid-x25519mlkem-v1", b.TipoCrudo, b.ID))
+		}
+	}
 }

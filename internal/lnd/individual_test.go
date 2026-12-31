@@ -74,3 +74,34 @@ func TestIndividualOpenCoreRFCs(t *testing.T) {
 		}
 	}
 }
+
+// TestBaulAgilidadCriptografica: fase 2 del plan. Sin perfil no se puede
+// verificar el algoritmo; el híbrido exige atar el perfil en el AAD o sería un
+// downgrade silencioso.
+func TestBaulAgilidadCriptografica(t *testing.T) {
+	cab := "# T\n\n// perfil: lnd-1.2 · ámbito: prueba\n\n---\n\n"
+	armor := "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCg==\n-----END AGE ENCRYPTED FILE-----"
+	mac := strings.Repeat("a", 64)
+	base := func(extra string) string {
+		return cab + "@baul b1\nhandle_id: vault://api/k\nformato: age-v1-armor\ndestinatarios: age1abc\ndesbloqueo: cli_tty\npolitica_aad: host=a;ttl=300\nheader_hmac_sha256: " + mac + "\n" + extra + "\n" + armor + "\n@@\n"
+	}
+	// kid sin perfil_cripto -> error
+	if r := Validate(base("kid: k-2026-1"), ValidateOpts{}); !hasCode(r, "LND-BAUL-006") {
+		t.Fatalf("kid sin perfil_cripto no detectado: %+v", r)
+	}
+	// híbrido con el perfil atado en aad_binding y época -> sin errores
+	ok := base("perfil_cripto: age-hybrid-x25519mlkem-v1\nkid: k-2026-1\nrot_epoch: 3\naad_binding: perfil=age-hybrid-x25519mlkem-v1;host=a")
+	if r := Validate(ok, ValidateOpts{}); r.Errores != 0 {
+		t.Fatalf("@baul híbrido bien atado dio errores: %+v", r)
+	}
+	// híbrido sin atar el perfil -> downgrade
+	down := base("perfil_cripto: age-hybrid-x25519mlkem-v1\nkid: k-2026-1\nrot_epoch: 3")
+	if r := Validate(down, ValidateOpts{}); !hasCode(r, "LND-BAUL-008") {
+		t.Fatalf("downgrade no detectado: %+v", r)
+	}
+	// híbrido sin rot_epoch -> aviso
+	sinEp := base("perfil_cripto: age-hybrid-x25519mlkem-v1\naad_binding: perfil=age-hybrid-x25519mlkem-v1")
+	if r := Validate(sinEp, ValidateOpts{}); !hasCode(r, "LND-BAUL-007") {
+		t.Fatalf("falta rot_epoch no avisado: %+v", r)
+	}
+}

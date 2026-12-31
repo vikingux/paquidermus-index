@@ -52,6 +52,12 @@ var AttributeRegistry = []AttrSpec{
 	{Canon: "politica_aad", Type: TypeText, Repeatable: false, Blocks: []string{"baul", "vault"}},
 	{Canon: "header_hmac_sha256", Type: TypeHex64, Repeatable: false, Blocks: []string{"baul", "vault"}},
 	{Canon: "destinatarios", Type: TypeText, Repeatable: true, Blocks: []string{"baul", "vault"}},
+	// Agilidad criptográfica (fase 2 del plan): sin estos metadatos no se puede
+	// rotar el algoritmo ni rechazar un downgrade silencioso.
+	{Canon: "perfil_cripto", Type: TypeEnum, EnumValues: []string{"age-x25519-v1", "age-hybrid-x25519mlkem-v1"}, Repeatable: false, Blocks: []string{"baul", "vault"}},
+	{Canon: "kid", Type: TypeText, Repeatable: false, Blocks: []string{"baul", "vault"}},
+	{Canon: "rot_epoch", Type: TypeInt, Repeatable: false, Blocks: []string{"baul", "vault"}},
+	{Canon: "aad_binding", Type: TypeText, Repeatable: false, Blocks: []string{"baul", "vault"}},
 	// Núcleo lnd-1.1 / lnd-1.2
 	{Canon: "confidence", Type: TypeFloat01, Repeatable: false},
 	{Canon: "uses", Type: TypeInt, Repeatable: false, Blocks: []string{"experience", "experiencia"}},
