@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="es" data-theme="light" class="comercial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Paquidermus (edición comercial): el motor completo. Gobernanza de documentos .lnd con RBAC/UCAN, @baul cifrado, firmado institucional Ed25519, DLP, reconciliación de deltas y servidor con licencia. Casos de uso reales.">
+<title>Paquidermus · Edición comercial</title>
+<link rel="canonical" href="https://vikingux.github.io/paquidermus-index/core.html">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paquidermus">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Paquidermus · Edición comercial">
+<meta property="og:description" content="El motor completo: proyección por rol, @baul cifrado, firma Ed25519, DLP, deltas y servidor con licencia. Casos de uso reales.">
+<meta property="og:url" content="https://vikingux.github.io/paquidermus-index/core.html">
+<meta property="og:image" content="https://vikingux.github.io/paquidermus-index/assets/og-paquidermus-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --paper:#F2ECF3; --paper-2:#E9E0EC; --surface:#FBF8FC;
+  --ink:#221A28; --ink-2:#463A4E; --muted:#6A5C74;
+  --line:#D8CCDD; --line-2:#C4B4CC;
+  --accent:#6B2D82; --accent-ink:#55206A; --accent-soft:#E8DCEE;
+  --copper:#A84A16; --copper-soft:#F6E3D4;
+  --code-bg:#241B2A; --code-ink:#EAE2EE; --code-line:#3B2E45;
+  --shadow:0 1px 2px rgba(34,26,40,.06), 0 6px 20px -12px rgba(34,26,40,.20);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --r:6px;
+}
+html[data-theme="dark"]{
+  --paper:#171319; --paper-2:#1F1A24; --surface:#1C1721;
+  --ink:#EBE4EF; --ink-2:#D2C7D9; --muted:#A79CB0;
+  --line:#332B3B; --line-2:#443850;
+  --accent:#C08BE0; --accent-ink:#D6A9EF; --accent-soft:#33223D;
+  --copper:#E8955E; --copper-soft:#3D2A1E;
+  --code-bg:#120E15; --code-ink:#E6DFEA; --code-line:#2E2536;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,5vw,3.7rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3vw,2.35rem)}
+h3{font-size:1.3rem}
+h4{font-size:1.1rem}
+p{margin:.6em 0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;z-index:50}
+.skip:focus{left:8px}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);padding:.08em .35em;border-radius:4px;border:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:1.2rem}
+.brand img{display:block;width:28px;height:28px;border-radius:7px;background:#000}
+.brand .ver{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;margin-left:2px}
+.top nav{margin-left:auto;display:flex;gap:18px;font-size:.92rem;flex-wrap:wrap}
+.top nav a{color:var(--ink-2);text-decoration:none}
+.top nav a:hover{color:var(--accent-ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+.toc{position:sticky;top:84px;align-self:start;padding:48px 0;font-size:.9rem}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.toc .sub a{padding-left:28px;font-size:.84rem}
+main{min-width:0;padding-bottom:80px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section.hero{border-top:0;padding:64px 0 56px}
+.tag{display:inline-block;font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.01em;margin-bottom:14px}
+.tag b{color:var(--accent-ink);font-weight:500}
+.lead{font-size:1.2rem;line-height:1.55;color:var(--ink-2);max-width:62ch}
+.muted{color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:start}
+.hero h1{margin-bottom:20px}
+.hero h1 em{font-style:italic;color:var(--accent-ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .btn.primary{color:#0E1A14}
+.lndcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);font-family:var(--mono);font-size:.82rem;line-height:1.7;overflow:hidden}
+.lndcard .hd{padding:8px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.74rem}
+.lndcard pre{margin:0;padding:14px 16px;white-space:pre;overflow:auto;color:var(--ink-2)}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig{padding:18px 18px 18px 0}
+.fig+.fig{padding-left:18px;border-left:1px solid var(--line)}
+.fig b{display:block;font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.1;letter-spacing:-.02em}
+.fig span{display:block;font-size:.86rem;color:var(--muted);margin-top:6px;line-height:1.4}
+.code{position:relative;margin:14px 0;background:var(--code-bg);border:1px solid var(--code-line);border-radius:var(--r);box-shadow:var(--shadow)}
+.code .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--code-line);color:#9DA59B;font-family:var(--mono);font-size:.72rem}
+.code pre{margin:0;padding:14px 16px;overflow:auto;color:var(--code-ink);font-family:var(--mono);font-size:.84rem;line-height:1.6;tab-size:2}
+.code pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+td code{white-space:nowrap}
+.tbl{overflow-x:auto}
+.note{border-left:3px solid var(--copper);background:var(--copper-soft);padding:10px 14px;border-radius:0 var(--r) var(--r) 0;font-size:.93rem;margin:14px 0}
+.tip{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 var(--r) var(--r) 0;font-size:.93rem;margin:14px 0}
+.feat{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat .side .n{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.feat h3{margin-top:4px}
+.feat .body>*:first-child{margin-top:0}
+.caso{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.caso h4{margin:0 0 4px;font-size:1rem}
+.caso .rol{font-family:var(--mono);font-size:.76rem;color:var(--copper);text-transform:uppercase;letter-spacing:.04em}
+.caso p{margin:.4em 0}
+.caso ul{padding-left:1.1em;margin:.4em 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps>li{counter-increment:s;position:relative;padding:6px 0 14px 48px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.95rem;color:var(--accent-ink)}
+.fin{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:32px 24px 48px;color:var(--muted);font-size:.88rem}
+footer .in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+/* ---- antes y despues ---- */
+.ba{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);overflow:hidden;margin:18px 0}
+.ba-head{border-bottom:1px solid var(--line);background:var(--paper-2);padding:8px 10px}
+.ba-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.ba-tab{border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 13px;font:inherit;font-size:.86rem;cursor:pointer}
+.ba-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .ba-tab[aria-selected="true"]{color:#0E1A14}
+.ba-panel{padding:16px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ba-col{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--paper)}
+.ba-lab{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.02em;padding:6px 12px;border-bottom:1px solid var(--line)}
+.ba-antes .ba-lab{background:var(--copper-soft);color:var(--copper)}
+.ba-despues .ba-lab{background:var(--accent-soft);color:var(--accent-ink)}
+.ba-q{font-family:var(--serif);font-size:1.02rem;margin:10px 12px 0;color:var(--ink)}
+.ba-col pre{margin:10px 0 0;padding:12px;overflow-x:auto;font-family:var(--mono);font-size:.8rem;line-height:1.55;background:var(--code-bg);color:var(--code-ink)}
+.ba-col pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.ba-list{margin:0;padding:10px 12px 12px 26px;font-size:.88rem;color:var(--ink-2)}
+.ba-list li{margin:.25em 0}
+/* ---- tablas dinamicas ---- */
+.dyn{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);padding:14px 16px;margin:18px 0}
+.dyn-bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 20px;margin-bottom:6px}
+.dyn-bar h3{margin:0;font-size:1.06rem}
+.dyn-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:.86rem;color:var(--muted)}
+.dyn-chk{display:flex;align-items:center;gap:6px;cursor:pointer}
+.dyn-ctl-l{display:flex;align-items:center;gap:8px}
+.dyn-ctl-l input[type="range"]{width:120px;accent-color:var(--accent)}
+.dyn-ctl-l input[type="search"]{font:inherit;font-size:.86rem;padding:5px 9px;border:1px solid var(--line-2);border-radius:4px;background:var(--paper);color:var(--ink)}
+.dyn-ctl-l output{font-family:var(--mono);font-size:.8rem;color:var(--accent-ink)}
+.dyn .tbl{margin:0}
+.dyn-table th{cursor:pointer;user-select:none;white-space:nowrap}
+.dyn-table th .sarrow{font-size:.7rem;opacity:.55}
+.dyn-table th[aria-sort="ascending"] .sarrow::after{content:"▲";opacity:1}
+.dyn-table th[aria-sort="descending"] .sarrow::after{content:"▼";opacity:1}
+.dyn-table td.num,.dyn-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dyn-table tbody tr:hover{background:var(--accent-soft)}
+@media (max-width:960px){
+  .wrap{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .figures{grid-template-columns:repeat(2,1fr)}
+  .feat{grid-template-columns:1fr;gap:12px}
+  .cols{grid-template-columns:1fr}
+  .ba-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="top">
+  <div class="top-in">
+    <a class="brand" href="#top"><img src="assets/paquidermus-logo-800.png" alt="">Paquidermus <span class="ver">comercial</span></a>
+    <nav>
+      <a href="#que-es">Qué es</a>
+      <a href="#casos">Casos de uso</a>
+      <a href="#features">Features</a>
+      <a href="#antes-despues">Antes y después</a>
+      <a href="#licencia">Licencia</a>
+      <a href="#empezar">Empezar</a>
+      <a href="./">← Edición libre</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="toc">
+    <ol>
+      <li><a href="#que-es">Qué es la edición comercial</a></li>
+      <li><a href="#casos">Casos de uso</a></li>
+      <li class="sub"><a href="#caso-legal">Despacho legal</a></li>
+      <li class="sub"><a href="#caso-ops">Operaciones</a></li>
+      <li class="sub"><a href="#caso-banco">Banca y seguros</a></li>
+      <li class="sub"><a href="#caso-fabrica">Planta y logística</a></li>
+      <li class="sub"><a href="#caso-agentes">Flota de agentes</a></li>
+      <li><a href="#features">Features de pago, una a una</a></li>
+      <li><a href="#comparativa">Qué añade sobre la libre</a></li>
+      <li><a href="#antes-despues">Antes y después</a></li>
+      <li><a href="#licencia">Cómo funciona la licencia</a></li>
+      <li><a href="#planes">Qué se licencia</a></li>
+      <li><a href="#empezar">Empezar</a></li>
+    </ol>
+  </aside>
+
+  <main id="main">
+
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <span class="tag"><b>@producto</b> paquidermus · edición comercial</span>
+        <h1>El motor completo para <em>gobernar</em> tus documentos.</h1>
+        <p class="lead">La edición libre te da el índice y las citas. La comercial añade lo que hace falta cuando un documento tiene que <b>obedecer reglas</b>: quién lo puede ver, quién lo firmó, qué no puede salir en claro y qué pasó cuando dos nodos cambiaron lo mismo sin red.</p>
+        <div class="actions">
+          <a class="btn primary" href="#casos">Ver casos de uso</a>
+          <a class="btn" href="#features">Las features de pago</a>
+        </div>
+      </div>
+      <div class="lndcard">
+        <div class="hd">gobernanza en un .lnd</div>
+        <pre><span class="k">@baul</span> clave-prod
+handle_id: vault://prod/api-key
+desbloqueo: cli_tty
+politica_aad: host=api-1
+perfil_cripto: age-hybrid-x25519mlkem-v1
+kid: k-2026-12
+@@
+
+<span class="k">@decision</span> d-publicar
+pregunta: ¿firmamos este cierre?
+opciones: sí · no
+confianza: 0.91
+@@</pre>
+      </div>
+    </div>
+
+    <div class="figures">
+      <div class="fig"><b>1 binario</b><span>el motor completo, sin dependencias</span></div>
+      <div class="fig"><b>0 servicios</b><span>índice SQLite derivado, sin nube</span></div>
+      <div class="fig"><b>Ed25519</b><span>firma y manifiesto verificables sin conexión</span></div>
+      <div class="fig"><b>RBAC+UCAN</b><span>proyección por rol, con capacidades</span></div>
+    </div>
+  </section>
+
+  <section id="que-es">
+    <span class="tag"><b>@seccion</b> que-es</span>
+    <h2>Qué es la edición comercial</h2>
+    <p class="lead">Es el mismo Paquidermus que la edición libre —mismo formato <code>.lnd</code>, mismas citas, mismo índice— con los controles que una organización necesita para poder confiar en un documento.</p>
+    <div class="cols">
+      <div>
+        <h3>Lo que ya trae la edición libre</h3>
+        <ul>
+          <li>Índice local y búsqueda (BM25 + vectores).</li>
+          <li>Citas verificables con <code>resolve</code>.</li>
+          <li>MCP por stdio y servidor por HTTP.</li>
+          <li>Ingesta con puerta P0 y digest.</li>
+          <li>Validador con trinquete y esquema de packs.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que añade la comercial</h3>
+        <ul>
+          <li><b>Proyección por rol</b> (UCAN / Cerbos): el mismo documento da un contenido distinto a cada lector.</li>
+          <li><b>@baul</b> cifrado multi-destinatario, con agilidad y rotación.</li>
+          <li><b>Firma institucional</b> Ed25519/HMAC de cabecera y manifiesto.</li>
+          <li><b>DLP</b> (secretos) y <b>Memory Defense</b> con libro de redacciones.</li>
+          <li><b>Reconciliación de deltas</b> y <b>outbox</b> idempotente.</li>
+          <li><b>Contratos de skills</b> (<code>needs</code>/<code>fails</code>) y plan de emisión.</li>
+          <li><b>Servidor con licencia</b>, multi-namespace, con límites.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><b>La promesa no cambia.</b> Paquidermus no responde: es la fuente. La comercial no le mete un LLM; le añade las reglas para que un dato se pueda usar con responsabilidad.</div>
+  </section>
+
+  <section id="casos">
+    <span class="tag"><b>@seccion</b> casos-uso</span>
+    <h2>Casos de uso reales</h2>
+    <p class="lead">Cada caso dice el papel de quien lo usa, qué feature interviene y el comando que lo resuelve. No es una lista de funciones: es lo que se resuelve con ellas.</p>
+
+    <div class="caso" id="caso-legal">
+      <span class="rol">Despacho legal · socio y pasante</span>
+      <h4>Un expediente que se ve entero para el socio y por partes para el pasante</h4>
+      <p>El expediente tiene pruebas, estrategia y una nota de riesgo. El pasante puede buscar y citar los hechos; la estrategia y el anexo con identidad no deben ni aparecer en su contexto.</p>
+      <p><b>Feature:</b> proyección por rol (<code>lnd project</code>) con UCAN/Cerbos y <code>@baul</code> para el anexo.</p>
+      <div class="code"><div class="bar">proyección por rol</div><pre><code>lnd project --perfil pasante --cap doc:read expediente.lnd
+# el socio ve el documento completo; el pasante, solo los bloques
+# permitidos: el resto no existe para su índice ni para su agente</code></pre></div>
+      <ul>
+        <li><b>Qué evitaría:</b> que un agente del pasante cite la estrategia en un borrador que sale del despacho.</li>
+        <li><b>Comprobable:</b> <code>@baul</code> con <code>aad_binding</code>; si alguien intenta bajar el perfil criptográfico salta <code>LND-BAUL-008</code>.</li>
+      </ul>
+    </div>
+
+    <div class="caso" id="caso-ops">
+      <span class="rol">Operaciones e infraestructura · guardia de noches</span>
+      <h4>Un runbook que trae las llaves sin escribirlas</h4>
+      <p>El runbook dice qué hacer y menciona el secreto por su handle. La guardia lo ejecuta; el secreto no está en el documento ni en el índice.</p>
+      <p><b>Feature:</b> <code>@baul</code> con <code>handle_id: vault://…</code> y <code>desbloqueo: cli_tty</code>, más <code>mcp_token:</code> prohibido en claro (<code>LND-SEC-005</code>).</p>
+      <div class="code"><div class="bar">el secreto no viaja en el documento</div><pre><code>@baul clave-prod
+handle_id: vault://prod/api-key
+desbloqueo: cli_tty
+politica_aad: host=api-1
+@@</code></pre></div>
+      <ul>
+        <li><b>Qué evitaría:</b> un token en el repo, o un agente que lo copia en su respuesta.</li>
+        <li><b>Señal:</b> <code>lnd validate</code> marca error si el baúl no lleva <code>header_hmac_sha256</code> válido.</li>
+      </ul>
+    </div>
+
+    <div class="caso" id="caso-banco">
+      <span class="rol">Banca y seguros · auditoría interna</span>
+      <h4>Probar que un dato no cambió desde el cierre</h4>
+      <p>La auditoría no se fía de una pantalla: quiere poder verificar sin conexión que el documento es el que se firmó y que nadie tocó un bloque, y que la firma es de quien dice.</p>
+      <p><b>Feature:</b> firma Ed25519 de cabecera y manifiesto (<code>lnd sign</code>, <code>lnd verify-header</code>, <code>paquidermus integrity</code>).</p>
+      <div class="code"><div class="bar">firmar y verificar sin red</div><pre><code>lnd sign --case exp-2026-041 --commit 9f2c1ab \
+    --ed25519-key clave.pem -w cierre.lnd
+lnd verify-header --pub-key public.pem cierre.lnd
+paquidermus integrity build --key clave.pem
+paquidermus integrity verify --pub public.pem   # 3 firma, 4 cambió</code></pre></div>
+      <ul>
+        <li><b>Qué evitaría:</b> «yo no cambié el número». El hash por bloque prueba si cambió.</li>
+        <li><b>Comprobable:</b> salida con códigos de salida (3 firma mala, 4 contenido cambiado) para usarla como puerta en un CI.</li>
+      </ul>
+    </div>
+
+    <div class="caso" id="caso-fabrica">
+      <span class="rol">Planta y logística · comercio exterior</span>
+      <h4>El envío que cambia con dos oficinas sin red</h4>
+      <p>La oficina de aduana y la de origen editan el mismo envío sin conectividad. Cuando vuelve la red hay que unir los cambios sin perder trabajo y sin pisar uno con otro.</p>
+      <p><b>Feature:</b> deltas auditables, outbox idempotente y <code>lnd delta reconcile</code>.</p>
+      <div class="code"><div class="bar">tres vías, con base común</div><pre><code>lnd delta diff antes.lnd despues.lnd
+lnd delta reconcile base.lnd local.lnd remoto.lnd --out resultado.lnd</code></pre></div>
+      <ul>
+        <li><b>Qué evitaría:</b> un reintento que entregue el mismo delta dos veces (<code>ErrOutboxDuplicado</code>) y un cambio que desaparezca al fusionar.</li>
+        <li><b>De paso:</b> <code>paquidermus timeline envío-42</code> ordena todo lo que le pasó por fecha, con <code>etd</code>/<code>eta</code>.</li>
+      </ul>
+    </div>
+
+    <div class="caso" id="caso-agentes">
+      <span class="rol">Equipo de plataforma · flota de agentes</span>
+      <h4>Varios agentes escribiendo sin pisarse ni escalar privilegios</h4>
+      <p>Un agente puede proponer cambios, otro los aplica y un tercero solo lee. Ninguno debe poder saltarse los umbrales ni pedir capacidades que su contrato no permite.</p>
+      <p><b>Feature:</b> contrato de skills (<code>needs</code>/<code>fails</code>, <code>LND-SKILL-001/002</code>), plan de emisión y servidor con tokens por alcance.</p>
+      <div class="code"><div class="bar">el contrato del agente</div><pre><code>@code c1
+lenguaje: wren
+puro: true
+needs: fs/write
+fails: io_error
+@@
+
+# puro: true con fs/write es escalado de privilegios → LND-SKILL-001
+lnd emit-plan plan.lnd --format json</code></pre></div>
+      <ul>
+        <li><b>Qué evitaría:</b> un agente «puro» que escribe en disco o llama a la red sin declararlo.</li>
+        <li><b>Con el servidor:</b> <code>serve token new agente-a --ns coder --access read</code>; sin token no entra nada.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features">
+    <span class="tag"><b>@seccion</b> features-pago</span>
+    <h2>Features de pago, una a una</h2>
+    <p class="lead">Siete controles. Cada uno con su problema y su comando.</p>
+
+    <div class="feat">
+      <div class="side"><span class="n">01</span><h3>Proyección por rol</h3></div>
+      <div class="body">
+        <p><b>Problema:</b> el mismo documento no debe decirle lo mismo a todos.</p>
+        <p><code>lnd project --perfil ROL --role CERBOS_ROLE --cap UCAN_CAP</code> proyecta el documento según el rol, con capacidades UCAN y roles de Cerbos. Lo que no entra, no está: ni en el archivo ni en el índice.</p>
+        <p class="muted"><b>Diagnóstico:</b> un campo de control sin perfil no se puede verificar → error.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="side"><span class="n">02</span><h3><code>@baul</code> cifrado</h3></div>
+      <div class="body">
+        <p><b>Problema:</b> hay datos que no deben verse en claro ni en el repo.</p>
+        <p>Bloques cifrados con age (X25519), multi-destinatario, con <b>agilidad</b>: <code>perfil_cripto</code>, <code>kid</code>, <code>rot_epoch</code> y <code>aad_binding</code>. Detecta el <b>downgrade</b> silencioso (<code>LND-BAUL-008</code>).</p>
+        <p class="muted"><b>Y no se filtra:</b> <code>lnd render chat-cards</code> redacta siempre la carga de un <code>@baul</code>.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="side"><span class="n">03</span><h3>Firma institucional</h3></div>
+      <div class="body">
+        <p><b>Problema:</b> decir quién emitió algo y que no se pueda negar ni cambiar.</p>
+        <p>HMAC de cabecera y firma Ed25519 (<code>lnd sign</code>, <code>verify-header</code>), manifiesto firmado con el hash de cada <code>.lnd</code> y de cada bloque, y <code>verify</code> que dice qué cambió.</p>
+        <p class="muted"><b>Comprobable:</b> <code>lnd verify-header</code> sin red, con clave pública.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="side"><span class="n">04</span><h3>DLP y Memory Defense</h3></div>
+      <div class="body">
+        <p><b>Problema:</b> un secreto o un dato personal que entra al índice y sale en una respuesta.</p>
+        <p>DLP con <code>lacuna</code> (<code>LND-SEC-007</code>) y <code>memory_defense: redact|block</code>, que redacta o bloquea antes de indexar y deja un <b>libro</b> de qué se redactó (archivo, línea, id, clases; <b>nunca el valor</b>).</p>
+        <p class="muted"><b>No es un antivirus:</b> es higiene del índice.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="side"><span class="n">05</span><h3>Deltas y reconciliación</h3></div>
+      <div class="body">
+        <p><b>Problema:</b> dos nodos editan sin red y hay que converger.</p>
+        <p>Delta por bloque con <b>autor, motivo, fecha y hash previo</b>; outbox idempotente; reconciliación a tres vías (<code>lnd delta reconcile</code>) que conserva los cambios que no chocan y marca el conflicto cuando chocan.</p>
+        <p class="muted"><b>Reintento seguro:</b> la misma <code>idempotency_key</code> no se entrega dos veces.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="side"><span class="n">06</span><h3>Contrato de skills</h3></div>
+      <div class="body">
+        <p><b>Problema:</b> un agente que dice ser puro y pide la red o el disco.</p>
+        <p><code>needs</code>/<code>fails</code> declaran lo que una skill necesita y cómo falla. <code>lnd emit-plan</code> lo valida: <code>LND-SKILL-001</code> salta si una skill con <code>puro: true</code> pide write/net/shell/exec.</p>
+        <p class="muted"><b>Es un freno anti-deriva:</b> el escalado de privilegios no puede pasar sin decirlo.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="side"><span class="n">07</span><h3>Servidor con licencia</h3></div>
+      <div class="body">
+        <p><b>Problema:</b> varios equipos, varios namespaces, un solo proceso que hay que poder auditar.</p>
+        <p><code>paquidermus serve --root /srv/pq</code> con MCP por HTTP, ingesta con puerta P0, tokens por alcance (sha256, nunca el token) y límites por licencia (<code>namespaces</code>, <code>tokens</code>).</p>
+        <p class="muted"><b>La licencia es offline</b> (Ed25519, JSON firmado): no hay que llamar a casa para arrancar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparativa">
+    <span class="tag"><b>@seccion</b> comparativa</span>
+    <h2>Qué añade sobre la edición libre</h2>
+    <p class="lead">Marca la casilla para quedarte solo con lo que <b>no</b> trae la edición libre.</p>
+    <div class="dyn" data-dyn="libre-vs-comercial">
+      <div class="dyn-bar">
+        <h3>Libre (Apache-2.0) frente a comercial</h3>
+        <div class="dyn-ctl">
+          <label class="dyn-chk"><input type="checkbox" data-role="solo-extra"> <span>Solo lo que añade la comercial</span></label>
+        </div>
+      </div>
+      <div class="tbl"><table class="dyn-table">
+        <thead><tr>
+          <th data-sort="cap">Capacidad <span class="sarrow"></span></th>
+          <th data-sort="libre">Libre <span class="sarrow"></span></th>
+          <th data-sort="com">Comercial <span class="sarrow"></span></th>
+        </tr></thead>
+        <tbody>
+          <tr data-extra="0"><td>Índice, búsqueda, citas</td><td>sí</td><td>sí</td></tr>
+          <tr data-extra="0"><td>MCP stdio y HTTP</td><td>sí</td><td>sí</td></tr>
+          <tr data-extra="0"><td>Ingesta con puerta P0</td><td>sí</td><td>sí</td></tr>
+          <tr data-extra="0"><td>Validador con trinquete y 16 guías</td><td>sí</td><td>sí</td></tr>
+          <tr data-extra="1"><td>Proyección por rol (UCAN/Cerbos)</td><td>no</td><td><b>sí</b></td></tr>
+          <tr data-extra="1"><td><code>@baul</code> multi-destinatario / HSM</td><td>mono-destinatario</td><td><b>sí</b></td></tr>
+          <tr data-extra="1"><td>Firma institucional Ed25519/HMAC</td><td>no</td><td><b>sí</b></td></tr>
+          <tr data-extra="1"><td>DLP (lacuna) y libro de Memory Defense</td><td>no</td><td><b>sí</b></td></tr>
+          <tr data-extra="1"><td>Deltas auditables y reconciliación</td><td>no</td><td><b>sí</b></td></tr>
+          <tr data-extra="1"><td>Contrato de skills y plan de emisión</td><td>no</td><td><b>sí</b></td></tr>
+          <tr data-extra="1"><td>Servidor con licencia y límites</td><td>servidor sí; licencia no</td><td><b>sí</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" data-role="resumen"></p>
+    </div>
+    <div class="note"><b>Lo que no cambia:</b> el formato <code>.lnd</code> es el mismo y los documentos no se «bloquean». Un <code>.lnd</code> escrito con la comercial se lee con la libre (los bloques que no entiende, como <code>@baul</code>, se muestran redactados).</div>
+  </section>
+
+  <section id="antes-despues">
+    <span class="tag"><b>@seccion</b> antes-despues</span>
+    <h2>Antes y después, con gobernanza</h2>
+    <p class="lead">Lo mismo, pero con los controles que solo tiene la comercial.</p>
+    <div class="ba" data-ba>
+      <div class="ba-head">
+        <div class="ba-tabs" role="tablist" aria-label="Ejemplos antes y después">
+          <button type="button" class="ba-tab" role="tab" data-ba-case="rol" aria-selected="true">Un mismo documento, dos lectores</button>
+          <button type="button" class="ba-tab" role="tab" data-ba-case="firma" aria-selected="false">Probar quién lo firmó</button>
+          <button type="button" class="ba-tab" role="tab" data-ba-case="delta" aria-selected="false">Dos oficinas sin red</button>
+        </div>
+      </div>
+      <div class="ba-panel" data-ba-panel="rol">
+        <div class="ba-grid">
+          <div class="ba-col ba-antes">
+            <span class="ba-lab">Sin proyección por rol</span>
+            <pre><code># el mismo *.lnd para todos
+$ paquidermus query "estrategia del caso"
+  [1] expediente.lnd#d-9@aa12
+      «ofrecer acuerdo antes del juicio;
+       el cliente acepta hasta X»
+  # el pasante acaba de leer la estrategia</code></pre>
+            <ul class="ba-list">
+              <li>La estrategia y el anexo con identidad salen en la búsqueda de cualquiera.</li>
+              <li>No hay forma de decir «este bloque no existe para este rol».</li>
+            </ul>
+          </div>
+          <div class="ba-col ba-despues">
+            <span class="ba-lab">Con <code>lnd project</code></span>
+            <pre><code>$ lnd project --perfil pasante expediente.lnd &gt; /srv/pq/pasante/expediente.lnd
+$ lnd project --perfil socio   expediente.lnd &gt; /srv/pq/socio/expediente.lnd
+# el índice del pasante se construye sobre SU proyección:
+$ paquidermus -C /srv/pq/pasante query "estrategia del caso"
+  0 results · mode keyword
+$ paquidermus -C /srv/pq/socio query "estrategia del caso"
+  [1] expediente.lnd#d-9@aa12  «ofrecer acuerdo…»</code></pre>
+            <ul class="ba-list">
+              <li>Cada lector indexa lo suyo: lo que no entra, no está.</li>
+              <li>Un bloque de estrategia no aparece ni en la búsqueda ni en el contexto del pasante.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="ba-panel" data-ba-panel="firma" hidden>
+        <div class="ba-grid">
+          <div class="ba-col ba-antes">
+            <span class="ba-lab">Sin firma de cabecera</span>
+            <pre><code>$ git log --oneline cierre.lnd
+  a1b2c3 «último retoque»
+$ # ¿quién lo aprobó? ¿cambió un número?
+  No consta. Se compara contra la copia
+  que alguien recuerde tener.</code></pre>
+            <ul class="ba-list">
+              <li>«Yo no cambié ese número». Sin hash firmado no se prueba.</li>
+            </ul>
+          </div>
+          <div class="ba-col ba-despues">
+            <span class="ba-lab">Con <code>lnd sign</code> + <code>verify-header</code></span>
+            <pre><code>$ lnd sign --case exp-2026-041 --commit 9f2c1ab       --ed25519-key firma.pem -w cierre.lnd
+$ lnd verify-header --pub-key public.pem cierre.lnd
+  ok · firma válida · case exp-2026-041 · commit 9f2c1ab
+$ # alguien toca un bloque:
+$ paquidermus integrity verify --pub publicado
+  modified constitucion/trabajo.lnd#cre-valor (line 36)
+  exit=4</code></pre>
+            <ul class="ba-list">
+              <li>Firma verificable sin red, con clave pública.</li>
+              <li>Un bloque tocado sale con su ruta y su línea, y con código de salida para el CI.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="ba-panel" data-ba-panel="delta" hidden>
+        <div class="ba-grid">
+          <div class="ba-col ba-antes">
+            <span class="ba-lab">Sin deltas</span>
+            <pre><code># aduana y origen editaron el mismo envío
+$ diff local.lnd remoto.lnd
+  # 40 bloques, todo distinto
+$ # ¿qué cambio quién y por qué? No consta.
+$ # el que copia último pisa al otro</code></pre>
+            <ul class="ba-list">
+              <li>Sin base común ni autor, se pierde trabajo.</li>
+            </ul>
+          </div>
+          <div class="ba-col ba-despues">
+            <span class="ba-lab">Con <code>lnd delta</code></span>
+            <pre><code>$ lnd delta diff antes.lnd despues.lnd
+  ~ #envio-42 campo eta: 2026-12-20 → 2026-12-22
+    autor: oficina-origen · motivo: retraso naviero
+    hash previo: 3f9a…
+$ lnd delta reconcile base.lnd local.lnd remoto.lnd --out resultado.lnd
+  conservados: 2 · conflicto: 1 (#envio-42 eta)
+  resultado.lnd listo para revisar</code></pre>
+            <ul class="ba-list">
+              <li>Cada cambio con autor, motivo, fecha y hash anterior.</li>
+              <li>Lo que no choca se conserva; lo que choca se marca, no se pisa.</li>
+              <li>Reintentar no duplica la entrega (<code>idempotency_key</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="licencia">
+    <span class="tag"><b>@seccion</b> licencia</span>
+    <h2>Cómo funciona la licencia</h2>
+    <p class="lead">Un JSON firmado con Ed25519 que el servidor comprueba <b>sin conexión</b>. No hay teléfono a casa, no hay servicio de activación.</p>
+    <div class="code"><div class="bar">forma de la licencia</div><pre><code>{
+  "license": {
+    "format": "paquidermus.license/1",
+    "id": "lic-2026-041",
+    "customer": "…",
+    "issued": "2026-12-01",
+    "expires": "2027-12-01",
+    "features": ["server"],
+    "limits": {"namespaces": 4, "tokens": 20}
+  },
+  "signature": "base64…"
+}</code></pre></div>
+    <ul class="steps">
+      <li><h4>Se verifica la firma</h4><p>La clave pública del fabricante va embebida en el binario; la privada nunca entra al repositorio ni a la imagen.</p></li>
+      <li><h4>Se comprueban las claims</h4><p><code>expires</code> y <code>features</code> (<code>server</code>) y los <code>limits</code> (namespaces, tokens). Si algo falla, el servidor no arranca y dice por qué.</p></li>
+      <li><h4>Se puede pasar por tres vías</h4><p><code>--license FILE</code>, <code>PAQUIDERMUS_LICENSE</code> (el JSON) o <code>PAQUIDERMUS_LICENSE_FILE</code>, o <code>ROOT/license.json</code>.</p></li>
+    </ul>
+    <div class="tip"><b>Compromiso:</b> la licencia no envía datos, no caduca el documento y no impide leer tus <code>.lnd</code>. Si caduca, se cae el servidor; el índice y tus documentos siguen siendo tuyos.</div>
+  </section>
+
+  <section id="planes">
+    <span class="tag"><b>@seccion</b> planes</span>
+    <h2>Qué se licencia y cómo</h2>
+    <p class="lead">Dos niveles, sin sorpresas: el motor y el formato son abiertos; lo que se licencia es el servidor y los controles de gobernanza.</p>
+
+    <div class="dyn" data-dyn="planes">
+      <div class="dyn-bar">
+        <h3>Compara los dos niveles</h3>
+        <div class="dyn-ctl">
+          <label class="dyn-ctl-l">Buscar
+            <input type="search" data-role="buscar" placeholder="firma, rbac, server…">
+          </label>
+        </div>
+      </div>
+      <div class="tbl"><table class="dyn-table">
+        <thead><tr>
+          <th data-sort="tema">Tema <span class="sarrow"></span></th>
+          <th data-sort="base">Base · Apache-2.0 <span class="sarrow"></span></th>
+          <th data-sort="serv">Servidor · AGPL-3.0 o comercial <span class="sarrow"></span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Formato <code>.lnd</code> y esquemas</td><td>sí, libre</td><td>el mismo formato</td></tr>
+          <tr><td>CLI y MCP</td><td>sí, libre</td><td>sí, con tokens por alcance</td></tr>
+          <tr><td>Motor del índice</td><td>sí, libre</td><td>sí, multi-namespace</td></tr>
+          <tr><td>Servir por red a terceros</td><td>no aplica</td><td>AGPL-3.0 (publicando tus cambios) o comercial</td></tr>
+          <tr><td>Producto cerrado</td><td>sí</td><td>requiere licencia comercial</td></tr>
+          <tr><td>Licencia de producción fuera de línea</td><td>—</td><td>Ed25519, comprobada sin red</td></tr>
+          <tr><td>Límites por licencia</td><td>—</td><td><code>namespaces</code>, <code>tokens</code></td></tr>
+          <tr><td>Controles de gobernanza</td><td>no</td><td>proyección, firma, DLP, deltas, skills</td></tr>
+          <tr><td>SLA y soporte directo</td><td>—</td><td>sí, con la comercial</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" data-role="resumen"></p>
+    </div>
+
+    <div class="note"><b>No hay lista de precios pública.</b> Las licencias comerciales se emiten caso por caso (cliente, vigencia, límites). Se pide abriendo una Discussion o un Issue en el repositorio o escribiendo al mantenedor por GitHub: <a href="https://github.com/vikingux" rel="noopener">@vikingux</a>. El texto que vale está en <code>COMMERCIAL-LICENSE.md</code>.</div>
+  </section>
+
+  <section id="empezar">
+    <span class="tag"><b>@seccion</b> empezar</span>
+    <h2>Empezar</h2>
+    <ol class="steps">
+      <li><h4>Compilar el motor</h4><div class="code"><div class="bar">Go 1.27</div><pre><code>go build -o paquidermus ./cmd/paquidermus
+go build -o lnd ./cmd/lnd</code></pre></div></li>
+      <li><h4>Indexar y consultar</h4><div class="code"><div class="bar">lo mismo que la edición libre</div><pre><code>paquidermus init .
+paquidermus query "qué bloquea el release" --max 5</code></pre></div></li>
+      <li><h4>Probar un control de gobernanza</h4><div class="code"><div class="bar">proyección y firma</div><pre><code>lnd project --perfil pasante expediente.lnd
+lnd sign --case c1 --commit abc123 --ed25519-key clave.pem -w doc.lnd</code></pre></div></li>
+      <li><h4>Servir con licencia</h4><div class="code"><div class="bar">un proceso, varios namespaces</div><pre><code>paquidermus serve --root /srv/pq --license license.json
+paquidermus serve token new agente --ns coder --access read</code></pre></div></li>
+    </ol>
+    <p class="fin">@fin</p>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="in">
+    <span>Paquidermus · edición comercial. El motor completo en Go.</span>
+    <span>Formato <code>.lnd</code> 1.2 · licencia comercial; la edición libre es Apache-2.0.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem('pq-theme'); } catch(e) {}
+  if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme','dark');
+  }
+})();
+</script>
+<script>
+  /* ---- antes y despues: pestanas ---- */
+  document.querySelectorAll('[data-ba]').forEach(function(ba){
+    var tabs = Array.prototype.slice.call(ba.querySelectorAll('.ba-tab'));
+    var panels = Array.prototype.slice.call(ba.querySelectorAll('.ba-panel'));
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){
+        var c = t.getAttribute('data-ba-case');
+        tabs.forEach(function(x){ x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        panels.forEach(function(pn){ pn.hidden = pn.getAttribute('data-ba-panel') !== c; });
+      });
+    });
+  });
+
+  /* ---- tablas dinamicas: ordenar, filtrar, calcular ---- */
+  function num(s){ return parseFloat(String(s).replace(/[^0-9.-]/g, '')) || 0; }
+  document.querySelectorAll('[data-dyn]').forEach(function(box){
+    var table = box.querySelector('table');
+    if (!table) return;
+    var tbody = table.querySelector('tbody');
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+    var ths = Array.prototype.slice.call(table.querySelectorAll('th[data-sort]'));
+    var sortCol = null, sortDir = 1, sortNum = false;
+
+    function cellTexto(tr, i){ var td = tr.children[i]; return td ? td.textContent.trim() : ''; }
+    function applySort(){
+      if (sortCol === null) return;
+      rows.sort(function(a, b){
+        var x = cellTexto(a, sortCol), y = cellTexto(b, sortCol);
+        if (sortNum) { x = num(x); y = num(y); return (x - y) * sortDir; }
+        return x.localeCompare(y, 'es') * sortDir;
+      });
+      rows.forEach(function(tr){ tbody.appendChild(tr); });
+    }
+    ths.forEach(function(th, idx){
+      var colIndex = Array.prototype.indexOf.call(th.parentNode.children, th);
+      th.addEventListener('click', function(){
+        var numeric = th.classList.contains('num') || th.tagName === 'TH' && th.getAttribute('data-sort') === 'recall';
+        if (sortCol === colIndex) { sortDir = -sortDir; } else { sortCol = colIndex; sortDir = numeric ? -1 : 1; }
+        sortNum = numeric;
+        ths.forEach(function(x){ x.removeAttribute('aria-sort'); });
+        th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+        applySort();
+      });
+    });
+
+    /* columnas opcionales */
+    var chks = Array.prototype.slice.call(box.querySelectorAll('input[data-col]'));
+    chks.forEach(function(chk){
+      chk.addEventListener('change', function(){
+        var col = chk.getAttribute('data-col');
+        box.querySelectorAll('[data-col="' + col + '"]').forEach(function(el){ el.hidden = !chk.checked; });
+      });
+    });
+
+    /* filtro por umbral (columna recall) */
+    var umbral = box.querySelector('input[data-role="umbral"]');
+    var umbralOut = box.querySelector('[data-role="umbral-out"]');
+    var resumen = box.querySelector('[data-role="resumen"]');
+    function aplicarFiltro(){
+      if (!umbral) return;
+      var min = parseFloat(umbral.value) || 0;
+      var vistos = 0;
+      rows.forEach(function(tr){
+        var r = parseFloat(tr.getAttribute('data-rec')) || 0;
+        var ok = r >= min;
+        tr.hidden = !ok;
+        if (ok) vistos++;
+      });
+      if (umbralOut) umbralOut.textContent = min + ' %';
+      if (resumen) resumen.textContent = vistos + ' de ' + rows.length + ' métodos con Recall@5 ≥ ' + min + ' %.';
+    }
+    if (umbral) umbral.addEventListener('input', aplicarFiltro);
+
+    /* buscador de texto */
+    var buscar = box.querySelector('[data-role="buscar"]');
+    if (buscar) buscar.addEventListener('input', function(){
+      var q = buscar.value.trim().toLowerCase();
+      rows.forEach(function(tr){ tr.hidden = q !== '' && tr.textContent.toLowerCase().indexOf(q) === -1; });
+    });
+
+    /* calculadora de coste por k */
+    var kSlider = box.querySelector('input[data-role="k"]');
+    var kOut = box.querySelector('[data-role="k-out"]');
+    function calcCoste(){
+      if (!kSlider) return;
+      var k = parseInt(kSlider.value, 10) || 5;
+      if (kOut) kOut.textContent = k;
+      rows.forEach(function(tr){
+        var bloques = num(tr.getAttribute('data-bloques'));
+        var media = num(tr.getAttribute('data-media'));
+        var chars = bloques ? media * k : 0;
+        var tokens = Math.round(chars / 4);
+        var pct = bloques ? (100 * k / bloques) : 0;
+        var t = tr.querySelector('[data-col="tokens"]'), p = tr.querySelector('[data-col="pct"]');
+        if (t) t.textContent = tokens ? tokens.toLocaleString('es-ES') : '—';
+        if (p) p.textContent = bloques ? pct.toFixed(pct < 10 ? 1 : 0).replace('.', ',') + ' %' : '—';
+      });
+      if (resumen && box.getAttribute('data-dyn') === 'coste-k') {
+        resumen.textContent = 'Con k=' + k + ' y un bloque de sesión, tu agente lee ' +
+          Math.round(13760 * k / 4).toLocaleString('es-ES') + ' tokens de 272 sesiones.';
+      }
+    }
+    if (kSlider) kSlider.addEventListener('input', calcCoste);
+
+    aplicarFiltro();
+    calcCoste();
+  });
+
+
+  /* solo lo que añade la comercial */
+  document.querySelectorAll('input[data-role="solo-extra"]').forEach(function(chk){
+    var box = chk.closest('[data-dyn]');
+    var rows = Array.prototype.slice.call(box.querySelectorAll('tbody tr'));
+    var resumen = box.querySelector('[data-role="resumen"]');
+    function aplicar(){
+      var on = chk.checked, vistos = 0;
+      rows.forEach(function(tr){
+        var ok = !on || tr.getAttribute('data-extra') === '1';
+        tr.hidden = !ok;
+        if (ok) vistos++;
+      });
+      if (resumen) resumen.textContent = on
+        ? vistos + ' de ' + rows.length + ' capacidades son exclusivas de la edición comercial.'
+        : rows.length + ' capacidades en total.';
+    }
+    chk.addEventListener('change', aplicar);
+    aplicar();
+  });
+</script>
+</body>
+</html>
