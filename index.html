@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Memoria de contexto exacto para tu IA. Paquidermus v0.5.1, código abierto: un índice local en archivos .lnd que le dice a tu agente dónde está el dato exacto y con qué cita, para que redacte su propia respuesta. No cambia cómo trabajas con él.">
-<title>Paquidermus v0.5.1 · Memoria de contexto exacto para tu IA</title>
+<meta name="description" content="Memoria de contexto exacto para tu IA. Paquidermus v0.6.0-dev, código abierto: un índice local en archivos .lnd que le dice a tu agente dónde está el dato exacto y con qué cita, para que redacte su propia respuesta. No cambia cómo trabajas con él.">
+<title>Paquidermus v0.6.0-dev · Memoria de contexto exacto para tu IA</title>
 <link rel="canonical" href="https://vikingux.github.io/paquidermus-index/">
 <link rel="icon" href="assets/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -282,7 +282,7 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
   <div class="top-in">
     <a class="brand" href="#inicio" aria-label="Paquidermus, inicio">
       <img src="assets/icon-96.png" width="28" height="28" alt="" decoding="async">
-      Paquidermus <span class="ver">v0.5.1</span>
+      Paquidermus <span class="ver">v0.6.0-dev</span>
     </a>
     <nav aria-label="Secciones">
       <a href="#que-es">Qué es</a>
@@ -291,6 +291,7 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
       <a href="#docker">Docker</a>
       <a href="#caso-de-uso">Caso real</a>
       <a href="#locomo">LoCoMo</a>
+      <a href="#guias">Guías</a>
       <a href="#ias">Guía para IAs</a>
     </nav>
     <button class="iconbtn" id="theme" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
@@ -315,6 +316,7 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
       </li>
       <li><a href="#caso-de-uso">Caso real: Montecristi</a></li>
       <li><a href="#locomo">Medido en LoCoMo</a></li>
+      <li><a href="#guias">Guías por feature</a></li>
       <li><a href="#ias">Guía para IAs</a></li>
       <li><a href="#prompts">Prompts listos</a></li>
     </ol>
@@ -326,11 +328,11 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
     <section class="hero" id="inicio">
       <div class="hero-grid">
         <div>
-          <span class="tag"><b>@producto</b> paquidermus · v0.5.1</span>
+          <span class="tag"><b>@producto</b> paquidermus · v0.6.0-dev</span>
           <h1>Memoria de contexto exacto para <em>tu IA</em>.</h1>
           <p class="lead">Paquidermus indexa tus notas y documentos en LANDDY <code>.lnd</code>, texto plano con bloques, y le dice a tu agente dónde está el dato exacto: archivo, bloque y cita con hash. El agente lee esa fuente y redacta su propia respuesta, como siempre. El índice es un archivo SQLite local que se puede borrar y reconstruir. No hace falta nube.</p>
           <div class="actions">
-            <a class="btn primary" href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1" rel="noopener">Descargar v0.5.1 para Linux</a>
+            <a class="btn primary" href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.6.0-dev" rel="noopener">Descargar v0.6.0-dev para Linux</a>
             <a class="btn" href="#novato">Empezar desde cero</a>
             <a class="btn" href="#docker">Docker v0.5.1</a>
             <a class="btn" href="#prompts">Prompts para agentes</a>
@@ -373,6 +375,7 @@ estado: aceptada
         <div class="fig"><b>1</b><span>binario estático, sin CGO ni servicios externos</span></div>
       </div>
       <p class="fig-note">Medición de la v0.5.1 sobre un corpus sintético. El objetivo del roadmap era 50 ms en MCP y 150 ms en CLI.</p>
+      <p class="fig-note"><b>Versión vigente:</b> el árbol de desarrollo es <b>v0.6.0-dev</b> (fases 2-4 del plan, solape en el digest, RRF exacto, consulta NFD normalizada, puerta P0 en la ingesta). Las tablas de Docker de esta página son de la imagen publicada <code>v0.5.1</code>; los binarios de <code>v0.6.0-dev</code> están en la <a href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.6.0-dev" rel="noopener">página de releases</a>.</p>
     </section>
 
     <!-- QUÉ ES -->
@@ -1147,29 +1150,59 @@ indícalo.</code></pre></div>
       <p class="lead">El benchmark público de memoria de agentes: <a href="https://github.com/snap-research/locomo" rel="noopener">snap-research/locomo</a> (<code>locomo10.json</code>), 10 conversaciones largas, 272 sesiones y 1 982 preguntas con su <code>evidence</code> (sesión y turno exactos). Convertido a <code>.lnd</code> (un bloque por sesión, 0 errores de validador) y medida la <b>recuperación</b>, que es lo que Paquidermus hace.</p>
 
       <div class="figures">
-        <div class="fig"><b>81,8 %</b><span>Recall@5 con <code>--keyword</code> (FTS5/BM25)</span></div>
-        <div class="fig"><b>87,2 %</b><span>Recall@10</span></div>
-        <div class="fig"><b>47 ms</b><span>por consulta, local</span></div>
+        <div class="fig"><b>82,0 %</b><span>Recall@5 por sesión con <code>--keyword</code> (FTS5/BM25)</span></div>
+        <div class="fig"><b>74,7 %</b><span>del <b>turno exacto</b> con ventanas de 4 turnos</span></div>
+        <div class="fig"><b>37 ms</b><span>por consulta, local</span></div>
         <div class="fig"><b>1,8 %</b><span>del corpus leído (5 de 272 bloques)</span></div>
       </div>
 
       <div class="tbl"><table>
-        <thead><tr><th>Método</th><th style="text-align:right">Recall@5</th><th style="text-align:right">Recall@10</th><th style="text-align:right">Latencia</th></tr></thead>
+        <thead><tr><th>Granularidad / método</th><th style="text-align:right">Recall@5</th><th style="text-align:right">Texto que lee el agente</th><th style="text-align:right">Latencia</th></tr></thead>
         <tbody>
-          <tr><td>Azar (5 de 272 sesiones)</td><td style="text-align:right">1,8 %</td><td style="text-align:right">3,7 %</td><td style="text-align:right">—</td></tr>
+          <tr><td>Azar (5 de 272 sesiones)</td><td style="text-align:right">1,8 %</td><td style="text-align:right">—</td><td style="text-align:right">—</td></tr>
           <tr><td>BM25 ingenuo de las palabras de la pregunta</td><td style="text-align:right">79,9 %</td><td style="text-align:right">—</td><td style="text-align:right">—</td></tr>
-          <tr><td><b>Paquidermus <code>--keyword</code> (FTS5/BM25)</b></td><td style="text-align:right"><b>81,8 %</b></td><td style="text-align:right"><b>87,2 %</b></td><td style="text-align:right"><b>47 ms</b></td></tr>
-          <tr><td>Paquidermus híbrido (BM25 + e5-small 384d)</td><td style="text-align:right">79,1 %</td><td style="text-align:right">—</td><td style="text-align:right">91 ms</td></tr>
-          <tr><td>Leer las 272 sesiones enteras</td><td style="text-align:right">100 %</td><td style="text-align:right">100 %</td><td style="text-align:right">—</td></tr>
+          <tr><td>Bloque de <b>turno</b> (5 882 bloques)</td><td style="text-align:right">50,0 %</td><td style="text-align:right">1 104 car.</td><td style="text-align:right">69 ms</td></tr>
+          <tr><td><b>Ventana de 4 turnos, solape 2</b> (2 739 bloques, <b>turno exacto</b>)</td><td style="text-align:right"><b>74,7 %</b></td><td style="text-align:right">3 212 car.</td><td style="text-align:right">28 ms</td></tr>
+          <tr><td><b>Bloque de sesión</b> (272 bloques, <code>--keyword</code>)</td><td style="text-align:right"><b>82,0 %</b></td><td style="text-align:right">13 760 car.</td><td style="text-align:right">37 ms</td></tr>
+          <tr><td>Híbrido (BM25 + e5-small 384d, sesión)</td><td style="text-align:right">79,1 %</td><td style="text-align:right">13 760 car.</td><td style="text-align:right">91 ms</td></tr>
+          <tr><td>Reranker cross-encoder sobre el top-5</td><td style="text-align:right">50,0 %</td><td style="text-align:right">—</td><td style="text-align:right">1 749 ms</td></tr>
         </tbody>
       </table></div>
 
-      <p class="muted"><b>Por categoría (Recall@5):</b> hechos de un turno 43,6 % · tiempo y fechas 81,0 % · inferencia 50,0 % · multi-turno 93,0 % · adversarial 91,9 %.</p>
+      <p class="muted"><b>Por categoría (sesión, Recall@5):</b> hechos de un turno 45,4 % · tiempo y fechas 81,9 % · inferencia 48,9 % · multi-turno 92,9 % · adversarial 91,7 %. <b>Techo:</b> @10 87,2 % · @20 91,2 %.</p>
 
-      <div class="tip"><b>Lo que este número es y lo que no.</b> Paquidermus no responde: se mide si <i>el bloque que hacía falta está en el top-k</i>, no la precisión de una respuesta con un LLM juez, que es lo que publican Mem0 (~92,5 %), Zep (~94,7 %) o agentmemory (89,5 %). No son comparables. El híbrido <b>baja</b> el recall aquí porque un solo vector de 384d por sesión entera la aplasta; es un dato medido, no una promesa. El guion (conversión, runner y línea base) y los resultados están en <code>bench/</code> del repositorio y en <code>RESULTADOS-LOCOMO.lnd</code>.</div>
+      <div class="tip"><b>Lo que este número es y lo que no.</b> Paquidermus no responde: se mide si <i>el bloque que hacía falta está en el top-k</i>, no la precisión de una respuesta con un LLM juez, que es lo que publican Mem0 (~92,5 %), Zep (~94,7 %) o agentmemory (89,5 %). No son comparables. <b>La granularidad manda:</b> un bloque de 20 turnos se difumina, uno de un turno no se encuentra; la ventana de 4 turnos con solape acierta el turno exacto el 74,7 % con 4,3× menos texto que la sesión. <b>El reranker cross-encoder se probó y empeora</b> (70 %→50 % en la misma muestra) a 28-70× más latencia: no se adopta, y está documentado como medida. El híbrido <b>baja</b> aquí porque un vector de 384d por sesión entera la aplasta. Todo el guion (conversión, runners, coste en texto y línea base) está en <code>bench/</code> y en <code>RESULTADOS-LOCOMO.lnd</code>.</div>
     </section>
 
-    <!-- GUÍA PARA IAS -->
+    <!-- GUÍAS POR FEATURE -->
+    <section id="guias">
+      <span class="tag"><b>@seccion</b> guias-feature</span>
+      <h2>Guías por feature <span class="ver-inline">16 guías</span></h2>
+      <p class="lead">El README es la portada. Cada capacidad tiene su propia guía corta y autónoma —qué problema resuelve, el comando mínimo, las claves que importan, dos errores típicos y qué está medido— en <code>docs/guias/</code> del repositorio. Se pueden leer en cualquier orden.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Si vienes a…</th><th>Guía</th></tr></thead>
+        <tbody>
+          <tr><td>instalarlo y hacer la primera consulta</td><td><a href="docs/guias/01-instalacion.md">01 Instalación</a></td></tr>
+          <tr><td>conectar tu agente por MCP</td><td><a href="docs/guias/02-mcp.md">02 MCP</a></td></tr>
+          <tr><td>preguntar bien (query, context, recall)</td><td><a href="docs/guias/03-busqueda.md">03 Búsqueda</a></td></tr>
+          <tr><td>comprobar que una cita no se la inventaron</td><td><a href="docs/guias/04-citas.md">04 Citas verificables</a></td></tr>
+          <tr><td>saber qué cambió desde ayer</td><td><a href="docs/guias/05-cambios.md">05 Cambios y cursores</a></td></tr>
+          <tr><td>entender los 4 carriles y el RRF</td><td><a href="docs/guias/06-recall-4-carriles.md">06 Recall 4 carriles</a></td></tr>
+          <tr><td>ponerlo en un servidor</td><td><a href="docs/guias/07-servidor.md">07 Servidor y namespaces</a></td></tr>
+          <tr><td>soltar ficheros sin envenenar el índice</td><td><a href="docs/guias/08-ingesta.md">08 Ingesta, P0 y digest</a></td></tr>
+          <tr><td>vectores locales, coste y cuándo ayudan</td><td><a href="docs/guias/09-embeddings.md">09 Embeddings</a></td></tr>
+          <tr><td>ver si los números aguantan</td><td><a href="docs/guias/10-medido.md">10 Medido</a></td></tr>
+          <tr><td>redactar secretos antes de indexar</td><td><a href="docs/guias/11-memory-defense.md">11 Memory Defense</a></td></tr>
+          <tr><td>firmas y deltas auditables</td><td><a href="docs/guias/12-integridad.md">12 Integridad</a></td></tr>
+          <tr><td>bloques cifrados y rotar algoritmos</td><td><a href="docs/guias/13-baul.md">13 <code>@baul</code></a></td></tr>
+          <tr><td>trabajo sin red y convergencia</td><td><a href="docs/guias/14-deltas.md">14 Deltas y reconciliación</a></td></tr>
+          <tr><td>escribir en es/en/zh y ampliar el esquema</td><td><a href="docs/guias/15-lenguaje-esquema.md">15 Lenguaje y esquema</a></td></tr>
+          <tr><td>P0/P1/P2, trinquete y CI</td><td><a href="docs/guias/16-validador.md">16 Validador</a></td></tr>
+        </tbody>
+      </table></div>
+      <p class="fin">@@</p>
+    </section>
+
     <section id="ias">
       <span class="tag"><b>@seccion</b> guia-ias</span>
       <h2>Guía para IAs</h2>

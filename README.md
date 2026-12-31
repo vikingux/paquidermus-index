@@ -43,7 +43,22 @@ Sin cuenta, sin servidor, sin claves. El índice es un SQLite que se puede borra
 | ver si aguanta números | [Medido en LoCoMo](#medido-en-locomo-el-benchmark-público-de-memoria-de-agentes) |
 | ver un caso real | [Ejemplo: leyes del Ecuador](#ejemplo-leyes-del-ecuador) |
 | servirlo en tu infraestructura | [Docker](#3-docker) · [guía](https://vikingux.github.io/paquidermus-index/#docker) |
+| una capacidad concreta, paso a paso | **[Guías por feature](docs/guias/README.md)** (16 guías cortas) |
 | la licencia | [Licencias](#licencias) |
+
+### Documentación por feature
+
+El README es la portada. Cada capacidad tiene su propia guía corta y autónoma
+(qué problema resuelve · el comando mínimo · lo que importa · dos errores
+típicos · qué está medido), en **[`docs/guias/`](docs/guias/README.md)**:
+
+| Empieza por | Si buscas |
+|---|---|
+| [01 Instalación](docs/guias/01-instalacion.md) · [02 MCP](docs/guias/02-mcp.md) | ponerlo en marcha |
+| [03 Búsqueda](docs/guias/03-busqueda.md) · [04 Citas](docs/guias/04-citas.md) · [05 Cambios](docs/guias/05-cambios.md) · [06 Recall 4 carriles](docs/guias/06-recall-4-carriles.md) | recuperar con evidencia |
+| [07 Servidor](docs/guias/07-servidor.md) · [08 Ingesta](docs/guias/08-ingesta.md) · [09 Embeddings](docs/guias/09-embeddings.md) · [10 Medido](docs/guias/10-medido.md) | producción y números |
+| [11 Memory Defense](docs/guias/11-memory-defense.md) · [12 Integridad](docs/guias/12-integridad.md) · [13 Baul](docs/guias/13-baul.md) · [14 Deltas](docs/guias/14-deltas.md) | blindaje y gobernanza |
+| [15 Lenguaje y esquema](docs/guias/15-lenguaje-esquema.md) · [16 Validador](docs/guias/16-validador.md) | si escribes código |
 
 ## Qué es
 
