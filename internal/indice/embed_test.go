@@ -6,6 +6,7 @@ import (
 	"errors"
 	"hash/fnv"
 	"math"
+	"math/big"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -268,5 +269,28 @@ func TestErroresEmbeddings(t *testing.T) {
 	c.URL, c.HTTP = no.URL+"/v1", no.Client()
 	if _, err := c.Embeber(context.Background(), []string{"x"}); err == nil || !strings.Contains(err.Error(), "rejected the credentials") {
 		t.Fatalf("401: %v", err)
+	}
+}
+
+// TestRRFExacto: la puntuación RRF es una suma de fracciones y se compara como
+// fracción exacta, no como float64. Con float, dos bloques con los mismos
+// rangos en distinto orden podian salir intercambiados por redondeo; aqui se
+// fija el orden por clave y se comprueba contra la suma racional.
+func TestRRFExacto(t *testing.T) {
+	// a: rango 1 y rango 3 -> 1/61 + 1/63 ; b: rango 3 y rango 1 -> igual.
+	// Con float64 las dos sumas pueden diferir en el ultimo bit; el orden tiene
+	// que ser el del empate por clave (a antes que b) siempre.
+	ks, p := rrfK(60, []string{"a", "x", "b"}, []string{"b", "y", "a"})
+	if p["a"] != p["b"] {
+		t.Fatalf("misma suma racional con distinto float: a=%v b=%v", p["a"], p["b"])
+	}
+	if ks[0] != "a" || ks[1] != "b" {
+		t.Fatalf("empate no roto por clave: %v", ks[:2])
+	}
+	// La suma exacta de 1/61+1/63 no es exactamente representable en float64:
+	// se compara la fracción, no el float.
+	exacto := new(big.Rat).Add(big.NewRat(1, 61), big.NewRat(1, 63))
+	if f, _ := exacto.Float64(); f != p["a"] {
+		t.Fatalf("score float = %v, exacto = %v", p["a"], f)
 	}
 }

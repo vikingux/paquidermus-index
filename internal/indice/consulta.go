@@ -75,6 +75,10 @@ func (w *Workspace) Consulta(f Filtro) ([]Resultado, string, error) {
 }
 
 func ftsQuery(q, op string) string {
+	// La consulta se normaliza ANTES de partir en términos: una marca
+	// combinante suelta (NFD) no es IsLetter y partiría la palabra en dos
+	// («corazo» + «n»), que es peor que no encontrarla.
+	q = sinTildes(q)
 	var terms []string
 	for _, t := range strings.FieldsFunc(q, func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsNumber(r) && r != '_' && r != '-' }) {
 		t = strings.Trim(t, "-")
@@ -559,4 +563,20 @@ func (w *Workspace) ListarArchivos() ([]Archivo, error) {
 		}
 	}
 	return out, nil
+}
+
+// sinTildes: deja el término de búsqueda como lo indexa unicode61
+// (minúsculas, sin marcas combinantes ni diacríticos).
+func sinTildes(s string) string {
+	var b strings.Builder
+	for _, r := range strings.ToLower(s) {
+		if r >= 0x300 && r <= 0x36f { // marca combinante suelta (NFD)
+			continue
+		}
+		if x, ok := sinTilde[r]; ok {
+			r = x
+		}
+		b.WriteRune(r)
+	}
+	return b.String()
 }

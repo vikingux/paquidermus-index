@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math/big"
 	"net/http"
 	"net/url"
 	"os"
@@ -354,19 +355,33 @@ func RRF(listas ...[]string) []string {
 
 // rrfK: keys by descending sum of 1/(k+rank) over the lists (rank from 1), ties by key; and the scores.
 func rrfK(k int, listas ...[]string) ([]string, map[string]float64) {
-	p := map[string]float64{}
+	// Aritmética exacta (plan, patron Koji): la puntuación RRF es una suma de
+	// fracciones 1/(k+rank) y se compara como fracción exacta, no como float64.
+	// Con float dos bloques con los mismos rangos en distinto orden podían
+	// ordenarse por redondeo; el empate se rompe SIEMPRE por clave.
+	rat := map[string]*big.Rat{}
 	for _, l := range listas {
 		for i, c := range l {
-			p[c] += 1.0 / float64(k+i+1)
+			d := big.NewRat(1, int64(k+i+1))
+			if r, ok := rat[c]; ok {
+				r.Add(r, d)
+			} else {
+				rat[c] = d
+			}
 		}
 	}
-	ks := make([]string, 0, len(p))
-	for k := range p {
-		ks = append(ks, k)
+	p := make(map[string]float64, len(rat))
+	for c, r := range rat {
+		f, _ := r.Float64()
+		p[c] = f
+	}
+	ks := make([]string, 0, len(rat))
+	for c := range rat {
+		ks = append(ks, c)
 	}
 	sort.SliceStable(ks, func(i, j int) bool {
-		if p[ks[i]] != p[ks[j]] {
-			return p[ks[i]] > p[ks[j]]
+		if c := rat[ks[i]].Cmp(rat[ks[j]]); c != 0 {
+			return c > 0
 		}
 		return ks[i] < ks[j]
 	})
