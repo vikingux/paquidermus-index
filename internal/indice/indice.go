@@ -28,7 +28,7 @@ import (
 const Dir = ".paquidermus"
 
 // Version del programa.
-var Version = "v0.5.1"
+var Version = "v0.6.0"
 
 // Workspace abierto.
 type Workspace struct {

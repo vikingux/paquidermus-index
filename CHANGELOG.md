@@ -1,13 +1,14 @@
 # Changelog
 
-## v0.6.0-dev (2026-12-31)
+## v0.6.0 (2026-12-31)
 
 ### Fases 2-4 del plan fusionado (blindaje, ingesta, gobernanza) y medición en LoCoMo
 
 - **`@baul` con agilidad criptográfica.** Nuevos campos `perfil_cripto` (`age-x25519-v1` | `age-hybrid-x25519mlkem-v1`), `kid`, `rot_epoch` y `aad_binding`; diagnósticos `LND-BAUL-006` (`kid` sin perfil: no se puede verificar el algoritmo), `LND-BAUL-007` (híbrido sin época de rotación, aviso) y `LND-BAUL-008` (**downgrade**: el perfil dice híbrido y el AAD no lo ata). Test `TestBaulAgilidadCriptografica`.
 - **Puerta P0 en la ingesta.** `p0Gate` en `internal/server/http.go`: un `.lnd` con cualquier diagnóstico de nivel `error` se rechaza con 400 `P0: <archivo> no entra en el índice: …` antes del `rename` a `inbox/`; los avisos no bloquean y los `.md` no pasan por la puerta. Test `TestIngestP0Gate`.
 - **Validador `--estricto-nuevo` con trinquete** (`lnd-format`): `.lnd-baseline` congela la deuda heredada (ruta + sha256); el trinquete solo perdona los avisos de archivos congelados cuyo sha256 no cambió. JSON con `avisos` separado de `errores`.
-- **Medido en LoCoMo** (`bench/`): Recall@5 **81,8 %** con `--keyword` (FTS5/BM25), 87,2 % @10, 47 ms; híbrido 79,1 % (baja: un vector de 384d por sesión entera la aplasta); azar 1,8 %; BM25 ingenuo 79,9 %. 1,8 % del corpus leído. **No** es comparable con la precisión de respuesta con LLM juez (Mem0 ~92,5 %, Zep ~94,7 %, agentmemory 89,5 %): pq no responde, recupera.
+- **Medido en LoCoMo** (`bench/`): Recall@5 por sesión **82,0 %** con `--keyword` (FTS5/BM25), 87,2 % @10 y 91,2 % @20, 37 ms; azar 1,8 %; BM25 ingenuo 79,9 %. **La granularidad manda**: con bloques de turno suelto (5 882 bloques) el turno exacto baja al **50,0 %**; con **ventanas de 4 turnos y solape 2** (2 739 bloques) sube al **74,7 %** leyendo 4,3× menos texto que la sesión entera. **El híbrido con pasajes del tamaño correcto sí gana**: 63,3 % → **71,7 %** en la misma muestra (con bloques de sesión, en cambio, bajaba: 79,1 % vs 82,0 %). **Reranker cross-encoder probado y descartado** (70 % → 50 %, 28-70× más latencia). **No** es comparable con la precisión de respuesta con LLM juez (Mem0 ~92,5 %, Zep ~94,7 %, agentmemory 89,5 %): pq no responde, recupera.
+- **Solape en el digest.** `digest_chunk_solape` (375 por defecto; `-1` lo apaga, `0` = trozo/4): `chunkText` arrastra la cola del trozo al siguiente. `TestChunkTextSolape`.
 
 ## v0.6.0-dev (2026-12-29)
 

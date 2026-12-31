@@ -4,7 +4,7 @@
 #   paquidermus-vec  CGO + mattn/go-sqlite3 + FTS5 + sqlite-vec (necesita gcc)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${VERSION:-v0.5.1}"
+VERSION="${VERSION:-v0.6.0}"
 COMMIT="${COMMIT:-$(git rev-parse --short HEAD 2>/dev/null || echo unknown)}"
 LDF="-s -w -X main.version=$VERSION -X main.commit=$COMMIT"
 # Licensed build: PQ_LICENSE_PUBKEY=<base64 vendor public key> (never the private key).

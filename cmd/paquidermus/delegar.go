@@ -12,7 +12,7 @@ import (
 	"paquidermus/internal/indice"
 )
 
-// Injected with -ldflags "-X main.version=v0.5.1 -X main.commit=abc1234".
+// Injected with -ldflags "-X main.version=v0.6.0 -X main.commit=abc1234".
 var (
 	version = ""
 	commit  = "unknown"
