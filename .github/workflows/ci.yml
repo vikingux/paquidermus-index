@@ -1,0 +1,34 @@
+name: ci
+on: [push, pull_request]
+
+# Un repo publico que recibe PRs debe poder demostrar que el PR no rompe nada
+# sin confiar en quien lo manda: este workflow es la puerta.
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: build
+        run: go build ./...
+      - name: tests
+        run: go test ./internal/lnd/ ./internal/indice/
+
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vikingux/lnd-format
+          path: lnd-format
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: validador de la especificacion (trinquete)
+        run: python3 lnd-format/tools/lnd_check_v12.py --estricto-nuevo $(git ls-files '*.lnd')

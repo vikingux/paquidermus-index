@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private)
+    url: https://github.com/vikingux/paquidermus-index/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue for security.
+  - name: How to contribute
+    url: https://github.com/vikingux/paquidermus-index/blob/main/CONTRIBUTING.md
+    about: Read this before opening a pull request.

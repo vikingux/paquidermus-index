@@ -1,0 +1,7 @@
+# Todo lo que toca el núcleo necesita revisión del mantenedor.
+*                       @vikingux
+internal/lnd/           @vikingux
+internal/server/        @vikingux
+internal/indice/defensa.go  @vikingux
+.github/                @vikingux
+SECURITY.md             @vikingux
