@@ -16,6 +16,11 @@ const uso = `lnd (Apache-2.0, edición individual) — herramienta CLI para docu
 
 Uso:
   lnd validate [--strict|--estricto] [--format text|json] [--hmac-key ARCHIVO] ARCHIVO...
+  lnd validate --estricto-nuevo [--raiz DIR] ARCHIVO...   trinquete: perdona la deuda congelada en .lnd-baseline
+  lnd arbol ARCHIVO...                                    árbol normalizado en JSON (ids canónicos)
+  lnd links CARPETA                                       resuelve @(doc-id#bloque) entre los .lnd
+  lnd keys --lang en|es|zh [-w] ARCHIVO...                reescribe palabras reservadas (o --verificar)
+  lnd baseline --generar|--verificar [--raiz DIR] [--corte FECHA]
   lnd fmt [-w] [--check] [--indices] ARCHIVO...
   lnd baul seal --id ID --handle vault://... --politica "..." --recipient age1... --hmac-key ARCHIVO [--in ARCHIVO]
   lnd baul verify --hmac-key ARCHIVO ARCHIVO.lnd
@@ -40,6 +45,14 @@ func run(argv []string, out, errw io.Writer) int {
 	switch argv[0] {
 	case "validate":
 		return cmdValidate(argv[1:], out, errw)
+	case "arbol":
+		return cmdArbol(argv[1:], out, errw)
+	case "links":
+		return cmdLinks(argv[1:], out, errw)
+	case "keys":
+		return cmdKeys(argv[1:], out, errw)
+	case "baseline":
+		return cmdBaseline(argv[1:], out, errw)
 	case "fmt":
 		return cmdFmt(argv[1:], out, errw)
 	case "baul":
@@ -63,7 +76,8 @@ func readKeyFile(path string) ([]byte, error) {
 }
 
 func cmdValidate(argv []string, out, errw io.Writer) int {
-	strict, asJSON := false, false
+	strict, asJSON, estrictoNuevo := false, false, false
+	raiz := "."
 	var hmacKey []byte
 	var files []string
 	for i := 0; i < len(argv); i++ {
@@ -71,6 +85,15 @@ func cmdValidate(argv []string, out, errw io.Writer) int {
 		switch {
 		case a == "--strict" || a == "--estricto":
 			strict = true
+		case a == "--estricto-nuevo":
+			// trinquete: los avisos de archivos congelados en .lnd-baseline no
+			// cuentan; lo nuevo o tocado sí. Un error nunca se perdona.
+			strict, estrictoNuevo = true, true
+		case a == "--raiz" && i+1 < len(argv):
+			i++
+			raiz = argv[i]
+		case strings.HasPrefix(a, "--raiz="):
+			raiz = strings.TrimPrefix(a, "--raiz=")
 		case a == "--json":
 			asJSON = true
 		case a == "--format" && i+1 < len(argv):
@@ -99,13 +122,26 @@ func cmdValidate(argv []string, out, errw io.Writer) int {
 	}
 	results := make([]lnd.ValidateResult, 0, len(files))
 	totalErrs := 0
+	var base lnd.Baseline
+	if estrictoNuevo {
+		b, err := lnd.LeerBaseline(raiz)
+		if err != nil {
+			// sin baseline legible no hay trinquete: cuenta todo (fail-closed)
+			fmt.Fprintf(errw, "aviso: %s ilegible (%v); el trinquete cuenta todo\n", lnd.NombreBaseline, err)
+		}
+		base = b
+	}
 	for _, f := range files {
 		raw, err := os.ReadFile(f)
 		if err != nil {
 			fmt.Fprintf(errw, "%s: %v\n", f, err)
 			return 2
 		}
-		r := lnd.Validate(string(raw), lnd.ValidateOpts{Strict: strict, HMACKey: hmacKey})
+		opts := lnd.ValidateOpts{Strict: strict, HMACKey: hmacKey}
+		if estrictoNuevo {
+			opts.Congelado = base.Congelado(f, raiz)
+		}
+		r := lnd.Validate(string(raw), opts)
 		r.Archivo = f
 		totalErrs += r.Errores
 		results = append(results, r)
@@ -123,7 +159,7 @@ func cmdValidate(argv []string, out, errw io.Writer) int {
 			for _, d := range r.Diagnosticos {
 				fmt.Fprintf(out, "%s:%d:%d: %s %s %s\n", r.Archivo, d.Linea, d.Columna, d.Nivel, d.Codigo, d.Mensaje)
 			}
-			fmt.Fprintf(out, "%s: %d bloques · %d errores\n", r.Archivo, r.Bloques, r.Errores)
+			fmt.Fprintf(out, "%s: %d bloques · %d errores · %d avisos\n", r.Archivo, r.Bloques, r.Errores, r.Avisos)
 		}
 	}
 	if totalErrs > 0 {

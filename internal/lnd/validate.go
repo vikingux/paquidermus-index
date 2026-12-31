@@ -24,6 +24,10 @@ type ValidateOpts struct {
 	Strict     bool
 	HMACKey    []byte // opcional: verifica header_hmac_sha256 en @baul local
 	SkipSchema bool
+	// Congelado: el archivo está en .lnd-baseline con el mismo sha256 (deuda
+	// heredada). Solo con Strict: sus avisos no cuentan como error; un error
+	// nunca se perdona. Lo rellena el trinquete (--estricto-nuevo).
+	Congelado bool
 }
 
 // ValidateResult resume la validación de un documento .lnd.
@@ -31,6 +35,7 @@ type ValidateResult struct {
 	Archivo      string     `json:"archivo,omitempty"`
 	Bloques      int        `json:"bloques"`
 	Errores      int        `json:"errores"`
+	Avisos       int        `json:"avisos"`
 	Diagnosticos []RichDiag `json:"diagnosticos"`
 }
 
@@ -241,6 +246,9 @@ func Validate(src string, opts ValidateOpts) ValidateResult {
 		if b.Tipo == "baul" || b.Tipo == "vault" {
 			validateBaulBlock(b, opts.HMACKey, add)
 		}
+		if b.Canon == "decision" || b.Tipo == "decision" {
+			validarDecision(b, propLine, add)
+		}
 	}
 
 	done := map[string]bool{}
@@ -284,11 +292,18 @@ func Validate(src string, opts ValidateOpts) ValidateResult {
 	})
 
 	errs := 0
+	avisos := 0
 	for _, d := range res.Diagnosticos {
-		if d.Nivel == "error" || (opts.Strict && (d.Nivel == "aviso" || d.Codigo == "LND-SYN-004")) {
+		if d.Nivel == "aviso" || d.Nivel == "info" {
+			avisos++
+		}
+		// Un error nunca se perdona. Con --estricto, un aviso cuenta como error
+		// salvo que el archivo esté congelado en el baseline (trinquete).
+		if d.Nivel == "error" || (opts.Strict && !opts.Congelado && (d.Nivel == "aviso" || d.Codigo == "LND-SYN-004")) {
 			errs++
 		}
 	}
 	res.Errores = errs
+	res.Avisos = avisos
 	return res
 }

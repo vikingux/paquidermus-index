@@ -296,10 +296,11 @@ tendencia: estable
 @decision d-arquitectura
 pregunta: ¿Qué registro usar primero para distribuir este documento?
 opciones: html-capsula · chat-cards · tui
-criterio: Seguridad y portabilidad | 5 | 4 | 4
+criterio: Seguridad y portabilidad | 5 | 4 | 4 | 4
 elegida: html-capsula
 confianza: 0.90
 estado: decidida
+fecha: 2026-12-31
 actor: Humano
 @@
 
