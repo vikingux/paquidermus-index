@@ -90,6 +90,30 @@ cd ejemplos/montecristi-lean && paquidermus scan
 paquidermus recall "irrenunciabilidad de derechos del trabajador" --max-tokens 700
 ```
 
+## Medido en LoCoMo (el benchmark público de memoria de agentes)
+
+LoCoMo ([snap-research/locomo](https://github.com/snap-research/locomo), `locomo10.json`) trae 10
+conversaciones largas y 1 982 preguntas con su `evidence` (sesión y turno exactos). Convertidas a
+`.lnd` (un bloque por sesión, 272 bloques, 0 errores de validador) y medida la **recuperación**:
+
+| Modo | Recall@5 | Recall@10 | Latencia |
+|---|---|---|---|
+| `--keyword` (FTS5/BM25, sin vectores) | **81,8 %** | 87,2 % | 47 ms |
+| híbrido (BM25 + e5-small 384d) | 79,1 % | — | 91 ms |
+| azar (5 de 272) | 1,8 % | — | — |
+| BM25 ingenuo de las palabras de la pregunta | 79,9 % | — | — |
+
+Lee **5 bloques de 272 (1,8 % del corpus)** por pregunta. El híbrido baja el recall aquí: el bloque
+es una sesión entera y un vector de 384d la aplasta; el BM25 acierta más en las preguntas de un dato
+concreto. Es un dato medido, no una promesa.
+
+**Lo que este número es y lo que no:** Paquidermus no responde, así que se mide *si el bloque que
+hacía falta está en el top-k*, no precisión de respuesta con un LLM juez (que es lo que publican
+Mem0 ~92,5 %, Zep ~94,7 % o agentmemory 89,5 %). No son comparables. El guion de medición
+(`locomo_to_lnd.py`, `locomo_runner.py`, `baseline.py`) y los resultados están en
+[`Paquidermus-Full/bench/`](https://github.com/vikingux/paquidermus-index/tree/main/bench) y en
+`RESULTADOS-LOCOMO.lnd`.
+
 ## Licencias
 
 | Parte | Licencia |

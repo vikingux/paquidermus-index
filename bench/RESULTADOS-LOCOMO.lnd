@@ -1,0 +1,91 @@
+# LoCoMo: resultado reproducible de Paquidermus y comparativa
+Medición sobre el dataset público LoCoMo (snap-research/locomo, `locomo10.json`, 10 conversaciones) hecha con el binario local de Paquidermus. Todo lo medido aquí se puede repetir con los scripts de esta carpeta.
+
+// perfil: lnd-1.2 · claves: es · ámbito: bench/locomo
+
+---
+
+@decision d-que-se-mide
+pregunta: ¿Qué se mide de Paquidermus en LoCoMo para que sea comparable y honesto?
+opciones: Respuesta de texto libre con LLM juez · Recall@k de la sesión citada · Tiempo de consulta
+confianza: 0.95
+estado: decidida
+fecha: 2026-12-31
+elegida: Recall@k de la sesión citada
+reabrir_si: algún competidor publica su Recall@k con el mismo corpus
+@@
+
+@nota n-honestidad
+tipo: guia
+titulo: Qué significa este número y qué no
+certeza: Firmado
+actor: Humano
+
+LoCoMo publica respuestas de texto libre, y lo publicado por Mem0, Zep, agentmemory y compañía es **precisión de la respuesta medida por un LLM juez**. Paquidermus **no responde**: busca y devuelve el bloque con su cita; el agente responde. Medir a Paquidermus en «respuesta exacta» obligaría a ponerle un LLM encima, y entonces el número sería del LLM, no del índice.
+
+Lo que sí es de Paquidermus: **¿el bloque que hacía falta está en el top-k?** El dataset trae `evidence: [D1:3]` = sesión 1, turno 3. El bloque a recuperar es `@nota <conv>-s<sesión>`; el turno citado va dentro. Si ese bloque sale entre los k primeros, el dato estaba a mano.
+
+Es una cota superior de «el dato está»: no mide comprensión, y no es comparable con el 89,5 % de agentmemory ni con el 92,5 % de Mem0 (ellos miden respuesta con LLM; aquí se mide recuperación sin LLM).
+@@
+
+@table t-resultados
+texto: RECALL DE PAQUIDERMUS EN LOCOMO (1982 preguntas con «evidence»)
+
+| Métrica | Valor | Cómo se midió |
+|---|---|---|
+| Exhaustiva | **Recall@5 = 81,8 %** | `--keyword` (BM25/FTS5, sin vectores), 47,3 ms/consulta |
+| Exhaustiva | Recall@10 = 87,2 % | 35,1 ms/consulta |
+| Híbrida (BM25 + vectores, e5-small 384d) | Recall@5 = 79,1 % | 91,3 ms/consulta, 1m53s de embed |
+| Corpus leído en el top-5 | **5 de 272 bloques = 1,8 %** | frente a leer las 272 sesiones (100 % de recall) |
+@@
+
+@table t-por-categoria
+texto: POR CATEGORÍA (Recall@5 exhaustivo)
+
+| Cat | Tipo | n | Recall@5 | Recall@10 |
+|---|---|---|---|---|
+| 1 | hechos de un solo turno | 282 | 43,6 % | 58,9 % |
+| 2 | tiempo y fechas | 321 | 81,0 % | 86,6 % |
+| 3 | inferencia | 92 | 50,0 % | 60,9 % |
+| 4 | multi-turno | 841 | 93,0 % | 95,6 % |
+| 5 | adversarial (sin respuesta) | 446 | 91,9 % | 95,3 % |
+@@
+
+@table t-linea-base
+texto: LÍNEA BASE: CONTRA QUÉ SE COMPARA ESTO
+
+| Método | Recall@5 | Nota |
+|---|---|---|
+| Azar | 1,8 % | 5/272 sesiones |
+| BM25 ingenuo sobre el texto de la sesión (sin índice) | 79,9 % | 2,4 % menos que pq |
+| **Paquidermus (BM25/FTS5 con bloques y campos)** | **81,8 %** | +2,4 % sobre el BM25 ingenuo |
+| Leer las 272 sesiones enteras | 100 % | el coste es 272 bloques, no 5 |
+@@
+
+@nota n-hibrido
+tipo: hallazgo
+titulo: El híbrido baja el recall en LoCoMo (79,1 % vs 81,8 %)
+certeza: Verificado
+actor: Humano
+
+Con e5-small sobre bloques de sesión enteros, el híbrido **empeora** el recall (79,1 % frente a 81,8 %) y duplica la latencia (91 ms frente a 47 ms). La razón probable: el bloque es una sesión de 10 a 40 turnos; un vector único de 384 dimensiones la aplasta y el RRF le da peso frente a un BM25 que acierta más en preguntas de un dato concreto (cat 1, 2). Es un dato, no un fallo a maquillar: en la web no se puede prometer «híbrido mejor» sin decir sobre qué.
+@@
+
+@nota n-metodo
+tipo: guia
+titulo: Cómo se reproduce
+certeza: Firmado
+
+    # 1) corpus a .lnd (282 bloques, 0 errores de validador)
+    python3 bench/locomo_to_lnd.py ~/.cache/locomo/locomo10.json ~/.cache/locomo/locomo10.lnd
+    # 2) índice + (opcional) vectores
+    paquidermus -C ~/.cache/locomo init .
+    paquidermus -C ~/.cache/locomo embed          # solo para el modo híbrido
+    # 3) medir
+    python3 bench/locomo_runner.py ~/.cache/locomo/locomo10.json ~/.cache/locomo --k 5
+    python3 bench/baseline.py ~/.cache/locomo/locomo10.json ~/.cache/locomo/resultado-k5.json
+
+Binario: build local de `developing/paquidermus-core` (commit f7f348f, v0.5.1). Dataset: LoCoMo
+`locomo10.json` (2,8 MB, 10 conversaciones, 1986 preguntas, 1982 con evidence).
+
+@@
