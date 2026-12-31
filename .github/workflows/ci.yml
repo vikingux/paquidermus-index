@@ -27,7 +27,7 @@ jobs:
         with:
           repository: vikingux/lnd-format
           path: lnd-format
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: validador de la especificacion (trinquete)
