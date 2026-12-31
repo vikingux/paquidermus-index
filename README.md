@@ -10,8 +10,40 @@
 
 > **EN:** Paquidermus is exact-context memory for your AI: a source of citable data, not an answer engine. Your agent keeps answering the way it always does; Paquidermus only tells it where the precise information lives, so it can answer with evidence instead of guessing. It is a local index of `.lnd` notes and documents (SQLite FTS5 + optional vectors) with verifiable citations (`resolve` checks block hashes), an `inbox`, Memory Defense, Ed25519 integrity, an MCP server (stdio and HTTP) and a Docker server (`memoria-server`). Open source: Apache-2.0, with `memoria-server` under AGPL-3.0 or a Commercial License. Prebuilt Linux binaries: [v0.5.1](https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1). Interactive guide: <https://vikingux.github.io/paquidermus-index/>.
 
-- **Guía interactiva:** <https://vikingux.github.io/paquidermus-index/>
-- **Binarios v0.5.1 (Linux amd64):** <https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1>
+[![Licencia Apache-2.0](https://img.shields.io/badge/licencia-Apache--2.0-2ed3c6)](LICENSE)
+[![Binarios Linux](https://img.shields.io/badge/binarios-v0.5.1%20linux%20amd64-2ed3c6)](https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1)
+[![Guía](https://img.shields.io/badge/gu%C3%ADa-interactiva-2ed3c6)](https://vikingux.github.io/paquidermus-index/)
+[![MCP](https://img.shields.io/badge/MCP-stdio%20%2B%20HTTP-2ed3c6)](https://github.com/vikingux/paquidermus-index#4-conectar-un-agente-por-mcp)
+
+### Probar en 60 segundos
+
+```bash
+curl -L -o pq.zip https://github.com/vikingux/paquidermus-index/releases/download/v0.5.1/paquidermus-v0.5.1-linux-amd64.zip
+unzip pq.zip && install -m 755 paquidermus/paquidermus paquidermus/paquidermus-vec ~/.local/bin/
+cd ~/mis-notas && paquidermus init && paquidermus context "¿qué decidimos sobre el despliegue?" --budget 2000
+```
+
+Sin cuenta, sin servidor, sin claves. El índice es un SQLite que se puede borrar: `paquidermus scan --fresh` lo reconstruye. Si quieres que tu agente lo use, añade [una línea a su config MCP](#4-conectar-un-agente-por-mcp).
+
+### Por qué esto y no meter todo en el prompt
+
+| | Leer todo el corpus | Buscar en Paquidermus |
+|---|---|---|
+| Contexto que paga el modelo | ~117 000 tokens (132 archivos) | **~640 tokens** (`query` + 2 `get`) |
+| ¿El dato está a mano? | sí, pero diluido | sí, con cita verificable |
+| ¿Se puede comprobar la cita? | no | **sí**: `archivo#bloque@hash`, `resolve` dice `ok`/`stale`/`missing` |
+| ¿Sabe qué cambió desde ayer? | no | `changes --since CURSOR` |
+| ¿Se puede usar sin red? | sí | sí (BM25 en FTS5; vectores opcionales) |
+
+| Si vienes a… | Ve a |
+|---|---|
+| entender qué es en dos minutos | [Qué es](#qué-es) · [Cómo encaja con tu agente](#cómo-encaja-con-tu-agente) |
+| instalarlo | [Inicio rápido](#inicio-rápido) |
+| conectarlo a tu agente | [Conectar un agente por MCP](#4-conectar-un-agente-por-mcp) |
+| ver si aguanta números | [Medido en LoCoMo](#medido-en-locomo-el-benchmark-público-de-memoria-de-agentes) |
+| ver un caso real | [Ejemplo: leyes del Ecuador](#ejemplo-leyes-del-ecuador) |
+| servirlo en tu infraestructura | [Docker](#3-docker) · [guía](https://vikingux.github.io/paquidermus-index/#docker) |
+| la licencia | [Licencias](#licencias) |
 
 ## Qué es
 
@@ -98,7 +130,7 @@ conversaciones largas y 1 982 preguntas con su `evidence` (sesión y turno exact
 
 | Modo | Recall@5 | Recall@10 | Latencia |
 |---|---|---|---|
-| `--keyword` (FTS5/BM25, sin vectores) | **81,8 %** | 87,2 % | 47 ms |
+| `--keyword` (FTS5/BM25, sin vectores) | **82,0 %** | 87,2 % | 37 ms |
 | híbrido (BM25 + e5-small 384d) | 79,1 % | — | 91 ms |
 | azar (5 de 272) | 1,8 % | — | — |
 | BM25 ingenuo de las palabras de la pregunta | 79,9 % | — | — |
@@ -106,6 +138,19 @@ conversaciones largas y 1 982 preguntas con su `evidence` (sesión y turno exact
 Lee **5 bloques de 272 (1,8 % del corpus)** por pregunta. El híbrido baja el recall aquí: el bloque
 es una sesión entera y un vector de 384d la aplasta; el BM25 acierta más en las preguntas de un dato
 concreto. Es un dato medido, no una promesa.
+
+Por categoría (`--keyword`, Recall@5): hechos de un turno 45,4 % · tiempo y fechas 81,9 % ·
+inferencia 48,9 % · multi-turno 92,9 % · adversarial 91,7 %. El Recall@5 subió de 81,8 % a 82,0 %
+al normalizar en NFD las consultas y comparar el RRF con aritmética exacta: 0,2 puntos es ruido en
+1 982 preguntas — la mejora de verdad fue corregir un fallo de precisión (una tilde descompuesta
+partía la palabra y dejaba la búsqueda en OR sin avisar), no el número.
+
+**La granularidad manda, y también se midió.** El mismo índice, con un bloque por turno en vez de
+uno por sesión (5 882 bloques en vez de 272), acierta el turno exacto que cita el dataset en el
+**50,0 %** de las preguntas (y la sesión en el 77,8 %). Con bloques de sesión, la sesión correcta
+está en el top-5 el **82,0 %** de las veces; a `Recall@10` 87,2 % y `@20` 91,2 %. Traducción: un
+bloque de 20 turnos es demasiado texto para no difuminarse, y uno de un turno es demasiado poco
+para encontrarse — el tamaño de bloque es la palanca real.
 
 **Lo que este número es y lo que no:** Paquidermus no responde, así que se mide *si el bloque que
 hacía falta está en el top-k*, no precisión de respuesta con un LLM juez (que es lo que publican
@@ -124,3 +169,13 @@ Mem0 ~92,5 %, Zep ~94,7 % o agentmemory 89,5 %). No son comparables. El guion de
 ¿Quieres usar el servidor en un producto cerrado, como servicio alojado, o con licencias de producción, multi-tenant y SLA? Abre una Discussion o un Issue, o escribe a [@vikingux](https://github.com/vikingux).
 
 Copyright 2026 Kleber Carbo. El ejemplo Montecristi conserva la licencia MIT de su autor (`ejemplos/montecristi-lean/LICENSE-Montecristi.lean.txt`).
+
+## Seguridad y contribuciones
+
+- **Un fallo de seguridad no va en un issue público.** Usa la pestaña **Security** → **Report a
+  vulnerability** (el reporte privado está activado) o escribe a `security@vikingux.dev`. El aviso
+  se publica cuando ya hay arreglo. Detalles y alcance en [`SECURITY.md`](SECURITY.md).
+- `main` está protegida: pull request + 1 aprobación + CI en verde (`validate`, `format`), historial
+  lineal, sin force-push, sin borrar ramas. El CI corre con `contents: read`.
+- Escaneo de secretos y protección de push activos; Dependabot propone actualizaciones por PR con
+  CI. Antes de abrir un PR, lee [`CONTRIBUTING.md`](CONTRIBUTING.md).
