@@ -27,8 +27,12 @@ jobs:
         with:
           repository: vikingux/lnd-format
           path: lnd-format
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-go@v5
         with:
-          python-version: '3.12'
-      - name: validador de la especificacion (trinquete)
-        run: python3 lnd-format/tools/lnd_check_v12.py --estricto-nuevo $(git ls-files '*.lnd')
+          go-version: '1.27'
+      - name: construir el validador (lnd, en Go)
+        run: go build -o /tmp/lnd ./cmd/lnd
+      - name: validador de la especificacion (trinquete, en Go)
+        # mismo validador que lnd-format/tools/lnd_check_v12.py: paridad medida
+        # codigo a codigo sobre el corpus (0 diferencias). Sin Python.
+        run: /tmp/lnd validate --estricto-nuevo --raiz . $(git ls-files '*.lnd')
