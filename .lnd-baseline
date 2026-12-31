@@ -103,10 +103,6 @@
   "ejemplos/montecristi-lean/interpretaciones.lnd": {
    "estricto": 255,
    "sha256": "d64c3f056d136c528c84a2c8494a24f0ea97265acc3aa8bf3a279c7edebd9ef8"
-  },
-  "esquema/packs/logistics.lnd": {
-   "estricto": 2,
-   "sha256": "72ebdff9c3107bcc020ae22fa04239f163ba8f89caa23d175d1e4a86348ce35d"
   }
  },
  "corte": "2026-12-31",

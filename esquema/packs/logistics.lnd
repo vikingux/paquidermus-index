@@ -13,7 +13,7 @@ precedence: 50
 status: experimental
 spec: lnd-1.4-draft
 fields: title, note, status, source, date, rel, assumed
-hash: f3f553f14d843f05d72a4d5cb8b6b80f363c33ec73e53bfad89faa6a7470237a
+hash: fd7aa0edc80838b361340687bb32d3d69e839fe5485158d2260ee3f7727235bb
 @@
 
 ---
@@ -78,7 +78,7 @@ value: rail | ferroviario
 value: multimodal
 @@
 
-@field incoterm
+@field incoterm-valor
 name: incoterm
 closed: first-word
 value: EXW
@@ -184,7 +184,7 @@ relation: contains
 mode: lista
 @@
 
-@field shipment
+@field shipment-id
 name: shipment
 alias: embarque
 relation: shipment
