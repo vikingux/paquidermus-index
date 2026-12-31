@@ -37,6 +37,7 @@ Cuando un agente cita `archivo · @tipo id · h:HASH`, `resolve` comprueba que e
 - **Integridad Ed25519 (`integrity`):** firma el hash de cada archivo y bloque; `verify` detecta cualquier cambio.
 - **MCP por stdio y por HTTP**, con tokens de lectura, escritura y admin por espacio de nombres.
 - **`memoria-server`:** servidor multi-espacio en Docker (imagen distroless de unos 19 MB, sin root).
+- **CLI `lnd` (subconjunto individual Apache-2.0):** `lnd validate --strict --format json`, `lnd fmt`, soporte de extensión `ext:`, `@baul` mono-destinatario (`age`/`rage` + `header_hmac_sha256:`), y `lnd export-html` con CSP hermética (las funciones B2B/Gov —proyección UCAN/Cerbos, `@baul` multi-destinatario/HSM, DLP `lacuna` y firmado Ed25519— viven en `paquidermus-core`).
 
 ## Inicio rápido
 

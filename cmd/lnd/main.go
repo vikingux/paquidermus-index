@@ -20,6 +20,11 @@ Uso:
   lnd baul seal --id ID --handle vault://... --politica "..." --recipient age1... --hmac-key ARCHIVO [--in ARCHIVO]
   lnd baul verify --hmac-key ARCHIVO ARCHIVO.lnd
   lnd export-html [--out ARCHIVO.html] ARCHIVO.lnd
+  lnd render prompt [--catalog ARCHIVO.lnd]
+  lnd render specstream [--format jsonl] ARCHIVO.lnd
+  lnd render chat-cards --platform slack|teams ARCHIVO.lnd
+  lnd render html [--out ARCHIVO.html] ARCHIVO.lnd
+  lnd render init [--title TITULO] [ARCHIVO.lnd]
   lnd help
 `
 
@@ -41,6 +46,8 @@ func run(argv []string, out, errw io.Writer) int {
 		return cmdBaul(argv[1:], out, errw)
 	case "export-html":
 		return cmdExportHTML(argv[1:], out, errw)
+	case "render":
+		return cmdRender(argv[1:], out, errw)
 	default:
 		fmt.Fprintf(errw, "subcomando no disponible en edición individual: %s\n%s", argv[0], uso)
 		return 2
@@ -333,4 +340,112 @@ func cmdExportHTML(argv []string, out, errw io.Writer) int {
 	}
 	fmt.Fprint(out, htmlOut)
 	return 0
+}
+
+func cmdRender(argv []string, out, errw io.Writer) int {
+	if len(argv) == 0 {
+		fmt.Fprintln(errw, "uso: lnd render prompt|specstream|chat-cards|html|init ...")
+		return 2
+	}
+	sub := argv[0]
+	rest := argv[1:]
+	switch sub {
+	case "prompt":
+		catPath := ""
+		for i := 0; i < len(rest); i++ {
+			if (rest[i] == "--catalog" || rest[i] == "--catalogo") && i+1 < len(rest) {
+				i++
+				catPath = rest[i]
+			}
+		}
+		catSrc := ""
+		if catPath != "" {
+			b, err := os.ReadFile(catPath)
+			if err != nil {
+				fmt.Fprintf(errw, "%s: %v\n", catPath, err)
+				return 2
+			}
+			catSrc = string(b)
+		}
+		fmt.Fprint(out, lnd.BuildRenderPrompt(lnd.RenderPromptOptions{CatalogSrc: catSrc}))
+		return 0
+	case "specstream":
+		var file string
+		for i := 0; i < len(rest); i++ {
+			if rest[i] == "--format" && i+1 < len(rest) {
+				i++
+				continue
+			}
+			if !strings.HasPrefix(rest[i], "-") {
+				file = rest[i]
+			}
+		}
+		if file == "" {
+			fmt.Fprintln(errw, "uso: lnd render specstream [--format jsonl] ARCHIVO.lnd")
+			return 2
+		}
+		raw, err := os.ReadFile(file)
+		if err != nil {
+			fmt.Fprintf(errw, "%s: %v\n", file, err)
+			return 2
+		}
+		evs, ok := lnd.BuildSpecStream(string(raw))
+		fmt.Fprint(out, lnd.FormatSpecStreamJSONL(evs))
+		if !ok {
+			return 1
+		}
+		return 0
+	case "chat-cards":
+		platform, file := "slack", ""
+		for i := 0; i < len(rest); i++ {
+			if rest[i] == "--platform" && i+1 < len(rest) {
+				i++
+				platform = rest[i]
+			} else if !strings.HasPrefix(rest[i], "-") {
+				file = rest[i]
+			}
+		}
+		if file == "" {
+			fmt.Fprintln(errw, "uso: lnd render chat-cards --platform slack|teams ARCHIVO.lnd")
+			return 2
+		}
+		raw, err := os.ReadFile(file)
+		if err != nil {
+			fmt.Fprintf(errw, "%s: %v\n", file, err)
+			return 2
+		}
+		js, err := lnd.RenderChatCards(string(raw), platform)
+		if err != nil {
+			fmt.Fprintf(errw, "chat-cards: %v\n", err)
+			return 2
+		}
+		fmt.Fprint(out, js)
+		return 0
+	case "html":
+		return cmdExportHTML(rest, out, errw)
+	case "init":
+		title, target := "", ""
+		for i := 0; i < len(rest); i++ {
+			if rest[i] == "--title" && i+1 < len(rest) {
+				i++
+				title = rest[i]
+			} else if !strings.HasPrefix(rest[i], "-") {
+				target = rest[i]
+			}
+		}
+		tmpl := lnd.RenderInitTemplate(title)
+		if target != "" {
+			if err := os.WriteFile(target, []byte(tmpl), 0o644); err != nil {
+				fmt.Fprintf(errw, "%s: %v\n", target, err)
+				return 1
+			}
+			fmt.Fprintf(out, "creado %s\n", target)
+			return 0
+		}
+		fmt.Fprint(out, tmpl)
+		return 0
+	default:
+		fmt.Fprintf(errw, "subcomando render desconocido: %s\n", sub)
+		return 2
+	}
 }

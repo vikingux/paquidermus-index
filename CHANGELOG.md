@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0-dev (2026-12-29)
+
+### Subconjunto individual `lnd-1.2` y `lnd render` (Apache-2.0 completo)
+
+- **CLI `lnd` individual (`cmd/lnd`, `internal/lnd`).** `validate --strict --format json`, `fmt` con regeneración `// ids:`, extensiones `ext:`, `@baul` mono-destinatario (`age`/`rage`, `cli_tty`, `header_hmac_sha256:`), aviso de deprecación `LND-DEP-001` ante `mcp_token:` en claro, y `export-html` con CSP hermética.
+- **`lnd render` (Apache-2.0).** Subcomandos `prompt`, `specstream --format jsonl`, `chat-cards --platform slack|teams` (redactando siempre cargas `@baul`), `html` y `init`.
+- Las capacidades corporativas (RBAC/UCAN/Cerbos `lnd project`, `@baul` multi-destinatario/HSM, DLP `lacuna` y firmado institucional Ed25519/HMAC) se mantienen en `paquidermus-core`.
+
 ## v0.5.1 (2026-12-11)
 
 ### C5: `.zip` archives and latency at 20,000 files

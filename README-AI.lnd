@@ -26,6 +26,7 @@ item: internal/mcp: MCP core (Session.Handle + Authz); stdio Servir and the HTTP
 item: internal/server: paquidermus serve; config.go (ROOT/server.lnd, @token name/hash/namespaces/access read|write|admin), server.go (namespaces, Process = digest + scan, watcher, background embed), http.go (/mcp/NS, /ingest, /files, /healthz, Origin check)
 item: internal/digest: non-.lnd originals in NS/inbox → NS/digest/PATH.lnd (@fuente + @nota chunks); rules in esquema/digest-tipos.lnd; PDF via pdftotext; idempotent by sha256
 item: cmd/paquidermus/serve.go: serve, serve token new, serve ns new, healthcheck; Dockerfile + docker-compose.example.yml (+ deploy/copyparty) at the repo root
+item: cmd/lnd/main.go + internal/lnd/: Apache-2.0 individual lnd-1.2 suite (`validate`, `fmt`, `baul` single-recipient, `export-html` strict CSP) + `render` (`prompt`, `specstream`, `chat-cards`, `html`, `init`); B2B/Gov RBAC/UCAN, multi-recipient/HSM `@baul`, DLP & Ed25519 signing live in `paquidermus-core`
 item: tools/: build.sh, gen_esquema.py, paridad.py
 @@
 
