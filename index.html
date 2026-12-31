@@ -290,6 +290,7 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
       <a href="#uso">Modo de uso</a>
       <a href="#docker">Docker</a>
       <a href="#caso-de-uso">Caso real</a>
+      <a href="#locomo">LoCoMo</a>
       <a href="#ias">Guía para IAs</a>
     </nav>
     <button class="iconbtn" id="theme" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
@@ -313,6 +314,7 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
         </ol>
       </li>
       <li><a href="#caso-de-uso">Caso real: Montecristi</a></li>
+      <li><a href="#locomo">Medido en LoCoMo</a></li>
       <li><a href="#ias">Guía para IAs</a></li>
       <li><a href="#prompts">Prompts listos</a></li>
     </ol>
@@ -1136,6 +1138,35 @@ Contesta a tu manera habitual y cierra con las fuentes citadas (ruta#id@hash), e
 resolve sobre esas citas y los avisos que viste. Si guardaste algo en agente/ porque te lo pedí,
 indícalo.</code></pre></div>
       <p class="fin">@@</p>
+    </section>
+
+    <!-- LOCOMO -->
+    <section id="locomo">
+      <span class="tag"><b>@seccion</b> medido-locomo</span>
+      <h2>Medido en LoCoMo <span class="ver-inline">31-dic-2026</span></h2>
+      <p class="lead">El benchmark público de memoria de agentes: <a href="https://github.com/snap-research/locomo" rel="noopener">snap-research/locomo</a> (<code>locomo10.json</code>), 10 conversaciones largas, 272 sesiones y 1 982 preguntas con su <code>evidence</code> (sesión y turno exactos). Convertido a <code>.lnd</code> (un bloque por sesión, 0 errores de validador) y medida la <b>recuperación</b>, que es lo que Paquidermus hace.</p>
+
+      <div class="figures">
+        <div class="fig"><b>81,8 %</b><span>Recall@5 con <code>--keyword</code> (FTS5/BM25)</span></div>
+        <div class="fig"><b>87,2 %</b><span>Recall@10</span></div>
+        <div class="fig"><b>47 ms</b><span>por consulta, local</span></div>
+        <div class="fig"><b>1,8 %</b><span>del corpus leído (5 de 272 bloques)</span></div>
+      </div>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Método</th><th style="text-align:right">Recall@5</th><th style="text-align:right">Recall@10</th><th style="text-align:right">Latencia</th></tr></thead>
+        <tbody>
+          <tr><td>Azar (5 de 272 sesiones)</td><td style="text-align:right">1,8 %</td><td style="text-align:right">3,7 %</td><td style="text-align:right">—</td></tr>
+          <tr><td>BM25 ingenuo de las palabras de la pregunta</td><td style="text-align:right">79,9 %</td><td style="text-align:right">—</td><td style="text-align:right">—</td></tr>
+          <tr><td><b>Paquidermus <code>--keyword</code> (FTS5/BM25)</b></td><td style="text-align:right"><b>81,8 %</b></td><td style="text-align:right"><b>87,2 %</b></td><td style="text-align:right"><b>47 ms</b></td></tr>
+          <tr><td>Paquidermus híbrido (BM25 + e5-small 384d)</td><td style="text-align:right">79,1 %</td><td style="text-align:right">—</td><td style="text-align:right">91 ms</td></tr>
+          <tr><td>Leer las 272 sesiones enteras</td><td style="text-align:right">100 %</td><td style="text-align:right">100 %</td><td style="text-align:right">—</td></tr>
+        </tbody>
+      </table></div>
+
+      <p class="muted"><b>Por categoría (Recall@5):</b> hechos de un turno 43,6 % · tiempo y fechas 81,0 % · inferencia 50,0 % · multi-turno 93,0 % · adversarial 91,9 %.</p>
+
+      <div class="tip"><b>Lo que este número es y lo que no.</b> Paquidermus no responde: se mide si <i>el bloque que hacía falta está en el top-k</i>, no la precisión de una respuesta con un LLM juez, que es lo que publican Mem0 (~92,5 %), Zep (~94,7 %) o agentmemory (89,5 %). No son comparables. El híbrido <b>baja</b> el recall aquí porque un solo vector de 384d por sesión entera la aplasta; es un dato medido, no una promesa. El guion (conversión, runner y línea base) y los resultados están en <code>bench/</code> del repositorio y en <code>RESULTADOS-LOCOMO.lnd</code>.</div>
     </section>
 
     <!-- GUÍA PARA IAS -->
