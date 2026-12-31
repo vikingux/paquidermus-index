@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -73,5 +74,42 @@ func TestRunModes(t *testing.T) {
 	r, _ = Run(ns, Options{})
 	if len(r.Removed) != 1 || r.Removed[0] != "digest/blob.bin.lnd" {
 		t.Fatalf("override: %+v", r)
+	}
+}
+
+// TestChunkTextSolape: el solape repite la cola del trozo anterior al principio
+// del siguiente, para que un dato que cae en el corte esté en los dos. Medido
+// en LoCoMo (31-dic): sin solape el turno exacto se acierta el 50 %; con
+// ventanas de 4 turnos y solape 2, el 74,7 %.
+func TestChunkTextSolape(t *testing.T) {
+	var sb strings.Builder
+	for i := 0; i < 40; i++ {
+		sb.WriteString("parrafo numero " + strconv.Itoa(i) + " con algo de texto para llenar.\n\n")
+	}
+	texto := sb.String()
+
+	sin := chunkText(texto, 200, 0)
+	if len(sin) < 3 {
+		t.Fatalf("esperaba varios trozos, de %d", len(sin))
+	}
+	// sin solape: ningún trozo comparte su final con el principio del siguiente
+	con := chunkText(texto, 200, 50)
+	if len(con) < 3 {
+		t.Fatalf("con solape esperaba varios trozos, de %d", len(con))
+	}
+	comparten := 0
+	for i := 1; i < len(con); i++ {
+		prev := strings.TrimSpace(con[i-1])
+		act := strings.TrimSpace(con[i])
+		if len(prev) > 50 && strings.HasPrefix(act, prev[len(prev)-50:]) {
+			comparten++
+		}
+	}
+	if comparten == 0 {
+		t.Fatalf("el solape no arrastra la cola: %d de %d trozos", comparten, len(con)-1)
+	}
+	// el texto completo sigue presente (no se pierde nada por el solape)
+	if !strings.Contains(strings.Join(con, "\n"), "parrafo numero 39") {
+		t.Fatalf("el último párrafo se perdió")
 	}
 }

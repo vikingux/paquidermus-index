@@ -133,7 +133,7 @@ func digerirInterno(e zipread.Entry, r *Rule, o Options) interno {
 	}
 	switch mode {
 	case "text":
-		out.chunks = chunkText(body, o.ChunkChars)
+		out.chunks = chunkText(body, o.ChunkChars, o.ChunkSolape)
 	case "code":
 		out.chunks = chunkCode(body, lang, o.ChunkChars)
 	}

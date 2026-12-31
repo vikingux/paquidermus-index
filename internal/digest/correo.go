@@ -422,7 +422,7 @@ func escribirMensaje(b *strings.Builder, rel, clave, mid string, m mensaje, o Op
 		body = body[:o.MaxBytes]
 		body = strings.ToValidUTF8(body, "")
 	}
-	chunks := chunkText(body, o.ChunkChars)
+	chunks := chunkText(body, o.ChunkChars, o.ChunkSolape)
 	titulo := m.subject
 	if titulo == "" {
 		titulo = "message"

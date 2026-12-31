@@ -58,6 +58,7 @@ type Config struct {
 	Debounce       time.Duration
 	AllowedOrigins []string
 	ChunkChars     int
+	ChunkSolape    int // solape entre trozos del digest (0 = ChunkChars/4; -1 = sin solape)
 	DigestMaxMB    int64
 	EmbedWorkers   int // embedding workers shared by all namespaces (per-endpoint limits still apply)
 	Tokens         []Token
@@ -80,6 +81,7 @@ max_upload_mb: 100
 poll: 60s
 debounce: 500ms
 digest_chunk_chars: 1500
+digest_chunk_solape: 375
 digest_max_mb: 2
 embed_workers: 2
 // allowed_origin: https://app.example.com
@@ -142,6 +144,10 @@ func ParseConfig(src string) (*Config, error) {
 					c.AllowedOrigins = append(c.AllowedOrigins, strings.TrimRight(v, "/"))
 				case "digest_chunk_chars":
 					fmt.Sscan(v, &c.ChunkChars)
+				case "digest_chunk_solape":
+					if _, err := fmt.Sscan(v, &c.ChunkSolape); err != nil {
+						warn("digest_chunk_solape %q must be a number; using 375", v)
+					}
 				case "digest_max_mb":
 					fmt.Sscan(v, &c.DigestMaxMB)
 				case "embed_workers":

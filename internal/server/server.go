@@ -209,7 +209,7 @@ func (s *Server) Process(n *Namespace) (ProcessResult, error) {
 	n.ses.Mu.Lock()
 	var pr ProcessResult
 	var err error
-	pr.Digest, err = digest.Run(n.Dir, digest.Options{ChunkChars: s.Cfg.ChunkChars, MaxBytes: s.Cfg.DigestMaxMB << 20, Cache: n.cache})
+	pr.Digest, err = digest.Run(n.Dir, digest.Options{ChunkChars: s.Cfg.ChunkChars, ChunkSolape: s.Cfg.ChunkSolape, MaxBytes: s.Cfg.DigestMaxMB << 20, Cache: n.cache})
 	if err == nil {
 		pr.Scan, err = n.ses.WS.Scan(".", false)
 	}
