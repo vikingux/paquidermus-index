@@ -1,0 +1,114 @@
+{
+ "archivos": {
+  "ejemplos/montecristi-lean/codigo-trabajo/remuneraciones.lnd": {
+   "estricto": 16,
+   "sha256": "60d17a777ccc80c41214bc69de6f332179f09d2d4a91f035afc74cc3cb2f1754"
+  },
+  "ejemplos/montecristi-lean/codigo-trabajo/terminacion.lnd": {
+   "estricto": 10,
+   "sha256": "b3e15dc6afe85692b846090381ff94eefee344d69c70298a0f732fa8d9f35e65"
+  },
+  "ejemplos/montecristi-lean/constitucion/adultos-mayores.lnd": {
+   "estricto": 7,
+   "sha256": "39785f5f3e3314e46a7ca15ce7187f3a0a720355f71cd83316533d58d0e70955"
+  },
+  "ejemplos/montecristi-lean/constitucion/ambiente.lnd": {
+   "estricto": 33,
+   "sha256": "08f80b04d8cc83cff601afe965016e32e3357b78eb665f722e514c94f585b3ba"
+  },
+  "ejemplos/montecristi-lean/constitucion/asamblea.lnd": {
+   "estricto": 57,
+   "sha256": "078677b5bc37fdea28f37d71f0c45b685b09cb13437b209bf2bdbeceda84e153"
+  },
+  "ejemplos/montecristi-lean/constitucion/atencion-prioritaria.lnd": {
+   "estricto": 14,
+   "sha256": "d4f7dfe30cbc4dd9663ffb67de9a09e5c511b4eebe4bdc91a8130565618b19fd"
+  },
+  "ejemplos/montecristi-lean/constitucion/control-social.lnd": {
+   "estricto": 10,
+   "sha256": "d4724b332c51fad8ac5cca7a8aa5e6ee544662b552ec73823a66c6ca01db5a47"
+  },
+  "ejemplos/montecristi-lean/constitucion/derechos-politicos.lnd": {
+   "estricto": 11,
+   "sha256": "e195fddf6b33e33c178f3402dbe08afe428210eb08fc1a218292c7117e142305"
+  },
+  "ejemplos/montecristi-lean/constitucion/educacion.lnd": {
+   "estricto": 18,
+   "sha256": "d97cc01bf0fc6672637fd9067b50684b778eda37b3e1167fea197cfbaf4d7b2a"
+  },
+  "ejemplos/montecristi-lean/constitucion/elecciones.lnd": {
+   "estricto": 52,
+   "sha256": "47406d4d0bb06261b936b0c92d275d67f33005e6c21516552d4cc1cd957f28e9"
+  },
+  "ejemplos/montecristi-lean/constitucion/empresas-publicas.lnd": {
+   "estricto": 1,
+   "sha256": "96442963b109fd4c9764c36dc1fc542d442f680e71e58601492a17acf34f95e8"
+  },
+  "ejemplos/montecristi-lean/constitucion/estado-excepcion.lnd": {
+   "estricto": 6,
+   "sha256": "688ec62897f1de596ad8ece0b5b7a473702247535e7f4308cc95b70ed9a69e20"
+  },
+  "ejemplos/montecristi-lean/constitucion/finanzas-publicas.lnd": {
+   "estricto": 53,
+   "sha256": "b64688ce93f2725a92ebcc59399ceb151097e76f8549e35d2e175c3a29ec4f1c"
+  },
+  "ejemplos/montecristi-lean/constitucion/funcion-ejecutiva.lnd": {
+   "estricto": 17,
+   "sha256": "9d469845afefd5b8e18091637ea6d1a9ccb4234ae090d49968a3b315702047a7"
+  },
+  "ejemplos/montecristi-lean/constitucion/funcion-judicial.lnd": {
+   "estricto": 61,
+   "sha256": "e1ee07ecdeebf905f31709f81adbd449b17333df63a6af42d5ee596604809675"
+  },
+  "ejemplos/montecristi-lean/constitucion/garantias.lnd": {
+   "estricto": 40,
+   "sha256": "d12082a649e04f8874ef6f91619290ce0c1b9370a78e23af1cea1a59e2650f91"
+  },
+  "ejemplos/montecristi-lean/constitucion/jerarquia.lnd": {
+   "estricto": 13,
+   "sha256": "851f172f15878e9f0cf0216240fa2c89359b09df80b5a3c509f436d2580d8e2f"
+  },
+  "ejemplos/montecristi-lean/constitucion/legislacion.lnd": {
+   "estricto": 19,
+   "sha256": "3e0b0edf76fd34e6f9cdb27997a425520408e3a758d8405a933d771d5376e600"
+  },
+  "ejemplos/montecristi-lean/constitucion/organismos.lnd": {
+   "estricto": 31,
+   "sha256": "b050b35811e8bd18d1f26baf17c946069ca84d606ab62fd5e0ec4813e20d1257"
+  },
+  "ejemplos/montecristi-lean/constitucion/participacion.lnd": {
+   "estricto": 7,
+   "sha256": "eb943b108958c751dc56e02fb7bfd5a22b5e2b51c7a8336abb429c7be5457e31"
+  },
+  "ejemplos/montecristi-lean/constitucion/reformas.lnd": {
+   "estricto": 6,
+   "sha256": "bc9474704daeee76a6111ec4c9a17c3460f2368aea1f4873a761d6a5a0f75df0"
+  },
+  "ejemplos/montecristi-lean/constitucion/seguridad-social.lnd": {
+   "estricto": 26,
+   "sha256": "726533b3789dfc4a0db4463433e6b82977dd100b694c47e760ac9813c0fabbad"
+  },
+  "ejemplos/montecristi-lean/constitucion/servicio-publico.lnd": {
+   "estricto": 9,
+   "sha256": "ac74a354d2c4cb5e217583bb71cbc087497303bd1d7b3b5c84aafd7e3d596d31"
+  },
+  "ejemplos/montecristi-lean/constitucion/territorio.lnd": {
+   "estricto": 20,
+   "sha256": "3ecfe4a228655f4ad4b51dd7faddc0051dff128e46972f07660d79d1246595e9"
+  },
+  "ejemplos/montecristi-lean/constitucion/trabajo.lnd": {
+   "estricto": 12,
+   "sha256": "e663ebeae11b55e2c7dc49b67060a0e361d913437f43a420933be6d210b4f580"
+  },
+  "ejemplos/montecristi-lean/interpretaciones.lnd": {
+   "estricto": 255,
+   "sha256": "d64c3f056d136c528c84a2c8494a24f0ea97265acc3aa8bf3a279c7edebd9ef8"
+  },
+  "esquema/packs/logistics.lnd": {
+   "estricto": 2,
+   "sha256": "72ebdff9c3107bcc020ae22fa04239f163ba8f89caa23d175d1e4a86348ce35d"
+  }
+ },
+ "corte": "2026-12-31",
+ "version": 1
+}

@@ -19,6 +19,7 @@ import (
 
 	"paquidermus/internal/digest"
 	"paquidermus/internal/indice"
+	"paquidermus/internal/lnd"
 	"paquidermus/internal/mcp"
 )
 
@@ -352,12 +353,47 @@ func (s *Server) save(n *Namespace, rel string, body io.Reader, overwrite bool) 
 	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
 		return sf, err
 	}
+	// Puerta P0: un .lnd con errores bloqueantes no entra en el índice. Se
+	// valida el fichero ya escrito en tmp (antes del rename) para no dejar
+	// nunca una versión a medias en inbox/.
+	if err := p0Gate(rel, f.Name()); err != nil {
+		return sf, err
+	}
 	if err := atomicfs.Rename(f.Name(), dst); err != nil {
 		return sf, err
 	}
 	os.Chmod(dst, 0o644)
 	sf.Path = digest.InboxDir + "/" + rel
 	return s.describe(n, sf, dst), nil
+}
+
+// p0Gate aplica la puerta P0 a los .lnd: si el documento tiene errores
+// bloqueantes (nivel "error": bloque sin cerrar, id duplicado, referencia rota,
+// secreto en claro...), la ingesta se rechaza y no llega al índice. Los avisos
+// (nivel "aviso"/"info") no bloquean: esa es la deuda que el trinquete
+// .lnd-baseline maneja en el validador, no aquí.
+func p0Gate(rel, tmpPath string) error {
+	if !strings.EqualFold(path.Ext(rel), ".lnd") {
+		return nil
+	}
+	b, err := os.ReadFile(tmpPath)
+	if err != nil {
+		return err
+	}
+	res := lnd.Validate(string(b), lnd.ValidateOpts{})
+	var malos []string
+	for _, d := range res.Diagnosticos {
+		if d.Nivel == "error" {
+			malos = append(malos, fmt.Sprintf("%s línea %d: %s %s", d.Codigo, d.Linea, d.Codigo, d.Mensaje))
+			if len(malos) >= 5 {
+				break
+			}
+		}
+	}
+	if len(malos) > 0 {
+		return fmt.Errorf("P0: %s no entra en el índice: %s", rel, strings.Join(malos, "; "))
+	}
+	return nil
 }
 
 func (s *Server) describe(n *Namespace, sf SavedFile, p string) SavedFile {

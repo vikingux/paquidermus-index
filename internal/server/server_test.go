@@ -341,3 +341,32 @@ func TestConfigParsing(t *testing.T) {
 		t.Fatalf("warnings: %v", c.Warnings)
 	}
 }
+
+// TestIngestP0Gate: un .lnd con errores P0 (bloque sin cerrar, id duplicado,
+// secreto en claro) no entra en el índice; con solo avisos sí entra.
+func TestIngestP0Gate(t *testing.T) {
+	e := setup(t)
+	w := e.tok["writer-a"]
+	// P0: dos bloques con el mismo id
+	dup := "# Plan\n\n@tarea t1\ntitulo: Una\n@@\n\n@tarea t1\ntitulo: Dos\n@@\n"
+	if c, out := e.put("alpha", "malo.lnd", w, dup); c != 400 || !strings.Contains(out, "P0:") {
+		t.Fatalf("duplicado debe ser rechazado: %d %s", c, out)
+	}
+	if _, err := os.Stat(filepath.Join(e.root, "alpha", "inbox/malo.lnd")); err == nil {
+		t.Fatal("el .lnd rechazado no debe quedar en inbox")
+	}
+	// P0: secreto en claro
+	sec := "# Plan\n\n@secret s1\nvalor: hunter2\n@@\n"
+	if c, out := e.put("alpha", "sec.lnd", w, sec); c != 400 || !strings.Contains(out, "P0:") {
+		t.Fatalf("secreto en claro debe ser rechazado: %d %s", c, out)
+	}
+	// Solo avisos (clave sin registrar + sin cierre): entra
+	ok := "# Plan\n\n@nota n1\ntitulo: Con aviso\nseccion: 1\n@@\n"
+	if c, out := e.put("alpha", "aviso.lnd", w, ok); c != 201 {
+		t.Fatalf("un .lnd solo con avisos debe entrar: %d %s", c, out)
+	}
+	// Un .md sigue entrando aunque su texto parezca .lnd
+	if c, out := e.put("alpha", "libre.md", w, dup); c != 201 {
+		t.Fatalf("un .md no lo toca la puerta P0: %d %s", c, out)
+	}
+}
