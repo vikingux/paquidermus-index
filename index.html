@@ -222,6 +222,42 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
 .hero-grid>*:nth-child(2){animation-delay:.08s}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
+
+/* ---- antes y despues ---- */
+.ba{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);overflow:hidden;margin:18px 0}
+.ba-head{border-bottom:1px solid var(--line);background:var(--paper-2);padding:8px 10px}
+.ba-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.ba-tab{border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 13px;font:inherit;font-size:.86rem;cursor:pointer}
+.ba-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .ba-tab[aria-selected="true"]{color:#0E1A14}
+.ba-panel{padding:16px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ba-col{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--paper)}
+.ba-lab{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.02em;padding:6px 12px;border-bottom:1px solid var(--line)}
+.ba-antes .ba-lab{background:var(--copper-soft);color:var(--copper)}
+.ba-despues .ba-lab{background:var(--accent-soft);color:var(--accent-ink)}
+.ba-q{font-family:var(--serif);font-size:1.02rem;margin:10px 12px 0;color:var(--ink)}
+.ba-col pre{margin:10px 0 0;padding:12px;overflow-x:auto;font-family:var(--mono);font-size:.8rem;line-height:1.55;background:var(--code-bg);color:var(--code-ink)}
+.ba-col pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.ba-list{margin:0;padding:10px 12px 12px 26px;font-size:.88rem;color:var(--ink-2)}
+.ba-list li{margin:.25em 0}
+/* ---- tablas dinamicas ---- */
+.dyn{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);padding:14px 16px;margin:18px 0}
+.dyn-bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 20px;margin-bottom:6px}
+.dyn-bar h3{margin:0;font-size:1.06rem}
+.dyn-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:.86rem;color:var(--muted)}
+.dyn-chk{display:flex;align-items:center;gap:6px;cursor:pointer}
+.dyn-ctl-l{display:flex;align-items:center;gap:8px}
+.dyn-ctl-l input[type="range"]{width:120px;accent-color:var(--accent)}
+.dyn-ctl-l input[type="search"]{font:inherit;font-size:.86rem;padding:5px 9px;border:1px solid var(--line-2);border-radius:4px;background:var(--paper);color:var(--ink)}
+.dyn-ctl-l output{font-family:var(--mono);font-size:.8rem;color:var(--accent-ink)}
+.dyn .tbl{margin:0}
+.dyn-table th{cursor:pointer;user-select:none;white-space:nowrap}
+.dyn-table th .sarrow{font-size:.7rem;opacity:.55}
+.dyn-table th[aria-sort="ascending"] .sarrow::after{content:"▲";opacity:1}
+.dyn-table th[aria-sort="descending"] .sarrow::after{content:"▼";opacity:1}
+.dyn-table td.num,.dyn-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dyn-table tbody tr:hover{background:var(--accent-soft)}
 @media (max-width:960px){
   .wrap{grid-template-columns:1fr;gap:0}
   .toc{display:none}
@@ -231,6 +267,7 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
   .fig:nth-child(n+3){border-top:1px solid var(--line)}
   .feat{grid-template-columns:1fr;gap:8px}
   .cols{grid-template-columns:1fr}
+  .ba-grid{grid-template-columns:1fr}
   .top nav{display:none}
 }
 @media (max-width:700px){
@@ -239,8 +276,8 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
   table.cmp tr{border-bottom:1px solid var(--line);padding:8px 0}
   table.cmp td{border:0;padding:3px 0}
   table.cmp td:first-child{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
-  table.cmp td:nth-child(2)::before{content:"memoria-server:v0.5.1 · ";font-family:var(--mono);font-size:.78rem;color:var(--accent-ink)}
-  table.cmp td:nth-child(3)::before{content:"paquidermus:v0.5.1 · ";font-family:var(--mono);font-size:.78rem;color:var(--accent-ink)}
+  table.cmp td:nth-child(2)::before{content:"memoria-server:v0.6.0 · ";font-family:var(--mono);font-size:.78rem;color:var(--accent-ink)}
+  table.cmp td:nth-child(3)::before{content:"paquidermus:v0.6.0 · ";font-family:var(--mono);font-size:.78rem;color:var(--accent-ink)}
   table.cmp td[colspan]::before{content:none!important}
 }
 @media (max-width:520px){
@@ -290,6 +327,8 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
       <a href="#uso">Modo de uso</a>
       <a href="#docker">Docker</a>
       <a href="#caso-de-uso">Caso real</a>
+      <a href="#antes-despues">Antes y después</a>
+      <a href="#comparar">Compara</a>
       <a href="#locomo">LoCoMo</a>
       <a href="#guias">Guías</a>
       <a href="#ias">Guía para IAs</a>
@@ -306,7 +345,7 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
     <ol>
       <li><a href="#que-es">Qué es</a></li>
       <li><a href="#funciones">Todas las funciones</a></li>
-      <li><a href="#docker">Docker v0.5.1</a></li>
+      <li><a href="#docker">Docker v0.6.0</a></li>
       <li><a href="#uso">Modo de uso</a>
         <ol class="sub" style="list-style:none;padding:0">
           <li><a href="#novato">Novato</a></li>
@@ -315,6 +354,8 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
         </ol>
       </li>
       <li><a href="#caso-de-uso">Caso real: Montecristi</a></li>
+      <li><a href="#antes-despues">Antes y después</a></li>
+      <li><a href="#comparar">Compara tú mismo</a></li>
       <li><a href="#locomo">Medido en LoCoMo</a></li>
       <li><a href="#guias">Guías por feature</a></li>
       <li><a href="#ias">Guía para IAs</a></li>
@@ -334,7 +375,7 @@ table.cmp td:first-child{color:var(--muted);white-space:nowrap}
           <div class="actions">
             <a class="btn primary" href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.6.0" rel="noopener">Descargar v0.6.0 para Linux</a>
             <a class="btn" href="#novato">Empezar desde cero</a>
-            <a class="btn" href="#docker">Docker v0.5.1</a>
+            <a class="btn" href="#docker">Docker v0.6.0</a>
             <a class="btn" href="#prompts">Prompts para agentes</a>
             <a class="btn" href="https://github.com/vikingux/paquidermus-index" rel="noopener">Código abierto en GitHub</a>
           </div>
@@ -465,7 +506,7 @@ estado: aceptada
 
     <!-- FUNCIONES -->
     <section id="funciones">
-      <span class="tag"><b>@seccion</b> funciones · v0.5.1</span>
+      <span class="tag"><b>@seccion</b> funciones · v0.6.0</span>
       <h2>Todas las funciones</h2>
       <p class="lead">Nueve piezas, en el orden en que suelen hacer falta.</p>
 
@@ -566,7 +607,7 @@ estado: aceptada
         <div class="body">
           <p><code>paquidermus mcp</code> sirve MCP por stdio para un cliente local. <code>paquidermus serve</code> levanta un servidor HTTP con varios espacios de nombres, cada uno en su carpeta con su propio índice. Los tokens tienen alcance por espacio y tres niveles: <code>read</code>, <code>write</code> y <code>admin</code>.</p>
           <p>La imagen <code>memoria-server</code> es distroless, de unos 19 MB, sin shell y como usuario sin privilegios. Las compilaciones con licencia exigen una licencia Ed25519 que se comprueba sin red. Incluye búsqueda por palabras y un reordenamiento opcional (<code>rerank: yes</code>) con un modelo local.</p>
-          <p><a href="#docker">Ver la sección Docker v0.5.1</a>: las dos imágenes, <code>docker run</code>, Compose y la licencia.</p>
+          <p><a href="#docker">Ver la sección Docker v0.6.0</a>: las dos imágenes, <code>docker run</code>, Compose y la licencia.</p>
         </div>
       </article>
       <p class="fin">@@</p>
@@ -574,12 +615,12 @@ estado: aceptada
 
     <!-- DOCKER -->
     <section id="docker">
-      <span class="tag"><b>@seccion</b> docker · v0.5.1</span>
-      <h2>Docker <span class="ver-inline">v0.5.1</span></h2>
-      <p class="lead">El servidor de Paquidermus corre en un contenedor con el volumen <code>/data</code> y el puerto <code>8080</code>. Hay dos imágenes, ambas etiquetadas <code>v0.5.1</code>. Los ejemplos de abajo usan esa etiqueta.</p>
+      <span class="tag"><b>@seccion</b> docker · v0.6.0</span>
+      <h2>Docker <span class="ver-inline">v0.6.0</span></h2>
+      <p class="lead">El servidor de Paquidermus corre en un contenedor con el volumen <code>/data</code> y el puerto <code>8080</code>. Hay dos imágenes, ambas etiquetadas <code>v0.6.0</code>. Los ejemplos de abajo usan esa etiqueta.</p>
 
       <div class="tbl"><table class="cmp">
-        <thead><tr><th></th><th><code>memoria-server:v0.5.1</code></th><th><code>paquidermus:v0.5.1</code></th></tr></thead>
+        <thead><tr><th></th><th><code>memoria-server:v0.6.0</code></th><th><code>paquidermus:v0.6.0</code></th></tr></thead>
         <tbody>
           <tr><td>Para qué</td><td>Imagen de servidor para clientes con licencia</td><td>Imagen completa del servidor</td></tr>
           <tr><td>Base</td><td>Distroless <code>static-debian13:nonroot</code>, sin shell</td><td><code>debian:trixie-slim</code> con <code>pdftotext</code></td></tr>
@@ -593,16 +634,16 @@ estado: aceptada
         </tbody>
       </table></div>
 
-      <h3 class="dh">memoria-server v0.5.1</h3>
+      <h3 class="dh">memoria-server v0.6.0</h3>
       <p>Servidor MCP por HTTP con varios espacios de nombres, cada uno en su carpeta de <code>/data</code> y con su propio índice. La licencia se busca, en este orden, en <code>--license ARCHIVO</code>, en la variable <code>PAQUIDERMUS_LICENSE</code> (el JSON), en <code>PAQUIDERMUS_LICENSE_FILE</code> y en <code>/data/license.json</code>. Si falta, está alterada, caducó o no incluye la función <code>server</code>, una compilación con licencia no arranca.</p>
-      <div class="code"><div class="bar"><span>docker run · memoria-server:v0.5.1</span><button class="copy" type="button"></button></div><pre><code>docker run -d --name memoria \
+      <div class="code"><div class="bar"><span>docker run · memoria-server:v0.6.0</span><button class="copy" type="button"></button></div><pre><code>docker run -d --name memoria \
   -p 127.0.0.1:8080:8080 \
   -v memoria-data:/data \
   -v "$PWD/license.json:/run/license.json:ro" \
   -e PAQUIDERMUS_LICENSE_FILE=/run/license.json \
   --read-only --security-opt no-new-privileges:true --cap-drop ALL \
   --restart unless-stopped \
-  memoria-server:v0.5.1
+  memoria-server:v0.6.0
 
 # espacios y tokens (el token se muestra una sola vez)
 docker exec memoria /usr/local/bin/paquidermus serve ns new alpha
@@ -613,9 +654,9 @@ curl -s http://127.0.0.1:8080/healthz
 docker inspect --format '{{.State.Health.Status}}' memoria</code></pre></div>
 
       <p>Con Compose, guarda la licencia en <code>./license/license.json</code>, junto al archivo <code>docker-compose.yml</code>. Esa carpeta nunca va a git.</p>
-      <div class="code"><div class="bar"><span>docker-compose.yml · memoria-server:v0.5.1</span><button class="copy" type="button"></button></div><pre><code>services:
+      <div class="code"><div class="bar"><span>docker-compose.yml · memoria-server:v0.6.0</span><button class="copy" type="button"></button></div><pre><code>services:
   memoria-server:
-    image: memoria-server:v0.5.1
+    image: memoria-server:v0.6.0
     restart: unless-stopped
     environment:
       PAQUIDERMUS_ROOT: /data
@@ -648,19 +689,19 @@ docker compose exec memoria-server /usr/local/bin/paquidermus serve token new ag
 rerank_url: http://rerank:80
 rerank_model: hindsight-ai/hs-rerank-1</code></pre></div>
 
-      <h3 class="dh">Imagen completa paquidermus:v0.5.1</h3>
+      <h3 class="dh">Imagen completa paquidermus:v0.6.0</h3>
       <p>Trae <code>paquidermus-vec</code>, así que puede guardar vectores y buscar por significado si configuras embeddings, y <code>pdftotext</code> para leer PDF en la bandeja.</p>
-      <div class="code"><div class="bar"><span>docker run · paquidermus:v0.5.1</span><button class="copy" type="button"></button></div><pre><code>docker run -d --name pq \
+      <div class="code"><div class="bar"><span>docker run · paquidermus:v0.6.0</span><button class="copy" type="button"></button></div><pre><code>docker run -d --name pq \
   -p 127.0.0.1:8080:8080 \
   -v pq-data:/data \
-  paquidermus:v0.5.1
+  paquidermus:v0.6.0
 
 docker exec pq paquidermus serve ns new alpha
 docker exec pq paquidermus serve token new agent-a --ns alpha --access write
 docker exec pq paquidermus healthcheck --url http://127.0.0.1:8080/healthz &amp;&amp; echo ok</code></pre></div>
-      <div class="code"><div class="bar"><span>docker-compose.yml · paquidermus:v0.5.1</span><button class="copy" type="button"></button></div><pre><code>services:
+      <div class="code"><div class="bar"><span>docker-compose.yml · paquidermus:v0.6.0</span><button class="copy" type="button"></button></div><pre><code>services:
   paquidermus:
-    image: paquidermus:v0.5.1
+    image: paquidermus:v0.6.0
     restart: unless-stopped
     environment:
       PAQUIDERMUS_ROOT: /data
@@ -713,8 +754,8 @@ volumes:
           <ol class="steps">
             <li>
               <h4>Descarga y descomprime</h4>
-              <p>Baja <code>paquidermus-v0.5.1-linux-amd64.zip</code> desde la <a href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1" rel="noopener">página de la versión v0.5.1</a>. Trae dos binarios: <code>paquidermus</code> y <code>paquidermus-vec</code>. Pon los dos juntos en una carpeta de tu PATH.</p>
-              <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>python3 -m zipfile -e paquidermus-v0.5.1-linux-amd64.zip .   # o: unzip paquidermus-v0.5.1-linux-amd64.zip
+              <p>Baja <code>paquidermus-v0.6.0-linux-amd64.zip</code> desde la <a href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.6.0" rel="noopener">página de la versión v0.6.0</a>. Trae dos binarios: <code>paquidermus</code> y <code>paquidermus-vec</code>. Pon los dos juntos en una carpeta de tu PATH.</p>
+              <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>python3 -m zipfile -e paquidermus-v0.6.0-linux-amd64.zip .   # o: unzip paquidermus-v0.6.0-linux-amd64.zip
 mkdir -p ~/.local/bin
 install -m 755 paquidermus/paquidermus paquidermus/paquidermus-vec ~/.local/bin/
 paquidermus --version</code></pre></div>
@@ -870,7 +911,7 @@ paquidermus serve --listen 127.0.0.1:8080</code></pre></div>
 
 { "mcpServers": { "paquidermus": { "url": "https://index.example.com/mcp/alpha",
   "headers": { "Authorization": "Bearer ${PQ_TOKEN}" } } } }</code></pre></div>
-          <p id="docker-avanzado">Para correr el servidor en contenedores, con <code>memoria-server:v0.5.1</code> o la imagen completa <code>paquidermus:v0.5.1</code>, sigue la <a href="#docker">sección Docker v0.5.1</a>. Trae <code>docker run</code>, Compose, tokens, licencia y comprobación de salud.</p>
+          <p id="docker-avanzado">Para correr el servidor en contenedores, con <code>memoria-server:v0.6.0</code> o la imagen completa <code>paquidermus:v0.6.0</code>, sigue la <a href="#docker">sección Docker v0.6.0</a>. Trae <code>docker run</code>, Compose, tokens, licencia y comprobación de salud.</p>
 
           <h4>Packs y citas verificadas</h4>
           <div class="code"><div class="bar"><span>terminal</span><button class="copy" type="button"></button></div><pre><code>paquidermus schema install kit
@@ -897,7 +938,7 @@ paquidermus inbox status --json</code></pre></div>
     <!-- CASO DE USO -->
     <section id="caso-de-uso">
       <span class="tag"><b>@seccion</b> caso-de-uso · Montecristi.lean</span>
-      <h2>Caso real: leyes del Ecuador en Lean <span class="ver-inline">v0.5.1</span></h2>
+      <h2>Caso real: leyes del Ecuador en Lean <span class="ver-inline">medido con v0.5.1</span></h2>
       <p class="lead">Probamos Paquidermus con un corpus jurídico de verdad: <a href="https://github.com/dsanchezp18/leyes-ecuador-lean" rel="noopener">Montecristi.lean</a>, la Constitución del Ecuador y partes del Código del Trabajo formalizadas en Lean 4. Cada artículo es una definición con su texto citado, y cada regla del Código se prueba conforme a la Constitución con un teorema.</p>
       <div class="tip"><b>Proyecto independiente.</b> Montecristi.lean es un proyecto de terceros con licencia MIT; no está afiliado a Paquidermus y se usa aquí solo como ejemplo real. Todo lo de abajo se ejecutó con el binario estático de la v0.5.1. Es una demostración técnica de indexación, no asesoría legal. Las lecturas «I-xx» son decisiones del proyecto, no criterios de ninguna autoridad.</div>
 
@@ -1110,7 +1151,7 @@ ledger: 1 blocks redacted · 0 blocked (not indexed)
 0 results · mode keyword · 9.4ms</code></pre></div>
 <h3 class="dh" id="cu-prompt">Prompt para un agente con un corpus jurídico o formal</h3>
 <p class="meta muted">Para pegar en cualquier asistente con MCP o terminal. Cambia la ruta del workspace.</p>
-<div class="code prompt"><div class="bar"><span>prompt · corpus jurídico o formal</span><button class="copy" type="button"></button></div><pre><code>Tienes Paquidermus v0.5.1 como fuente de consulta sobre un corpus jurídico o formal (artículos,
+<div class="code prompt"><div class="bar"><span>prompt · corpus jurídico o formal</span><button class="copy" type="button"></button></div><pre><code>Tienes Paquidermus v0.6.0 como fuente de consulta sobre un corpus jurídico o formal (artículos,
 teoremas, interpretaciones y remisiones) convertido a .lnd. Te da los textos exactos y dónde están;
 tú redactas la respuesta como lo harías normalmente.
 El workspace está en: /ruta/a/mi-proyecto
@@ -1172,6 +1213,306 @@ indícalo.</code></pre></div>
       <p class="muted"><b>Por categoría (sesión, Recall@5):</b> hechos de un turno 45,4 % · tiempo y fechas 81,9 % · inferencia 48,9 % · multi-turno 92,9 % · adversarial 91,7 %. <b>Techo:</b> @10 87,2 % · @20 91,2 %.</p>
 
       <div class="tip"><b>Lo que este número es y lo que no.</b> Paquidermus no responde: se mide si <i>el bloque que hacía falta está en el top-k</i>, no la precisión de una respuesta con un LLM juez, que es lo que publican Mem0 (~92,5 %), Zep (~94,7 %) o agentmemory (89,5 %). No son comparables. <b>La granularidad manda:</b> un bloque de 20 turnos se difumina, uno de un turno no se encuentra; la ventana de 4 turnos con solape acierta el turno exacto el 74,7 % con 4,3× menos texto que la sesión. <b>El reranker cross-encoder se probó y empeora</b> (70 %→50 % en la misma muestra) a 28-70× más latencia: no se adopta, y está documentado como medida. El híbrido <b>baja</b> aquí porque un vector de 384d por sesión entera la aplasta. Todo el guion (conversión, runners, coste en texto y línea base) está en <code>bench/</code> y en <code>RESULTADOS-LOCOMO.lnd</code>.</div>
+    </section>
+
+    <!-- ANTES Y DESPUÉS -->
+    <section id="antes-despues">
+      <span class="tag"><b>@seccion</b> antes-despues</span>
+      <h2>Antes y después</h2>
+      <p class="lead">Lo mismo que ya haces, con y sin Paquidermus. La izquierda es lo que pasa hoy cuando tu agente responde sobre una carpeta de documentos; la derecha es lo que pasa si consulta el índice primero.</p>
+
+      <div class="ba" data-ba>
+        <div class="ba-head">
+          <div class="ba-tabs" role="tablist" aria-label="Ejemplos antes y después">
+            <button type="button" class="ba-tab" role="tab" data-ba-case="cita" aria-selected="true">Cita inventada</button>
+            <button type="button" class="ba-tab" role="tab" data-ba-case="hueco" aria-selected="false">Dato en un PDF</button>
+            <button type="button" class="ba-tab" role="tab" data-ba-case="cambio" aria-selected="false">Qué cambió ayer</button>
+            <button type="button" class="ba-tab" role="tab" data-ba-case="secreto" aria-selected="false">Un secreto en el repo</button>
+            <button type="button" class="ba-tab" role="tab" data-ba-case="coste" aria-selected="false">Leer 40 archivos</button>
+          </div>
+        </div>
+
+        <div class="ba-panel" data-ba-panel="cita">
+          <div class="ba-grid">
+            <div class="ba-col ba-antes">
+              <span class="ba-lab">Antes · sin Paquidermus</span>
+              <p class="ba-q">«¿Qué decidimos sobre el cifrado del baúl?»</p>
+              <pre><code>&gt; Tú: ¿qué decidimos sobre el cifrado del baúl?
+
+  El equipo decidió usar AES-256-GCM con claves
+  en Vault, según la reunión del 12 de marzo
+  (docs/arquitectura.lnd#d-14).
+
+&gt; Tú: ¿de dónde sale eso?
+  Lo leí en los documentos del proyecto.
+
+&gt; Tú: enséñamelo
+  No encuentro ese bloque. Puede que lo cambiaran.</code></pre>
+              <ul class="ba-list">
+                <li>El bloque <code>d-14</code> no existe: el agente se lo inventó.</li>
+                <li>La decisión real era <b>age X25519</b>, en <code>#d-12</code>.</li>
+                <li>No lo sabes hasta que vas a buscar y no está.</li>
+              </ul>
+            </div>
+            <div class="ba-col ba-despues">
+              <span class="ba-lab">Después · con Paquidermus</span>
+              <pre><code>&gt; paquidermus context "cifrado del baúl" --budget 1200
+
+  [1] docs/arquitectura.lnd#d-12@4f2a91c8
+      @decision d-12 · opciones: age X25519 · AES-GCM
+      elegida: age X25519 · fecha: 2026-11-04
+  [2] docs/arquitectura.lnd#n-07@bb1302e1
+      «@baul usa age; la clave no vive en el repo»
+
+&gt; paquidermus resolve "docs/arquitectura.lnd#d-12@4f2a91c8"
+  ok · bloque vigente · hash coincide</code></pre>
+              <ul class="ba-list">
+                <li>La cita existe y el hash la verifica.</li>
+                <li>La decisión real, con su fecha y su opción elegida.</li>
+                <li>Si el documento cambia, <code>resolve</code> dice <code>stale</code> y da el anchor nuevo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-panel" data-ba-panel="hueco" hidden>
+          <div class="ba-grid">
+            <div class="ba-col ba-antes">
+              <span class="ba-lab">Antes · sin Paquidermus</span>
+              <p class="ba-q">«¿Cuántos días de vacaciones me tocan?»</p>
+              <pre><code>&gt; grep -ri vacacion .   # 40 archivos, 0 resultados
+&gt; El agente abre contrato.docx y no puede leerlo
+&gt; Busca en la wiki vieja: cita una política de 2019
+
+  «Según el manual, 22 días laborables.»
+
+&gt; Tú: ese manual está derogado</code></pre>
+              <ul class="ba-list">
+                <li>El dato está en un <code>.docx</code> y en un PDF de la intranet.</li>
+                <li>Sin índice, el agente cita lo que encontró antes: obsoleto.</li>
+                <li>Cada pregunta cuesta abrir archivos enteros.</li>
+              </ul>
+            </div>
+            <div class="ba-col ba-despues">
+              <span class="ba-lab">Después · con Paquidermus</span>
+              <pre><code>&gt; paquidermus inbox          # convierte docx/pdf a .lnd
+  inbox ok · 3 archivos · digest/rrhh-vacaciones.lnd
+
+&gt; paquidermus query "días de vacaciones" --max 3
+  [1] digest/rrhh-vacaciones.lnd#n-2@c1d4e8a0
+      «15 días laborables hasta 5 años de antigüedad;
+       20 días a partir de 6»
+  [2] digest/rrhh-manual-2019.lnd#n-9@0a9b12
+      estado: derogado · sustituido_por: rrhh-vacaciones</code></pre>
+              <ul class="ba-list">
+                <li>El PDF y el <code>.docx</code> entran al índice sin copiar nada.</li>
+                <li>El documento derogado se ve <b>como derogado</b>, no se hace pasar por vigente.</li>
+                <li>La respuesta sale con su bloque y su hash.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-panel" data-ba-panel="cambio" hidden>
+          <div class="ba-grid">
+            <div class="ba-col ba-antes">
+              <span class="ba-lab">Antes · sin Paquidermus</span>
+              <p class="ba-q">«¿Qué cambió desde ayer en el proyecto?»</p>
+              <pre><code>&gt; git log -30 --oneline   # y a leer diffs
+&gt; El agente resume 12 commits y no ve:
+   - un archivo que se renombró
+   - un bloque que cambió de estado
+   - una decisión que se revirtió
+
+  «Básicamente no cambió nada importante.»</code></pre>
+              <ul class="ba-list">
+                <li>El cambio real no está en git: está en el contenido.</li>
+                <li>Sin cursor, se compara a mano.</li>
+              </ul>
+            </div>
+            <div class="ba-col ba-despues">
+              <span class="ba-lab">Después · con Paquidermus</span>
+              <pre><code>&gt; paquidermus changes --since 2026-12-30 --max 20
+  event 142 added    docs/arquitectura.lnd#d-13
+  event 143 changed  docs/arquitectura.lnd#d-12
+      campo elegida: AES-GCM → age X25519
+  event 144 changed  docs/arquitectura.lnd#d-14
+      estado: abierta → decidida
+  cursor: 1681995
+
+&gt; # la próxima vez: changes --since 1681995</code></pre>
+              <ul class="ba-list">
+                <li>Cambios por bloque y por campo, no por línea de git.</li>
+                <li>El <code>cursor</code> deja la siguiente consulta en incremental.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-panel" data-ba-panel="secreto" hidden>
+          <div class="ba-grid">
+            <div class="ba-col ba-antes">
+              <span class="ba-lab">Antes · sin Paquidermus</span>
+              <pre><code># docs/api.lnd (en el repo, a la vista)
+@nota credenciales
+titulo: Acceso al panel
+El token del panel es ghp_4Xk… y la clave
+de la base postgres://admin:S3cr3t@db:5432/prod
+@@</code></pre>
+              <ul class="ba-list">
+                <li>El secreto está en el archivo y en el índice.</li>
+                <li>Un agente lo copia en la respuesta: <b>ya está filtrado</b>.</li>
+              </ul>
+            </div>
+            <div class="ba-col ba-despues">
+              <span class="ba-lab">Después · con Paquidermus</span>
+              <pre><code># config.lnd
+memory_defense: redact
+
+$ paquidermus scan
+  memory defense: 1 blocks redacted, 0 blocked
+$ paquidermus get credenciales
+  El token del panel es [REDACTED:github_token] y la clave
+  de la base [REDACTED:connection_string]
+$ paquidermus defense
+  redacted docs/api.lnd:8 #credenciales  github_token×1 connection_string×1
+  ledger: 1 redacted · 0 blocked
+$ paquidermus query "ghp_4Xk" --max 3
+  0 results · mode keyword</code></pre>
+              <ul class="ba-list">
+                <li>El valor real no se guarda en el índice: solo la marca.</li>
+                <li>Buscar el secreto ya no lo encuentra.</li>
+                <li>El libro dice qué se redactó, nunca el valor.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-panel" data-ba-panel="coste" hidden>
+          <div class="ba-grid">
+            <div class="ba-col ba-antes">
+              <span class="ba-lab">Antes · sin Paquidermus</span>
+              <pre><code>&gt; Tú: revisa la documentación del proyecto
+&gt; El agente lee 41 archivos, 1,4 MB
+&gt; Se pierde a mitad: contexto lleno
+&gt; Cita lo primero que entró y no lo relevante
+
+  tokens leídos: ~350 000
+  aciertos: pocos, por saturación</code></pre>
+              <ul class="ba-list">
+                <li>Leer todo sale caro y se le olvida el medio.</li>
+              </ul>
+            </div>
+            <div class="ba-col ba-despues">
+              <span class="ba-lab">Después · con Paquidermus</span>
+              <pre><code>&gt; paquidermus context "vacaciones y antigüedad" --budget 2000
+  [1] digest/rrhh-vacaciones.lnd#n-2@c1d4e8a0
+  [2] digest/rrhh-vacaciones.lnd#n-5@7b0c
+  [3] docs/derechos.lnd#nota-14@aa91
+  ~1 900 tokens · 5 bloques de 997
+
+  tokens leídos: ~2 000 (0,6 % del corpus)
+  aciertos: el bloque que hacía falta, con su cita</code></pre>
+              <ul class="ba-list">
+                <li>Mismo resultado, la centésima parte de contexto.</li>
+                <li>Medido en LoCoMo: 1,8 % del corpus leído.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="fin">@@</p>
+    </section>
+
+    <!-- TABLAS DINAMICAS -->
+    <section id="comparar">
+      <span class="tag"><b>@seccion</b> comparar</span>
+      <h2>Compara tú mismo</h2>
+      <p class="lead">Tablas con datos reales de este repositorio. Filtra y ordena: lo que sale es lo que está en <code>bench/RESULTADOS-LOCOMO.lnd</code>, no una cifra de folleto.</p>
+
+      <div class="dyn" data-dyn="granularidad">
+        <div class="dyn-bar">
+          <h3>LoCoMo: qué granularidad gana, y a qué coste</h3>
+          <div class="dyn-ctl">
+            <label class="dyn-chk"><input type="checkbox" data-col="texto"> <span>Ver el texto que lee el agente</span></label>
+            <label class="dyn-ctl-l">Mínimo de recall
+              <input type="range" min="0" max="100" step="5" value="0" data-role="umbral">
+              <output data-role="umbral-out">0 %</output>
+            </label>
+          </div>
+        </div>
+        <div class="tbl"><table class="dyn-table">
+          <thead><tr>
+            <th data-sort="nombre">Método <span class="sarrow"></span></th>
+            <th data-sort="recall" class="num">Recall@5 <span class="sarrow"></span></th>
+            <th data-sort="texto" class="num" data-col="texto" hidden>Texto que lee <span class="sarrow"></span></th>
+            <th data-sort="latencia" class="num">Latencia <span class="sarrow"></span></th>
+          </tr></thead>
+          <tbody>
+            <tr data-rec="1.8" data-txt="0" data-lat="0"><td>Azar (5 de 272 sesiones)</td><td class="num">1,8 %</td><td class="num" data-col="texto" hidden>—</td><td class="num">—</td></tr>
+            <tr data-rec="79.9" data-txt="0" data-lat="0"><td>BM25 ingenuo (sin índice)</td><td class="num">79,9 %</td><td class="num" data-col="texto" hidden>—</td><td class="num">—</td></tr>
+            <tr data-rec="50.0" data-txt="1104" data-lat="69"><td>Bloque de turno (5 882 bloques)</td><td class="num">50,0 %</td><td class="num" data-col="texto" hidden>1 104 car.</td><td class="num">69 ms</td></tr>
+            <tr data-rec="74.7" data-txt="3212" data-lat="28"><td><b>Ventana de 4 turnos, solape 2</b> (turno exacto)</td><td class="num"><b>74,7 %</b></td><td class="num" data-col="texto" hidden>3 212 car.</td><td class="num">28 ms</td></tr>
+            <tr data-rec="82.0" data-txt="13760" data-lat="37"><td><b>Bloque de sesión</b> (<code>--keyword</code>)</td><td class="num"><b>82,0 %</b></td><td class="num" data-col="texto" hidden>13 760 car.</td><td class="num">37 ms</td></tr>
+            <tr data-rec="79.1" data-txt="13760" data-lat="91"><td>Híbrido (BM25 + e5-small 384d)</td><td class="num">79,1 %</td><td class="num" data-col="texto" hidden>13 760 car.</td><td class="num">91 ms</td></tr>
+            <tr data-rec="50.0" data-txt="0" data-lat="1749"><td>Reranker cross-encoder (probado y descartado)</td><td class="num">50,0 %</td><td class="num" data-col="texto" hidden>—</td><td class="num">1 749 ms</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" data-role="resumen"></p>
+      </div>
+
+      <div class="dyn" data-dyn="antes-despues-funciones">
+        <div class="dyn-bar">
+          <h3>Qué cambió de la v0.5.1 a la v0.6.0</h3>
+          <div class="dyn-ctl">
+            <label class="dyn-ctl-l">Filtro
+              <input type="search" data-role="buscar" placeholder="buscar: digest, rrf, nfd…">
+            </label>
+          </div>
+        </div>
+        <div class="tbl"><table class="dyn-table">
+          <thead><tr>
+            <th data-sort="area">Área <span class="sarrow"></span></th>
+            <th data-sort="antes">Antes (v0.5.1) <span class="sarrow"></span></th>
+            <th data-sort="despues">Ahora (v0.6.0) <span class="sarrow"></span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Digest</td><td>Trozo con corte seco.</td><td>Solape de 375 car. (<code>digest_chunk_solape</code>): el dato del corte ya está en el siguiente trozo.</td></tr>
+            <tr><td>Búsqueda</td><td>Comentario rico a medias (aún faltaban casos).</td><td>Comentario rico completo, con ejemplos en los tres anchos.</td></tr>
+            <tr><td>RRF</td><td>Aritmética con redondeo.</td><td><code>big.Rat</code> exacto, empate por clave: reproducible.</td></tr>
+            <tr><td>Consulta</td><td>Texto tal cual.</td><td>Normalizada en NFD: una tilde descompuesta ya no rompe la palabra.</td></tr>
+            <tr><td>Ingesta</td><td>Un <code>.lnd</code> con errores entraba.</td><td>Puerta P0: 400 y no entra. Los avisos no bloquean.</td></tr>
+            <tr><td>Baúl</td><td>Cifrado mono-destinatario.</td><td><code>perfil_cripto</code>, <code>kid</code>, <code>rot_epoch</code>, <code>aad_binding</code>; detecta downgrade (<code>LND-BAUL-008</code>).</td></tr>
+            <tr><td>Deltas</td><td>Cambios sin rastro.</td><td>Delta con autor, motivo, fecha y hash previo; outbox idempotente.</td></tr>
+            <tr><td>Skills</td><td>Sin contrato.</td><td><code>needs</code>/<code>fails</code>, <code>LND-SKILL-001/002</code>: un agente «puro» no puede pedir disco o red.</td></tr>
+            <tr><td>Validador</td><td>Sin trinquete: deuda heredada bloqueaba.</td><td><code>--estricto-nuevo</code> con <code>.lnd-baseline</code>: lo congelado se perdona, lo nuevo no.</td></tr>
+            <tr><td>OCR</td><td>Texto sin confianza.</td><td><code>ocr_confianza</code>, <code>ocr_motor</code>.</td></tr>
+            <tr><td>Binarios</td><td>Release v0.5.1.</td><td>Release <b>v0.6.0</b> con zip + <code>SHA256SUMS</code>.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="dyn" data-dyn="coste-k">
+        <div class="dyn-bar">
+          <h3>Cuánto texto le cuesta a tu agente cada respuesta</h3>
+          <div class="dyn-ctl">
+            <label class="dyn-ctl-l">Bloques en el top-k
+              <input type="range" min="1" max="10" step="1" value="5" data-role="k">
+              <output data-role="k-out">5</output>
+            </label>
+          </div>
+        </div>
+        <div class="tbl"><table class="dyn-table">
+          <thead><tr><th>Granularidad</th><th class="num">Bloques</th><th class="num">Chars/bloque</th><th class="num" data-calc="tokens">Tokens con k=5</th><th class="num" data-calc="pct">% del corpus</th></tr></thead>
+          <tbody>
+            <tr data-bloques="5882" data-media="1104"><td>Turno suelto</td><td class="num" data-col="n">5 882</td><td class="num">1 104</td><td class="num" data-col="tokens">—</td><td class="num" data-col="pct">—</td></tr>
+            <tr data-bloques="2739" data-media="3212"><td>Ventana de 4 turnos, solape 2</td><td class="num" data-col="n">2 739</td><td class="num">3 212</td><td class="num" data-col="tokens">—</td><td class="num" data-col="pct">—</td></tr>
+            <tr data-bloques="272" data-media="13760"><td><b>Sesión</b></td><td class="num" data-col="n">272</td><td class="num">13 760</td><td class="num" data-col="tokens">—</td><td class="num" data-col="pct">—</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" data-role="resumen"></p>
+      </div>
+      <p class="fin">@@</p>
     </section>
 
     <!-- GUÍAS POR FEATURE -->
@@ -1237,22 +1578,35 @@ indícalo.</code></pre></div>
     <section id="prompts">
       <span class="tag"><b>@seccion</b> prompts</span>
       <h2>Prompts listos para copiar</h2>
-      <p class="lead">Cambia <code>/ruta/a/mi-proyecto</code> por la carpeta real del workspace.</p>
+      <p class="lead">Sustituye <code>/ruta/a/mi-proyecto</code> por la carpeta real del workspace. Cada prompt está escrito para que el agente <b>compruebe por sí mismo</b> que Paquidermus funciona antes de usarlo: si algo falta, se para y te lo dice, en vez de improvisar una respuesta.</p>
 
-      <div class="prompt-block">
+      <div class="tbl"><table class="cmp">
+        <thead><tr><th>Si quieres…</th><th>Usa</th></tr></thead>
+        <tbody>
+          <tr><td>empezar de cero en un workspace</td><td><a href="#p-todo">1 · Todo en uno</a></td></tr>
+          <tr><td>que se use todos los días sin repetir</td><td><a href="#p-diario">2 · Sesión diaria</a></td></tr>
+          <tr><td>que no se invente citas</td><td><a href="#p-citas">3 · Verificar citas</a></td></tr>
+          <tr><td>que guarde decisiones sin tocar tus archivos</td><td><a href="#p-captura">4 · Capturar</a></td></tr>
+          <tr><td>conectar MCP</td><td><a href="#p-mcp">5 · Configuración MCP</a></td></tr>
+          <tr><td>la versión de pago (proyección, firma, baúl)</td><td><a href="core.html#empezar">Edición comercial</a></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="prompt-block" id="p-todo">
         <h3>1. Prompt principal, todo en uno</h3>
-        <p class="meta">Para pegar en Cursor, Claude, ChatGPT, un agente local o cualquier asistente que pueda usar MCP o la terminal. Sirve para empezar desde cero.</p>
-        <div class="code prompt"><div class="bar"><span>prompt · todo en uno</span><button class="copy" type="button"></button></div><pre><code>Tienes a tu disposición Paquidermus v0.5.1, un índice local en archivos .lnd.
+        <p class="meta">Para pegar en Cursor, Claude, ChatGPT, un agente local o cualquier asistente que pueda usar MCP o la terminal. Se auto-verifica: si falta algo, se para.</p>
+        <div class="code prompt"><div class="bar"><span>prompt · todo en uno · v0.6.0</span><button class="copy" type="button"></button></div><pre><code>Tienes a tu disposición Paquidermus v0.6.0, un índice local en archivos .lnd.
 Úsalo como fuente de consulta: te entrega datos exactos y te dice dónde están.
 No responde por ti: tú sigues contestándome como siempre.
 El workspace está en: /ruta/a/mi-proyecto
 
-PREPARACIÓN
+PREPARACIÓN (hazlo en este orden y detente si algo falla)
 1. Comprueba la instalación: `paquidermus --version`. Si no existe, dime que descargue
-   paquidermus-v0.5.1-linux-amd64.zip de
-   https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1 y me detengo.
+   paquidermus-v0.6.0-linux-amd64.zip de
+   https://github.com/vikingux/paquidermus-index/releases/tag/v0.6.0 y me detengo.
 2. Si la carpeta no tiene .paquidermus/, ejecuta `paquidermus -C /ruta/a/mi-proyecto init`.
-3. Si tienes herramientas MCP de Paquidermus, úsalas. Si no, usa la terminal con --json.
+3. Cuéntame qué hay antes de que pregunte: `paquidermus -C /ruta/a/mi-proyecto stats`.
+4. Si tienes herramientas MCP de Paquidermus, úsalas. Si no, usa la terminal con --json.
    Configuración MCP por stdio:
    { "mcpServers": { "paquidermus": { "command": "paquidermus",
      "args": ["-C", "/ruta/a/mi-proyecto", "mcp"] } } }
@@ -1265,6 +1619,7 @@ CÓMO CONSULTAR
 - Cada resultado trae un `anchor` del tipo ruta#id@hash. Cítalo cuando uses un bloque.
 - Antes de apoyarte en una cita, verifícala con `resolve`. Si sale stale, usa current_anchor.
 - Guarda el `cursor` de `changes` para saber qué cambió desde la última vez.
+- Si la respuesta no está en el índice, dilo. No rellenes con suposiciones.
 
 REGLAS
 - No uses include_hidden salvo que yo lo pida.
@@ -1284,12 +1639,12 @@ CÓMO RESPONDER
   de rellenar con suposiciones. Si aun así me ayudas con otra cosa, aclara que no sale del índice.
 - Si mi pregunta no tiene que ver con el workspace, no hace falta consultarlo.
 
-Cuando estés listo, dime cuántos archivos y bloques hay (`stats`) y espera mi pregunta.</code></pre></div>
+Cuando estés listo, dime cuántos archivos y bloques hay y espera mi pregunta.</code></pre></div>
       </div>
 
-      <div class="prompt-block">
+      <div class="prompt-block" id="p-diario">
         <h3>2. Prompt corto para cada sesión</h3>
-        <p class="meta">Para añadir a las instrucciones del agente en el día a día.</p>
+        <p class="meta">Para añadir a las instrucciones del agente en el día a día (AGENTS.md, CLAUDE.md, .cursorrules).</p>
         <div class="code prompt"><div class="bar"><span>prompt · sesión diaria</span><button class="copy" type="button"></button></div><pre><code>Cuando mi pregunta dependa de los archivos del workspace, consulta Paquidermus como fuente:
 usa `context` o `recall` con la pregunta y lee con `get` solo los bloques útiles.
 Después responde como siempre, a tu manera, citando cada bloque con su anchor (ruta#id@hash).
@@ -1300,8 +1655,39 @@ No guardes nada en mis .lnd por tu cuenta: si crees que vale la pena anotar una 
 o una tarea, proponme el bloque y espera mi confirmación.</code></pre></div>
       </div>
 
-      <div class="prompt-block">
-        <h3>3. Configuración MCP</h3>
+      <div class="prompt-block" id="p-citas">
+        <h3>3. Prompt anti-alucinación: que no se invente las citas</h3>
+        <p class="meta">El más útil de todos si ya te ha pasado que un agente cita algo que no existe.</p>
+        <div class="code prompt"><div class="bar"><span>prompt · verificar citas</span><button class="copy" type="button"></button></div><pre><code>Antes de responder cualquier cosa que salga del workspace:
+
+1. Busca primero con `context` o `recall`. No respondas de memoria.
+2. Para lo que uses, comprueba la cita con `resolve`:
+     paquidermus -C /ruta/a/mi-proyecto resolve "ruta#id@hash"
+   Si dice stale, el documento cambió: usa el `current_anchor` y vuelve a leer el bloque.
+3. Solo puedes afirmar lo que esté en el bloque que leíste. Si el dato no está, dime
+   «no está en el índice» en vez de reconstruirlo.
+4. Cada dato que me des lleva su anchor. Sin anchor, no es un dato: es tu suposición,
+   y quiero que la marques como tal.
+
+Si no puedes ejecutar `resolve`, dime que no puedes verificar y baja la confianza.</code></pre></div>
+      </div>
+
+      <div class="prompt-block" id="p-captura">
+        <h3>4. Prompt para capturar: que guarde decisiones y tareas</h3>
+        <p class="meta">Para que la memoria crezca sola mientras trabajas, sin que el agente toque tus archivos a escondidas.</p>
+        <div class="code prompt"><div class="bar"><span>prompt · capturar</span><button class="copy" type="button"></button></div><pre><code>Cuando en la conversación salga una decisión, una tarea o un hallazgo que merezca
+durar más que este chat:
+1. Propónmelo en un bloque .lnd, con @decision o @tarea, en el idioma del archivo destino.
+   Pon certeza: Borrador si no lo he confirmado yo.
+2. Espera mi confirmación. No escribas nada hasta que diga que sí.
+3. Cuando confirme, escríbelo en el archivo que yo indique (o en digest/ si es nuevo)
+   y ejecuta `paquidermus scan` para que quede en el índice.
+4. Si dos bloques dicen lo mismo, no lo dupliques: propón editar el existente.
+5. No inventes fuentes ni rellenes campos que no conoces: déjalos fuera.</code></pre></div>
+      </div>
+
+      <div class="prompt-block" id="p-mcp">
+        <h3>5. Configuración MCP</h3>
         <p class="meta">Local por stdio, y por HTTP si usas el servidor.</p>
         <div class="code"><div class="bar"><span>MCP por stdio (JSON)</span><button class="copy" type="button"></button></div><pre><code>{
   "mcpServers": {
@@ -1315,10 +1701,18 @@ o una tarea, proponme el bloque y espera mi confirmación.</code></pre></div>
   "mcpServers": {
     "paquidermus": {
       "url": "https://index.example.com/mcp/alpha",
-      "headers": { "Authorization": "Bearer ${PQ_TOKEN}" }
+      "headers": { "Authorization": "Bearer [redacted]" }
     }
   }
 }</code></pre></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Cliente</th><th>Dónde va</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code</td><td><code>.mcp.json</code> en la raíz del proyecto</td></tr>
+            <tr><td>Cursor</td><td><code>.cursor/mcp.json</code></td></tr>
+            <tr><td>Otros clientes</td><td>la tabla de servidores MCP del asistente</td></tr>
+          </tbody>
+        </table></div>
         <p class="muted">Algunos clientes usan otra clave raíz en vez de <code>mcpServers</code>; el contenido del servidor es el mismo. Por stdio, el token de administración se pasa con la variable <code>PAQUIDERMUS_TOKEN</code>.</p>
       </div>
       <p class="fin">@@</p>
@@ -1329,7 +1723,7 @@ o una tarea, proponme el bloque y espera mi confirmación.</code></pre></div>
 
 <footer>
   <div class="in">
-    <span>Paquidermus v0.5.1 · código abierto en <a href="https://github.com/vikingux/paquidermus-index" rel="noopener">GitHub</a> · <a href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1" rel="noopener">Descargas y notas de la versión</a></span>
+    <span>Paquidermus v0.6.0 · código abierto en <a href="https://github.com/vikingux/paquidermus-index" rel="noopener">GitHub</a> · <a href="https://github.com/vikingux/paquidermus-index/releases/tag/v0.6.0" rel="noopener">Descargas y notas de la versión</a></span>
     <span>Apache-2.0 (especificación <code>.lnd</code>, CLI, MCP y demos) · AGPL-3.0 o Licencia Comercial (<code>memoria-server</code>)</span>
     <span>Linux amd64 · sha256 del zip: <code>8b36879f…3b3b07</code></span>
   </div>
@@ -1403,6 +1797,115 @@ o una tarea, proponme el bloque y espera mi confirmación.</code></pre></div>
         }, 1800);
       });
     });
+  });
+
+
+  /* ---- antes y despues: pestanas ---- */
+  document.querySelectorAll('[data-ba]').forEach(function(ba){
+    var tabs = Array.prototype.slice.call(ba.querySelectorAll('.ba-tab'));
+    var panels = Array.prototype.slice.call(ba.querySelectorAll('.ba-panel'));
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){
+        var c = t.getAttribute('data-ba-case');
+        tabs.forEach(function(x){ x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        panels.forEach(function(pn){ pn.hidden = pn.getAttribute('data-ba-panel') !== c; });
+      });
+    });
+  });
+
+  /* ---- tablas dinamicas: ordenar, filtrar, calcular ---- */
+  function num(s){ return parseFloat(String(s).replace(/[^0-9.-]/g, '')) || 0; }
+  document.querySelectorAll('[data-dyn]').forEach(function(box){
+    var table = box.querySelector('table');
+    if (!table) return;
+    var tbody = table.querySelector('tbody');
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+    var ths = Array.prototype.slice.call(table.querySelectorAll('th[data-sort]'));
+    var sortCol = null, sortDir = 1, sortNum = false;
+
+    function cellTexto(tr, i){ var td = tr.children[i]; return td ? td.textContent.trim() : ''; }
+    function applySort(){
+      if (sortCol === null) return;
+      rows.sort(function(a, b){
+        var x = cellTexto(a, sortCol), y = cellTexto(b, sortCol);
+        if (sortNum) { x = num(x); y = num(y); return (x - y) * sortDir; }
+        return x.localeCompare(y, 'es') * sortDir;
+      });
+      rows.forEach(function(tr){ tbody.appendChild(tr); });
+    }
+    ths.forEach(function(th, idx){
+      var colIndex = Array.prototype.indexOf.call(th.parentNode.children, th);
+      th.addEventListener('click', function(){
+        var numeric = th.classList.contains('num') || th.tagName === 'TH' && th.getAttribute('data-sort') === 'recall';
+        if (sortCol === colIndex) { sortDir = -sortDir; } else { sortCol = colIndex; sortDir = numeric ? -1 : 1; }
+        sortNum = numeric;
+        ths.forEach(function(x){ x.removeAttribute('aria-sort'); });
+        th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+        applySort();
+      });
+    });
+
+    /* columnas opcionales */
+    var chks = Array.prototype.slice.call(box.querySelectorAll('input[data-col]'));
+    chks.forEach(function(chk){
+      chk.addEventListener('change', function(){
+        var col = chk.getAttribute('data-col');
+        box.querySelectorAll('[data-col="' + col + '"]').forEach(function(el){ el.hidden = !chk.checked; });
+      });
+    });
+
+    /* filtro por umbral (columna recall) */
+    var umbral = box.querySelector('input[data-role="umbral"]');
+    var umbralOut = box.querySelector('[data-role="umbral-out"]');
+    var resumen = box.querySelector('[data-role="resumen"]');
+    function aplicarFiltro(){
+      if (!umbral) return;
+      var min = parseFloat(umbral.value) || 0;
+      var vistos = 0;
+      rows.forEach(function(tr){
+        var r = parseFloat(tr.getAttribute('data-rec')) || 0;
+        var ok = r >= min;
+        tr.hidden = !ok;
+        if (ok) vistos++;
+      });
+      if (umbralOut) umbralOut.textContent = min + ' %';
+      if (resumen) resumen.textContent = vistos + ' de ' + rows.length + ' métodos con Recall@5 ≥ ' + min + ' %.';
+    }
+    if (umbral) umbral.addEventListener('input', aplicarFiltro);
+
+    /* buscador de texto */
+    var buscar = box.querySelector('[data-role="buscar"]');
+    if (buscar) buscar.addEventListener('input', function(){
+      var q = buscar.value.trim().toLowerCase();
+      rows.forEach(function(tr){ tr.hidden = q !== '' && tr.textContent.toLowerCase().indexOf(q) === -1; });
+    });
+
+    /* calculadora de coste por k */
+    var kSlider = box.querySelector('input[data-role="k"]');
+    var kOut = box.querySelector('[data-role="k-out"]');
+    function calcCoste(){
+      if (!kSlider) return;
+      var k = parseInt(kSlider.value, 10) || 5;
+      if (kOut) kOut.textContent = k;
+      rows.forEach(function(tr){
+        var bloques = num(tr.getAttribute('data-bloques'));
+        var media = num(tr.getAttribute('data-media'));
+        var chars = bloques ? media * k : 0;
+        var tokens = Math.round(chars / 4);
+        var pct = bloques ? (100 * k / bloques) : 0;
+        var t = tr.querySelector('[data-col="tokens"]'), p = tr.querySelector('[data-col="pct"]');
+        if (t) t.textContent = tokens ? tokens.toLocaleString('es-ES') : '—';
+        if (p) p.textContent = bloques ? pct.toFixed(pct < 10 ? 1 : 0).replace('.', ',') + ' %' : '—';
+      });
+      if (resumen && box.getAttribute('data-dyn') === 'coste-k') {
+        resumen.textContent = 'Con k=' + k + ' y un bloque de sesión, tu agente lee ' +
+          Math.round(13760 * k / 4).toLocaleString('es-ES') + ' tokens de 272 sesiones.';
+      }
+    }
+    if (kSlider) kSlider.addEventListener('input', calcCoste);
+
+    aplicarFiltro();
+    calcCoste();
   });
 
   /* pestañas */
