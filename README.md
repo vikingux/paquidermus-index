@@ -8,17 +8,17 @@
 
 **Paquidermus no es la respuesta: es la fuente.** Le da a tu agente los datos exactos y le dice dónde encontrarlos (archivo, bloque y cita con hash). El agente redacta su propia respuesta, como siempre. Paquidermus no interviene en cómo trabajas con él.
 
-> **EN:** Paquidermus is exact-context memory for your AI: a source of citable data, not an answer engine. Your agent keeps answering the way it always does; Paquidermus only tells it where the precise information lives, so it can answer with evidence instead of guessing. It is a local index of `.lnd` notes and documents (SQLite FTS5 + optional vectors) with verifiable citations (`resolve` checks block hashes), an `inbox`, Memory Defense, Ed25519 integrity, an MCP server (stdio and HTTP) and a Docker server (`memoria-server`). Open source: Apache-2.0, with `memoria-server` under AGPL-3.0 or a Commercial License. Prebuilt Linux binaries: [v0.5.1](https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1). Interactive guide: <https://vikingux.github.io/paquidermus-index/>.
+> **EN:** Paquidermus is exact-context memory for your AI: a source of citable data, not an answer engine. Your agent keeps answering the way it always does; Paquidermus only tells it where the precise information lives, so it can answer with evidence instead of guessing. It is a local index of `.lnd` notes and documents (SQLite FTS5 + optional vectors) with verifiable citations (`resolve` checks block hashes), an `inbox`, Memory Defense, Ed25519 integrity, an MCP server (stdio and HTTP) and a Docker server (`memoria-server`). Open source: Apache-2.0, with `memoria-server` under AGPL-3.0 or a Commercial License. Prebuilt Linux binaries: [v0.6.0](https://github.com/vikingux/paquidermus-index/releases/tag/v0.6.0). Interactive guide: <https://vikingux.github.io/paquidermus-index/>.
 
 [![Licencia Apache-2.0](https://img.shields.io/badge/licencia-Apache--2.0-2ed3c6)](LICENSE)
-[![Binarios Linux](https://img.shields.io/badge/binarios-v0.5.1%20linux%20amd64-2ed3c6)](https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1)
+[![Binarios Linux](https://img.shields.io/badge/binarios-v0.6.0%20linux%20amd64-2ed3c6)](https://github.com/vikingux/paquidermus-index/releases/tag/v0.6.0)
 [![Guía](https://img.shields.io/badge/gu%C3%ADa-interactiva-2ed3c6)](https://vikingux.github.io/paquidermus-index/)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20%2B%20HTTP-2ed3c6)](https://github.com/vikingux/paquidermus-index#4-conectar-un-agente-por-mcp)
 
 ### Probar en 60 segundos
 
 ```bash
-curl -L -o pq.zip https://github.com/vikingux/paquidermus-index/releases/download/v0.5.1/paquidermus-v0.5.1-linux-amd64.zip
+curl -L -o pq.zip https://github.com/vikingux/paquidermus-index/releases/download/v0.6.0/paquidermus-v0.6.0-linux-amd64.zip
 unzip pq.zip && install -m 755 paquidermus/paquidermus paquidermus/paquidermus-vec ~/.local/bin/
 cd ~/mis-notas && paquidermus init && paquidermus context "¿qué decidimos sobre el despliegue?" --budget 2000
 ```
@@ -90,10 +90,10 @@ Cuando un agente cita `archivo · @tipo id · h:HASH`, `resolve` comprueba que e
 
 ### 1. Binarios
 
-Descarga `paquidermus-v0.5.1-linux-amd64.zip` de [Releases](https://github.com/vikingux/paquidermus-index/releases/tag/v0.5.1) (trae `paquidermus` y `paquidermus-vec`):
+Descarga `paquidermus-v0.6.0-linux-amd64.zip` de [Releases](https://github.com/vikingux/paquidermus-index/releases/tag/v0.6.0) (trae `paquidermus` y `paquidermus-vec`):
 
 ```bash
-unzip paquidermus-v0.5.1-linux-amd64.zip
+unzip paquidermus-v0.6.0-linux-amd64.zip
 install -m 755 paquidermus/paquidermus paquidermus/paquidermus-vec ~/.local/bin/
 paquidermus --version
 cd mi-proyecto && paquidermus scan && paquidermus query "contrato" --max 5
@@ -112,8 +112,8 @@ tools/build.sh                              # ambos binarios en dist/ (el de vec
 
 ```bash
 # servidor ligero (memoria-server), compilación de desarrollo
-docker build -f deploy/memoria-server/Dockerfile -t memoria-server:v0.5.1 .
-docker run -d --name memoria -p 127.0.0.1:8080:8080 -v memoria-data:/data memoria-server:v0.5.1
+docker build -f deploy/memoria-server/Dockerfile -t memoria-server:v0.6.0 .
+docker run -d --name memoria -p 127.0.0.1:8080:8080 -v memoria-data:/data memoria-server:v0.6.0
 docker exec memoria /usr/local/bin/paquidermus serve ns new alpha
 docker exec memoria /usr/local/bin/paquidermus serve token new agent-a --ns alpha --access write
 ```
