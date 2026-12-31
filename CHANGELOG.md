@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.0-dev (2026-12-31)
+
+### Fases 2-4 del plan fusionado (blindaje, ingesta, gobernanza) y medición en LoCoMo
+
+- **`@baul` con agilidad criptográfica.** Nuevos campos `perfil_cripto` (`age-x25519-v1` | `age-hybrid-x25519mlkem-v1`), `kid`, `rot_epoch` y `aad_binding`; diagnósticos `LND-BAUL-006` (`kid` sin perfil: no se puede verificar el algoritmo), `LND-BAUL-007` (híbrido sin época de rotación, aviso) y `LND-BAUL-008` (**downgrade**: el perfil dice híbrido y el AAD no lo ata). Test `TestBaulAgilidadCriptografica`.
+- **Puerta P0 en la ingesta.** `p0Gate` en `internal/server/http.go`: un `.lnd` con cualquier diagnóstico de nivel `error` se rechaza con 400 `P0: <archivo> no entra en el índice: …` antes del `rename` a `inbox/`; los avisos no bloquean y los `.md` no pasan por la puerta. Test `TestIngestP0Gate`.
+- **Validador `--estricto-nuevo` con trinquete** (`lnd-format`): `.lnd-baseline` congela la deuda heredada (ruta + sha256); el trinquete solo perdona los avisos de archivos congelados cuyo sha256 no cambió. JSON con `avisos` separado de `errores`.
+- **Medido en LoCoMo** (`bench/`): Recall@5 **81,8 %** con `--keyword` (FTS5/BM25), 87,2 % @10, 47 ms; híbrido 79,1 % (baja: un vector de 384d por sesión entera la aplasta); azar 1,8 %; BM25 ingenuo 79,9 %. 1,8 % del corpus leído. **No** es comparable con la precisión de respuesta con LLM juez (Mem0 ~92,5 %, Zep ~94,7 %, agentmemory 89,5 %): pq no responde, recupera.
+
 ## v0.6.0-dev (2026-12-29)
 
 ### Subconjunto individual `lnd-1.2` y `lnd render` (Apache-2.0 completo)
