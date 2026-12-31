@@ -172,6 +172,21 @@ func Validate(src string, opts ValidateOpts) ValidateResult {
 		}
 	}
 
+	// LND-VER-001: sin comentario de perfil en la cabecera. Se busca «profile:»
+	// (o su nombre en es/zh) con un valor lnd-1.x o cw-1. Mismo criterio que el
+	// validador de referencia; es un aviso «info».
+	rePerfil := regexp.MustCompile(`(?i)(profile|perfil|规范)[:：]\s*(lnd-1(?:\.\d+)?|cw-1)\b`)
+	perfil := false
+	for _, c := range doc.Comentarios {
+		if rePerfil.MatchString(c) {
+			perfil = true
+			break
+		}
+	}
+	if !perfil {
+		add(1, 1, "", "info", "LND-VER-001", "Sin comentario de perfil «// profile: lnd-1.2 · scope: … · suggested_views: …»")
+	}
+
 	reemp := map[string][]string{}
 	reRel := regexp.MustCompile(`^(\S+)\s+@\(([^\s)]+)`)
 	for i := range doc.Bloques {
