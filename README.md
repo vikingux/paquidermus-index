@@ -170,7 +170,7 @@ para encontrarse — el tamaño de bloque es la palanca real.
 **Lo que este número es y lo que no:** Paquidermus no responde, así que se mide *si el bloque que
 hacía falta está en el top-k*, no precisión de respuesta con un LLM juez (que es lo que publican
 Mem0 ~92,5 %, Zep ~94,7 % o agentmemory 89,5 %). No son comparables. El guion de medición
-(`locomo_to_lnd.py`, `locomo_runner.py`, `baseline.py`) y los resultados están en
+(Go, `bench/locomobench`: convertir, ventanas, turnos, medir, coste, lineabase) y los resultados están en
 [`Paquidermus-Full/bench/`](https://github.com/vikingux/paquidermus-index/tree/main/bench) y en
 `RESULTADOS-LOCOMO.lnd`.
 

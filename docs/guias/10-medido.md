@@ -43,11 +43,12 @@ citas.
 ## Reproducirlo
 
 ```bash
-python3 bench/locomo_to_lnd.py   locomo10.json /tmp/locomo10.lnd
-python3 bench/locomo_a_ventanas.py locomo10.json /tmp/ventanas.lnd --ventana 4 --solape 2
+go build -o /tmp/locomobench ./bench/locomobench
+/tmp/locomobench convertir locomo10.json /tmp/locomo10.lnd
+/tmp/locomobench ventanas  locomo10.json /tmp/ventanas.lnd -ventana 4 -solape 2
 paquidermus -C /tmp/locomo-ws init . && paquidermus -C /tmp/locomo-ws embed
-python3 bench/locomo_runner.py locomo10.json /tmp/locomo-ws --k 5
-python3 bench/locomo_coste.py  locomo10.json /tmp/locomo-ws --k 5    # coste en texto
+/tmp/locomobench medir     locomo10.json /tmp/locomo-ws -k 5
+/tmp/locomobench coste     locomo10.json /tmp/locomo-ws -k 5   # coste en texto
 ```
 
 Todo en `bench/`, con `RESULTADOS-LOCOMO.lnd` al lado.

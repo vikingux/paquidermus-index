@@ -16,8 +16,8 @@ el CI nunca pasa y nadie lo mira. Si no cuentas ninguno, la deuda crece.
 La deuda heredada se congela en `.lnd-baseline` (ruta + sha256), generado con:
 
 ```bash
-python3 tools/lnd_baseline.py --generar
-python3 tools/lnd_check_v12.py --estricto-nuevo archivo.lnd
+lnd baseline --generar --raiz .
+lnd validate --estricto-nuevo --raiz . archivo.lnd
 ```
 
 Reglas, y son las tres que importan:

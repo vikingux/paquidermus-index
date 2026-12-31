@@ -77,13 +77,14 @@ titulo: Cómo se reproduce
 certeza: Firmado
 
     # 1) corpus a .lnd (282 bloques, 0 errores de validador)
-    python3 bench/locomo_to_lnd.py ~/.cache/locomo/locomo10.json ~/.cache/locomo/locomo10.lnd
+    go build -o /tmp/locomobench ./bench/locomobench
+    /tmp/locomobench convertir ~/.cache/locomo/locomo10.json ~/.cache/locomo/locomo10.lnd
     # 2) índice + (opcional) vectores
     paquidermus -C ~/.cache/locomo init .
     paquidermus -C ~/.cache/locomo embed          # solo para el modo híbrido
     # 3) medir
-    python3 bench/locomo_runner.py ~/.cache/locomo/locomo10.json ~/.cache/locomo --k 5
-    python3 bench/baseline.py ~/.cache/locomo/locomo10.json ~/.cache/locomo/resultado-k5.json
+    /tmp/locomobench medir ~/.cache/locomo/locomo10.json ~/.cache/locomo -k 5
+    /tmp/locomobench lineabase ~/.cache/locomo/locomo10.json ~/.cache/locomo/resultado-k5.json
 
 Binario: build local de `developing/paquidermus-core` (commit f7f348f, v0.5.1). Dataset: LoCoMo
 `locomo10.json` (2,8 MB, 10 conversaciones, 1986 preguntas, 1982 con evidence).
